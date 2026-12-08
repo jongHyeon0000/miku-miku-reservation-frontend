@@ -1,4 +1,4 @@
-import { Box, Tooltip, Typography } from '@mui/material';
+import { Box, Tooltip } from '@mui/material';
 import { Fragment, type ReactNode } from 'react';
 import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
@@ -7,7 +7,7 @@ import SelectBar from '@/app/common/component/SelectBar';
 import useSelection from '@/app/common/hook/useSelection';
 import { BulkDeleteButton, PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import { AddRow, PagerRow, Panel } from '@/app/common/style/CommonList.style';
-import { InfoIcon, TooltipText } from '@/app/common/style/CommonTooltip.style';
+import { InfoIcon, InfoTitle, TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
 import { API_CODE } from '@/config/axios/constant/apiCode';
@@ -133,14 +133,14 @@ const CategoryChildPanel = <Item extends CategoryPanelItem>({
       <Panel>
         <PanelTop>
           <PanelHeader>
-            <Typography variant="h6">
+            <InfoTitle variant="h6">
               {title}
               {description && (
                 <Tooltip title={<TooltipText>{description}</TooltipText>} placement="right-start">
                   <InfoIcon fontSize="inherit" />
                 </Tooltip>
               )}
-            </Typography>
+            </InfoTitle>
             {renderHeaderActions && renderHeaderActions(selectMode)}
           </PanelHeader>
         </PanelTop>
