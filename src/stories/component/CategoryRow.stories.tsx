@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Chip, IconButton, Typography } from '@mui/material'
+import { Chip, IconButton } from '@mui/material'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
+import { RowMetaText } from '@/app/category/common/style/CategoryRow.style'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
 import { SelectCheck } from '@/app/common/style/CommonList.style'
 
@@ -16,6 +17,7 @@ const meta: Meta<typeof CategoryRow> = {
     thumbnailUrl: { name: '썸네일 주소' },
     /* 화면 조각(JSX)은 입력칸으로 바꿀 수 없어서 조작 칸을 끈다 */
     leading: { name: '왼쪽 칸', control: false },
+    meta: { name: '이름 옆 칸', control: false },
     actions: { name: '오른쪽 칸', control: false },
     struck: { name: '취소선' },
   },
@@ -59,19 +61,17 @@ export const CategoryProtectedRow: Story = {
   },
 }
 
-/** 템플릿 가져오기 창의 템플릿 목록. 오른쪽에 항목 개수와 가져오기 버튼 */
+/** 템플릿 가져오기 창의 템플릿 목록. 이름 옆에 항목 개수, 오른쪽에 (i)와 가져오기 버튼 */
 export const TemplateListRow: Story = {
   name: '템플릿 창 > 목록 > 가져오기',
   args: {
     name: '샘플 템플릿',
-    actions: (
-      <>
-        <Typography variant="mono" color="text.secondary" noWrap>
-          12개
-        </Typography>
-        <TonalButton size="small">가져오기</TonalButton>
-      </>
+    meta: (
+      <RowMetaText variant="mono">
+        12개
+      </RowMetaText>
     ),
+    actions: <TonalButton size="small">가져오기</TonalButton>,
   },
 }
 
@@ -80,7 +80,7 @@ export const TemplateExcludedRow: Story = {
   name: '템플릿 확인 창 > 제외 항목',
 }
 
-/** 템플릿 가져오기 확인 창의 전체 보기에서 이미 있어서 제외되는 항목. 이름과 설명에 취소선이 그어진다 */
+/** 템플릿 가져오기 확인 창의 전체 보기에서 이미 있어서 제외되는 항목. 이름에 취소선이 그어진다(설명은 (i) 툴팁) */
 export const TemplateImportSkippedRow: Story = {
   name: '템플릿 가져오기 > 확인 창 > 제외 항목 줄',
   args: {

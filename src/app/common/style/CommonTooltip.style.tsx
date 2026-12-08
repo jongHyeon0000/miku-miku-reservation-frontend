@@ -19,7 +19,7 @@ export const TooltipText = styled('span')({
 /**
  * 설명을 띄우는 (i) 아이콘. 글자 크기를 따라가게 넣어 쓴다(fontSize="inherit").
  * 제목 옆에 둘 때는 InfoTitle 안에 넣어 세로 가운데를 맞춘다(그 안에서는 verticalAlign 이 쓰이지 않는다).
- * verticalAlign 은 InfoTitle 없이 글자 줄 안에 바로 넣었을 때(분류 줄 이름 옆)의 기준선 맞춤이다.
+ * verticalAlign 은 InfoTitle 없이 글자 줄 안에 바로 넣었을 때의 기준선 맞춤이다.
  */
 export const InfoIcon = styled(InfoOutlinedIcon)(({ theme }) => ({
   marginLeft: theme.spacing(0.5),

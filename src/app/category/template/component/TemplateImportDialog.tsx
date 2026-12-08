@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from 'react';
-import { Dialog, DialogContent, DialogTitle, Tab, Typography } from '@mui/material';
+import { Dialog, DialogContent, DialogTitle, Tab } from '@mui/material';
 import CategoryRow from '@/app/category/common/component/CategoryRow';
+import { RowMetaText } from '@/app/category/common/style/CategoryRow.style';
 import { CATEGORY_AXIS_NAMES } from '@/app/category/common/constant/categoryAxes';
 import { Panel } from '@/app/common/style/CommonList.style';
 import TemplateFoundItems from '@/app/category/template/component/TemplateFoundItems';
@@ -39,10 +40,10 @@ interface ConfirmState {
 }
 
 /**
- * 템플릿 목록 창. 종류 탭으로 나눠 보고, 템플릿마다 개수와 가져오기 버튼이 있다.
+ * 템플릿 목록 창. 종류 탭으로 나눠 보고, 템플릿마다 이름 옆에 개수, 오른쪽에 가져오기 버튼이 있다.
  * 탭 이름은 그 종류가 채우는 분류 축의 이름(판매처, 시리즈 등)을 쓴다.
  * 창이 열릴 때 목록을 읽는다. 탭 아래 검색 줄로 템플릿 이름이나 그 안의 항목 이름으로 찾을 수 있고, 검색 결과도 탭으로 나눠 본다.
- * 항목 이름으로 걸린 템플릿은 개수 앞에 검색된 항목 칩이 붙는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
+ * 항목 이름으로 걸린 템플릿은 개수 뒤에 검색된 항목 칩이 붙는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
  */
 const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
   const [search, setSearch] = useState<TemplateSearchValues>(INITIAL_TEMPLATE_SEARCH);
@@ -132,16 +133,18 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
                   name={template.name}
                   description={template.description}
                   thumbnailUrl={template.thumbnailUrl}
-                  actions={
+                  meta={
                     <>
-                      <TemplateFoundItems template={template} />
-                      <Typography variant="mono" color="text.secondary" noWrap>
+                      <RowMetaText variant="mono">
                         {template.itemCount}개
-                      </Typography>
-                      <TonalButton size="small" onClick={() => handleImportClick(template)}>
-                        가져오기
-                      </TonalButton>
+                      </RowMetaText>
+                      <TemplateFoundItems template={template} />
                     </>
+                  }
+                  actions={
+                    <TonalButton size="small" onClick={() => handleImportClick(template)}>
+                      가져오기
+                    </TonalButton>
                   }
                 />
               ))}

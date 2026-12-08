@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined'
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import { List, ListItemText, Typography } from '@mui/material'
-import { Description, GroupButton, TextBox } from '@/app/category/common/style/CategoryRow.style'
-import { RowBox } from '@/app/common/style/CommonList.style'
+import { CategoryRowBox, GroupButton, InfoButton, InfoButtonSlot, RowMetaText, RowName, TextBox } from '@/app/category/common/style/CategoryRow.style'
+import { Row } from '@/app/common/style/CommonLayout.style'
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style'
-import { BoldText } from '@/app/common/style/CommonText.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 줄 스타일을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -16,23 +16,61 @@ export default meta
 type Story = StoryObj
 
 /**
- * 분류 한 줄의 글 칸(src/app/category/common/component/CategoryRow.tsx).
- * 이름 아래에 설명을 한 줄로 보여 주고, 길면 …로 줄인다. 5개 축의 목록과 템플릿 목록이 같이 쓴다
+ * 카테고리 관리 오른쪽 하위 목록의 한 줄(src/app/category/common/component/CategoryRow.tsx).
+ * 위아래 여백이 RowBox 보다 좁은 줄에 이름 한 줄, 오른쪽에 설명 (i) 버튼. 설명이 없는 줄은 (i) 자리가 빈 칸이라 (i)가 같은 세로 줄에 선다
  */
-export const CategoryRowText: Story = {
-  name: '카테고리 > 목록 > 이름과 설명 글 칸',
+export const CategoryRowLine: Story = {
+  name: '카테고리 관리 > 우측 하위 목록 > 이름 줄과 (i)',
   render: () => (
-    <RowBox>
+    <div>
+      <CategoryRowBox>
+        <ThumbAvatar size="md" variant="rounded">
+          <ImageOutlinedIcon />
+        </ThumbAvatar>
+        <TextBox>
+          <RowName>설명이 있는 분류</RowName>
+        </TextBox>
+        <Row>
+          <InfoButton size="small" aria-label="설명">
+            <InfoOutlinedIcon fontSize="small" />
+          </InfoButton>
+        </Row>
+      </CategoryRowBox>
+      <CategoryRowBox>
+        <ThumbAvatar size="md" variant="rounded">
+          <ImageOutlinedIcon />
+        </ThumbAvatar>
+        <TextBox>
+          <RowName>설명이 없는 분류</RowName>
+        </TextBox>
+        <Row>
+          <InfoButtonSlot size="small" disabled aria-hidden>
+            <InfoOutlinedIcon fontSize="small" />
+          </InfoButtonSlot>
+        </Row>
+      </CategoryRowBox>
+    </div>
+  ),
+}
+
+/**
+ * 템플릿 가져오기 창 목록의 이름 옆 개수(src/app/category/template/component/TemplateImportDialog.tsx).
+ * 글꼴이 다른 이름과 개수의 글자 가운데가 맞는다
+ */
+export const TemplateRowMeta: Story = {
+  name: '카테고리 관리 > 템플릿 가져오기 창 > 이름 옆 개수',
+  render: () => (
+    <CategoryRowBox>
       <ThumbAvatar size="md" variant="rounded">
         <ImageOutlinedIcon />
       </ThumbAvatar>
       <TextBox>
-        <BoldText>샘플 분류</BoldText>
-        <Description variant="caption" color="text.secondary">
-          설명이 아주 길어지면 한 줄까지만 보이고 나머지는 말줄임표로 줄어들어요. 설명이 아주 길어지면 한 줄까지만 보이고 나머지는 말줄임표로 줄어들어요.
-        </Description>
+        <RowName>샘플 템플릿</RowName>
+        <RowMetaText variant="mono">
+          10개
+        </RowMetaText>
       </TextBox>
-    </RowBox>
+    </CategoryRowBox>
   ),
 }
 

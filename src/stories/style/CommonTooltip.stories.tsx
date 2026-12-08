@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Tooltip, Typography } from '@mui/material'
+import { Tooltip } from '@mui/material'
 import { InfoIcon, InfoTitle, TooltipText } from '@/app/common/style/CommonTooltip.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. (i) 아이콘을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -21,18 +21,5 @@ export const CategoryGroupInfo: Story = {
         <InfoIcon fontSize="inherit" />
       </Tooltip>
     </InfoTitle>
-  ),
-}
-
-/** 분류 하위 목록 줄의 이름 옆 (i) 아이콘(category/common/component/CategoryRow.tsx). 올리면 항목 설명이 오른쪽에 뜬다 */
-export const CategoryRowInfo: Story = {
-  name: '카테고리 > 우측 > 하위 줄 이름 옆 설명 아이콘',
-  render: () => (
-    <Typography>
-      샘플 분류
-      <Tooltip title={<TooltipText>{'분류 설명 한 줄입니다'}</TooltipText>} placement="right-start">
-        <InfoIcon fontSize="inherit" />
-      </Tooltip>
-    </Typography>
   ),
 }

@@ -6,8 +6,8 @@ import { Pill } from '@/app/common/style/CommonCard.style';
 import { FilterColumn, FilterItem } from '@/app/common/style/CommonFilter.style';
 import type { Template } from '@/app/category/template/interface/Template';
 
-/** 목록 카드를 칩 오른쪽 끝보다 조금 더 오른쪽으로 내민다 (popper 의 offset: [가로, 세로]) */
-const CARD_OFFSET = { name: 'offset', options: { offset: [8, 0] } };
+/** 목록 카드를 칩 왼쪽 끝보다 조금 더 왼쪽으로 내민다 (popper 의 offset: [가로, 세로]) */
+const CARD_OFFSET = { name: 'offset', options: { offset: [-8, 0] } };
 
 interface TemplateFoundItemsProps {
   /** 검색 결과의 템플릿 한 건 (이름과 검색된 항목을 쓴다) */
@@ -15,7 +15,7 @@ interface TemplateFoundItemsProps {
 }
 
 /**
- * 템플릿 목록 줄 오른쪽(개수 앞)의 "검색된 항목 n" 칩. 마우스를 올리면 아래로 "○○에서 검색된 항목" 목록이 열린다.
+ * 템플릿 목록 줄 이름 옆(개수 뒤)의 "검색된 항목 n" 칩. 마우스를 올리면 아래로 "○○에서 검색된 항목" 목록이 열린다.
  * 목록은 필터 드롭다운과 같은 면, 선, 행(FilterColumn, FilterItem)이다. 항목 이름으로 걸리지 않은 템플릿은 아무것도 그리지 않는다.
  */
 const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
@@ -43,7 +43,7 @@ const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
   );
 
   return (
-    <FoundTooltip title={foundList} placement="bottom-end" slotProps={{ popper: { modifiers: [CARD_OFFSET] } }}>
+    <FoundTooltip title={foundList} placement="bottom-start" slotProps={{ popper: { modifiers: [CARD_OFFSET] } }}>
       <FoundChip>
         <SearchIcon />
         검색된 항목 <b>{matched.length}</b>
@@ -70,7 +70,7 @@ const FoundTooltip = styled(({ className, ...props }: TooltipProps) => <Tooltip 
   }),
 );
 
-/** 분홍 테두리 칩. 글자, 줄 높이, 안쪽 여백은 MUI 작은 테두리 버튼(outlined small)과 같아 옆의 가져오기 버튼과 높이가 맞는다. 아이콘과 숫자는 글자를 따라간다. 마우스를 올리면 옅은 분홍 면과 진한 테두리 */
+/** 분홍 테두리 칩. 글자, 줄 높이, 안쪽 여백은 MUI 작은 테두리 버튼(outlined small)과 같아 같은 줄 가져오기 버튼과 높이가 같다. 아이콘과 숫자는 글자를 따라간다. 마우스를 올리면 옅은 분홍 면과 진한 테두리 */
 const FoundChip = styled(Pill)(({ theme }) => ({
   flexShrink: 0,
   gap: theme.spacing(0.75),
