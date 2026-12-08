@@ -63,3 +63,16 @@ export const CommunitySearchType: Story = {
     value: 'TITLE_CONTENT',
   },
 }
+
+/** 템플릿 가져오기 창 탭 아래 검색 줄의 검색 대상(category/template/component/TemplateSearchBar.tsx). 전체 항목 없이 항상 하나가 골라져 있다 */
+export const TemplateSearchType: Story = {
+  name: '템플릿 창 > 검색 줄 > 검색 대상',
+  args: {
+    options: [
+      { value: 'NAME_ITEM', label: '템플릿+항목' },
+      { value: 'NAME', label: '템플릿' },
+      { value: 'ITEM', label: '항목' },
+    ],
+    value: 'NAME_ITEM',
+  },
+}

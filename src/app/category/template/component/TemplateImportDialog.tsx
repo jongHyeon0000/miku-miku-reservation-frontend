@@ -3,10 +3,14 @@ import { Dialog, DialogContent, DialogTitle, Tab, Typography } from '@mui/materi
 import CategoryRow from '@/app/category/common/component/CategoryRow';
 import { CATEGORY_AXIS_NAMES } from '@/app/category/common/constant/categoryAxes';
 import { Panel } from '@/app/common/style/CommonList.style';
+import TemplateFoundItems from '@/app/category/template/component/TemplateFoundItems';
 import TemplateImportConfirmDialog from '@/app/category/template/component/TemplateImportConfirmDialog';
+import TemplateSearchBar from '@/app/category/template/component/TemplateSearchBar';
+import { DEFAULT_TEMPLATE_SEARCH_TYPE } from '@/app/category/template/constant/templateSearchTypes';
 import { TEMPLATE_TYPE_AXES, TEMPLATE_TYPES, type TemplateType } from '@/app/category/template/constant/templateType';
 import type { Template } from '@/app/category/template/interface/Template';
 import type { TemplateImportPreview } from '@/app/category/template/interface/TemplateImportPreview';
+import type { TemplateSearchValues } from '@/app/category/template/interface/TemplateSearchValues';
 import useImportTemplate from '@/app/category/template/service/useImportTemplate';
 import useReadTemplateImportPreview from '@/app/category/template/service/useReadTemplateImportPreview';
 import useReadTemplateList from '@/app/category/template/service/useReadTemplateList';
@@ -18,6 +22,9 @@ import { FormActions } from '@/app/common/style/CommonForm.style';
 import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
+
+/** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
+const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
 
 interface TemplateImportDialogProps {
   /** 닫기 */
@@ -33,10 +40,12 @@ interface ConfirmState {
 /**
  * 템플릿 목록 창. 종류 탭으로 나눠 보고, 템플릿마다 개수와 가져오기 버튼이 있다.
  * 탭 이름은 그 종류가 채우는 분류 축의 이름(판매처, 시리즈 등)을 쓴다.
- * 창이 열릴 때 목록을 읽는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
+ * 창이 열릴 때 목록을 읽는다. 탭 아래 검색 줄로 템플릿 이름이나 그 안의 항목 이름으로 찾을 수 있고, 검색 결과도 탭으로 나눠 본다.
+ * 항목 이름으로 걸린 템플릿은 개수 앞에 검색된 항목 칩이 붙는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
  */
 const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
-  const { templateList, templateListLoading, fetchReadTemplateList } = useReadTemplateList();
+  const [search, setSearch] = useState<TemplateSearchValues>(INITIAL_TEMPLATE_SEARCH);
+  const { templateList, templateListLoading, fetchReadTemplateList } = useReadTemplateList(search);
   const { templateImportPreviewLoading, fetchReadTemplateImportPreview } = useReadTemplateImportPreview();
   const { importTemplateLoading, fetchImportTemplate } = useImportTemplate();
   const showSnackbar = useUiStore((state) => state.showSnackbar);
@@ -45,12 +54,15 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
   const [tab, setTab] = useState<TemplateType>(TEMPLATE_TYPES[0]);
   const [confirm, setConfirm] = useState<ConfirmState | null>(null);
 
+  const searching = search.keyword.trim() !== '';
   const allTemplates = templateList?.data ?? [];
 
   /* 고른 탭의 종류만 남긴다 */
   const templates = allTemplates.filter((template) => template.templateType === tab);
 
   const handleTabChange = (_event: SyntheticEvent, value: TemplateType) => setTab(value);
+
+  const handleSearchReset = () => setSearch(INITIAL_TEMPLATE_SEARCH);
 
   const handleImportClick = async (template: Template) => {
     const res = await fetchReadTemplateImportPreview(template.templateId);
@@ -89,11 +101,19 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
             <Tab key={type} value={type} label={CATEGORY_AXIS_NAMES[TEMPLATE_TYPE_AXES[type]]} />
           ))}
         </UnderlineTabs>
+        <TemplateSearchBar
+          key={`${search.searchType}:${search.keyword}`}
+          value={search}
+          onSearch={setSearch}
+          onReset={handleSearchReset}
+        />
 
         {templateList && templateList.code !== API_CODE.OK && (
           <ErrorView message={templateList.message} onRetry={fetchReadTemplateList} />
         )}
-        {templateList?.code === API_CODE.OK && templates.length === 0 && <EmptyView message="가져올 수 있는 템플릿이 없어요" />}
+        {templateList?.code === API_CODE.OK && templates.length === 0 && (
+          <EmptyView message={searching ? '검색 결과가 없어요' : '가져올 수 있는 템플릿이 없어요'} />
+        )}
         {templates.length > 0 && (
           <Panel>
             {templates.map((template) => (
@@ -104,6 +124,7 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
                 thumbnailUrl={template.thumbnailUrl}
                 actions={
                   <>
+                    <TemplateFoundItems template={template} />
                     <Typography variant="mono" color="text.secondary" noWrap>
                       {template.itemCount}개
                     </Typography>

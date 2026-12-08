@@ -117,6 +117,12 @@ export const BadgePill: Story = {
   render: () => <Pill>샘플 배지</Pill>,
 }
 
+/** 템플릿 가져오기 창 검색 결과 줄의 검색된 항목 칩(category/template/component/TemplateFoundItems.tsx)의 바탕. 분홍 테두리와 글자는 쓰는 쪽이 정한다 */
+export const TemplateFoundPill: Story = {
+  name: '템플릿 창 > 목록 > 검색된 항목 칩 바탕',
+  render: () => <Pill>검색된 항목 1</Pill>,
+}
+
 /** 이번 기간 카드 견본의 공통 틀. open 이면 증감 합계와 지출을 펼친 모양, over 이면 예산을 넘긴 모양이다 */
 const renderPeriodCard = (open: boolean, over: boolean) => (
   <Panel>

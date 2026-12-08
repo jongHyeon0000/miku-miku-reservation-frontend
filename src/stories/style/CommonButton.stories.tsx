@@ -46,6 +46,12 @@ export const CommunitySearchButton: Story = {
   render: () => <TonalButton type="submit">검색</TonalButton>,
 }
 
+/** 템플릿 가져오기 창 탭 아래 검색 줄의 검색 버튼(category/template/component/TemplateSearchBar.tsx). 검색어 칸 오른쪽 */
+export const TemplateSearchButton: Story = {
+  name: '템플릿 창 > 검색 줄 > 검색 버튼',
+  render: () => <TonalButton type="submit">검색</TonalButton>,
+}
+
 /** 상단 메뉴 내 사진의 프로필 팝오버(common/component/GNB.tsx) 맨 아래 버튼 줄. 반씩 나눈 내 프로필 보기와 로그아웃 */
 export const GnbProfileButtons: Story = {
   name: '상단 메뉴 > 프로필 팝오버 > 내 프로필 보기, 로그아웃',

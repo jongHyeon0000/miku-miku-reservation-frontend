@@ -19,4 +19,7 @@ export interface Template {
 
   /** 썸네일 주소 ('/uploads/...' 상대 경로). 없으면 필드가 빠져 있다 */
   thumbnailUrl?: string;
+
+  /** 검색어에 걸린 하위 항목 이름(이름순). 항목 이름으로 걸렸을 때만 있고, 아니면 필드가 빠져 있다 */
+  matched?: string[];
 }

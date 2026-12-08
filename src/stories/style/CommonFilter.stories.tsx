@@ -71,6 +71,29 @@ export const CommunitySearchInput: Story = {
   render: () => <FilterSearchInput placeholder="검색어를 입력하세요" endAdornment={<SearchIcon />} />,
 }
 
+/** 템플릿 가져오기 창 탭 아래 검색 줄의 검색어 칸(category/template/component/TemplateSearchBar.tsx). 누르고 있으면 금색 테두리 */
+export const TemplateSearchInput: Story = {
+  name: '템플릿 창 > 검색 줄 > 검색어 칸',
+  render: () => <FilterSearchInput placeholder="검색어를 입력하세요" endAdornment={<SearchIcon />} />,
+}
+
+/** 템플릿 가져오기 창에서 검색된 항목 칩에 마우스를 올리면 뜨는 목록 카드(category/template/component/TemplateFoundItems.tsx). 카드와 항목 줄 바탕만 보인다 */
+export const TemplateFoundList: Story = {
+  name: '템플릿 창 > 검색된 항목 > 목록 카드',
+  render: () => (
+    <FilterColumn>
+      <List disablePadding>
+        <FilterItem>
+          <ListItemText primary="네네코 마시로" />
+        </FilterItem>
+        <FilterItem>
+          <ListItemText primary="시라유키 히나" />
+        </FilterItem>
+      </List>
+    </FilterColumn>
+  ),
+}
+
 /** 상품 목록 필터 줄 맨 오른쪽의 필터 초기화(figure/component/filter/FigureFilterBar.tsx). 흐린 글자와 선, 마우스를 올리면 금색 */
 export const FigureFilterReset: Story = {
   name: '상품 목록 > 필터 줄 > 필터 초기화',
@@ -84,6 +107,16 @@ export const FigureFilterReset: Story = {
 /** 커뮤니티 목록 검색 줄 맨 오른쪽의 초기화(community/component/list/PostSearchBar.tsx). 작성자, 검색 조건을 모두 떼고 전체 목록으로 */
 export const CommunitySearchReset: Story = {
   name: '커뮤니티 목록 > 검색 줄 > 초기화',
+  render: () => (
+    <FilterResetButton variant="outlined" color="inherit">
+      초기화
+    </FilterResetButton>
+  ),
+}
+
+/** 템플릿 가져오기 창 검색 줄 맨 오른쪽의 초기화(category/template/component/TemplateSearchBar.tsx). 검색 조건을 떼고 전체 목록으로 */
+export const TemplateSearchReset: Story = {
+  name: '템플릿 창 > 검색 줄 > 초기화',
   render: () => (
     <FilterResetButton variant="outlined" color="inherit">
       초기화
