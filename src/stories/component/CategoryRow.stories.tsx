@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Chip, IconButton, Typography } from '@mui/material'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
-import { ButtonGroup } from '@/app/category/common/style/CategoryRow.style'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
 import { SelectCheck } from '@/app/common/style/CommonList.style'
 
@@ -31,24 +29,19 @@ export default meta
 
 type Story = StoryObj<typeof CategoryRow>
 
-/** 카테고리 화면 오른쪽 하위 목록의 기본 줄 (판매처, 형태, 시리즈, 장르·캐릭터, 제조사 공통). 오른쪽에 수정, 삭제 버튼 */
+/** 카테고리 화면 오른쪽 하위 목록의 기본 줄 (판매처, 형태, 시리즈, 장르·캐릭터, 제조사 공통). 오른쪽에 삭제 버튼 */
 export const CategoryChildRow: Story = {
   name: '카테고리 > 우측 > 기본 줄',
   args: {
     actions: (
-      <ButtonGroup>
-        <IconButton size="small" aria-label="수정">
-          <EditOutlinedIcon fontSize="small" />
-        </IconButton>
-        <IconButton size="small" color="error" aria-label="삭제">
-          <DeleteOutlinedIcon fontSize="small" />
-        </IconButton>
-      </ButtonGroup>
+      <IconButton size="small" color="error" aria-label="삭제">
+        <DeleteOutlinedIcon fontSize="small" />
+      </IconButton>
     ),
   },
 }
 
-/** 카테고리 화면의 일괄 삭제 선택 모드. 왼쪽에 체크칸이 생기고 수정, 삭제 버튼은 숨는다 */
+/** 카테고리 화면의 일괄 삭제 선택 모드. 왼쪽에 체크칸이 생기고 삭제 버튼은 숨는다 */
 export const CategorySelectMode: Story = {
   name: '카테고리 > 우측 > 선택 모드',
   args: {

@@ -23,19 +23,6 @@ export default meta
 
 type Story = StoryObj<typeof EmptyView>
 
-/** 카테고리 화면(축별 Content, src/app/category/{축}/page/)의 그룹이 하나도 없을 때. 아래에 그룹 추가 버튼 */
-export const CategoryEmptyGroup: Story = {
-  name: '카테고리 > 본문 > 그룹 없음',
-  args: {
-    message: '등록된 그룹이 없어요',
-    action: (
-      <Button variant="contained" onClick={handleNoop}>
-        그룹 추가
-      </Button>
-    ),
-  },
-}
-
 /** 상품 목록 화면(src/app/figure/page/FigureListPage.tsx)에 등록한 상품이 하나도 없을 때 */
 export const FigureListEmpty: Story = {
   name: '상품 목록 > 본문 > 등록한 상품 없음',

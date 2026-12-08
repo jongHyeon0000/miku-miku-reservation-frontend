@@ -1,5 +1,4 @@
 import { Box, Tooltip, Typography } from '@mui/material';
-import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import { Fragment, type ReactNode } from 'react';
 import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
@@ -7,8 +6,7 @@ import PageNumbers from '@/app/common/component/PageNumbers';
 import SelectBar from '@/app/common/component/SelectBar';
 import useSelection from '@/app/common/hook/useSelection';
 import { BulkDeleteButton, PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
-import { AddButton, AddRow, PagerRow, Panel } from '@/app/common/style/CommonList.style';
-import { Row } from '@/app/common/style/CommonLayout.style';
+import { AddRow, PagerRow, Panel } from '@/app/common/style/CommonList.style';
 import { InfoIcon, TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
@@ -50,7 +48,7 @@ interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
   /** 머리 오른쪽 칸. 선택 모드 여부를 받아 그린다. 없으면 비어 있다 */
   renderHeaderActions?: (selectMode: boolean) => ReactNode;
 
-  /** 아래 점선 칸(추가, 일괄 삭제)을 숨길지. 서버가 막아 둔 '기타' 상위일 때 켠다 */
+  /** 아래 점선 칸(일괄 삭제)을 숨길지. 서버가 막아 둔 '기타' 상위일 때 켠다 */
   locked?: boolean;
 
   /** 이번 페이지 하위 항목 */
@@ -65,12 +63,6 @@ interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
   /** 하위 한 줄을 그리는 함수. 줄 모양은 축마다 다르므로 축이 정한다 */
   renderRow: (item: Item, select: CategoryRowSelect) => ReactNode;
 
-  /** 추가 버튼 이름 ("하위 추가", "제조사 추가") */
-  addLabel: string;
-
-  /** 추가 버튼을 눌렀을 때 */
-  onAdd: () => void;
-
   /** 일괄 삭제 요청 중인지 (축의 useDeleteXxxList 값) */
   deleteListLoading: boolean;
 
@@ -82,7 +74,7 @@ interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
 }
 
 /**
- * 분류 화면의 목록 단(판매처, 형태, 시리즈, 장르·캐릭터의 오른쪽 단, 제조사 목록). 머리, 하위 목록, 쪽 번호, 추가와 일괄 삭제를 맡는다.
+ * 분류 화면의 목록 단(판매처, 형태, 시리즈, 장르·캐릭터의 오른쪽 단, 제조사 목록). 머리, 하위 목록, 쪽 번호, 일괄 삭제를 맡는다.
  * 하위 한 줄의 모양과 머리 오른쪽 칸은 축이 정하고(renderRow, renderHeaderActions), 일괄 삭제의 선택 상태와 확인창은 이 컴포넌트가 들고 있다.
  * 상위나 쪽이 바뀌면 부모가 key 를 바꿔 새로 그리므로 선택 모드는 끝난다.
  */
@@ -95,8 +87,6 @@ const CategoryChildPanel = <Item extends CategoryPanelItem>({
   page,
   totalPages,
   renderRow,
-  addLabel,
-  onAdd,
   deleteListLoading,
   fetchDeleteList,
   onChangePage,
@@ -172,20 +162,15 @@ const CategoryChildPanel = <Item extends CategoryPanelItem>({
         )}
         {!locked && !selectMode && (
           <AddRow>
-            <Row>
-              <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />} onClick={onAdd}>
-                {addLabel}
-              </AddButton>
-              <BulkDeleteButton
-                variant="outlined"
-                size="small"
-                color="error"
-                disabled={selectableIds.length === 0}
-                onClick={() => selection.enterMode('DELETE')}
-              >
-                일괄 삭제
-              </BulkDeleteButton>
-            </Row>
+            <BulkDeleteButton
+              variant="outlined"
+              size="small"
+              color="error"
+              disabled={selectableIds.length === 0}
+              onClick={() => selection.enterMode('DELETE')}
+            >
+              일괄 삭제
+            </BulkDeleteButton>
           </AddRow>
         )}
         {!locked && selectMode && (

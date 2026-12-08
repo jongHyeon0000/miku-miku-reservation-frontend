@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@mui/material';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
 import SeriesCategoryTree from '@/app/category/series/component/SeriesCategoryTree';
-import SeriesFormDialog, { type SeriesDialogState } from '@/app/category/series/component/SeriesFormDialog';
 import type { SeriesItem } from '@/app/category/series/interface/SeriesItem';
 import useDeleteSeriesGroup from '@/app/category/series/service/useDeleteSeriesGroup';
 import useDeleteSeries from '@/app/category/series/service/useDeleteSeries';
@@ -10,7 +8,6 @@ import useReadSeriesList from '@/app/category/series/service/useReadSeriesList';
 import useReadSeriesChildList from '@/app/category/series/service/useReadSeriesChildList';
 import useReadSeriesGroupUsage from '@/app/category/series/service/useReadSeriesGroupUsage';
 import useReadSeriesUsage from '@/app/category/series/service/useReadSeriesUsage';
-import EmptyView from '@/app/common/component/EmptyView';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
@@ -18,9 +15,9 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
 /**
- * 시리즈 분류 목록과 삭제. 상태(조회 결과, 고른 상위, 열린 창)는 이 컴포넌트가 들고 있다.
- * 저장은 SeriesFormDialog, 하위 일괄 삭제는 SeriesChildPanel 이 맡는다.
- * 추가, 수정, 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
+ * 시리즈 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const SeriesCategoryContent = () => {
   const showResult = useUiStore((state) => state.showResult);
@@ -33,7 +30,6 @@ const SeriesCategoryContent = () => {
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
-  const [dialog, setDialog] = useState<SeriesDialogState | null>(null);
 
   const groups = seriesList?.data ?? [];
 
@@ -58,16 +54,6 @@ const SeriesCategoryContent = () => {
   const handleSelectGroup = (groupId: number) => {
     setSelectedGroupId(groupId);
     setPage(1);
-  };
-
-  /* 저장이 끝나면 창을 닫는다 */
-  const handleSaved = (dialog: SeriesDialogState, targetId: number) => {
-    setDialog(null);
-
-    /* 새로 만든 상위는 바로 오른쪽에 펼쳐 보여 준다 */
-    if (dialog.mode === 'insert' && dialog.level === 'group') {
-      handleSelectGroup(targetId);
-    }
   };
 
   const handleDelete = async (level: CategoryLevel, target: SeriesItem) => {
@@ -117,17 +103,7 @@ const SeriesCategoryContent = () => {
   return (
     <>
       {seriesList && seriesList.code !== API_CODE.OK && <ErrorView message={seriesList.message} onRetry={fetchReadSeriesList} />}
-      {seriesList?.code === API_CODE.OK && groups.length === 0 && (
-        <EmptyView
-          message="등록된 그룹이 없어요"
-          action={
-            <Button variant="contained" onClick={() => setDialog({ mode: 'insert', level: 'group' })}>
-              그룹 추가
-            </Button>
-          }
-        />
-      )}
-      {seriesList?.code === API_CODE.OK && groups.length > 0 && (
+      {seriesList?.code === API_CODE.OK && hasGroup && (
         <SeriesCategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
@@ -136,17 +112,7 @@ const SeriesCategoryContent = () => {
           totalPages={totalPages}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
-          onInsert={(level, parentId) => setDialog({ mode: 'insert', level, parentId })}
-          onEdit={(level, target) => setDialog({ mode: 'edit', level, target })}
           onDelete={handleDelete}
-        />
-      )}
-
-      {dialog && (
-        <SeriesFormDialog
-          dialog={dialog}
-          onSaved={(targetId) => handleSaved(dialog, targetId)}
-          onClose={() => setDialog(null)}
         />
       )}
 

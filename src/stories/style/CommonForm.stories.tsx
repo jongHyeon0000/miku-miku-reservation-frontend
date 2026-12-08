@@ -28,7 +28,7 @@ export const AuthForm: Story = {
   ),
 }
 
-/** 분류 폼 창(category/shop/component/ShopFormDialog.tsx 등 5개 축), 마이페이지 비밀번호 변경 창, 상품 상태 전이 창(figure/component/common/FigureStatusModal.tsx). 제목, 내용, 버튼 줄이 MUI 기본 간격으로 붙는다 */
+/** 마이페이지 비밀번호 변경 창, 상품 상태 전이 창(figure/component/common/FigureStatusModal.tsx). 제목, 내용, 버튼 줄이 MUI 기본 간격으로 붙는다 */
 export const FormDialog: Story = {
   name: '모달 > 폼 > 제목, 내용, 버튼 줄',
   render: () => (

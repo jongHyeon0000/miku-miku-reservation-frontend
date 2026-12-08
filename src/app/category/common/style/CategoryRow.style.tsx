@@ -20,12 +20,6 @@ export const Description = styled(Typography)(({ theme }) => ({
   textOverflow: 'ellipsis',
 })) as typeof Typography;
 
-export const ButtonGroup = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexShrink: 0,
-  gap: theme.spacing(0.5),
-}));
-
 export const GroupButton = styled(ListItemButton)(({ theme }) => ({
   borderRadius: theme.shape.borderRadius,
   '&.Mui-selected': {

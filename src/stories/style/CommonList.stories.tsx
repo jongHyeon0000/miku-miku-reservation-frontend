@@ -19,7 +19,7 @@ export default meta
 
 type Story = StoryObj
 
-/** 분류 화면 오른쪽 하위 목록(category/{축}/component/{축}CategoryTree.tsx). 패널 안에 줄들(줄무늬), 쪽 번호 칸, 아래 추가 칸이 차례로 붙는다. 줄들은 줄만 담는 상자 안에 둔다 */
+/** 분류 화면 오른쪽 하위 목록(category/{축}/component/{축}CategoryTree.tsx). 패널 안에 줄들(줄무늬), 쪽 번호 칸, 아래 일괄 삭제 칸이 차례로 붙는다. 줄들은 줄만 담는 상자 안에 둔다 */
 export const CategoryChildPanel: Story = {
   name: '카테고리 > 우측 > 하위 목록 패널',
   render: () => (
@@ -39,14 +39,9 @@ export const CategoryChildPanel: Story = {
         <PageNumbers page={1} totalPages={3} onChange={() => undefined} />
       </PagerRow>
       <AddRow>
-        <Row>
-          <Button variant="outlined" size="small">
-            하위 추가
-          </Button>
-          <Button variant="outlined" size="small" color="error">
-            일괄 삭제
-          </Button>
-        </Row>
+        <Button variant="outlined" size="small" color="error">
+          일괄 삭제
+        </Button>
       </AddRow>
     </Panel>
   ),

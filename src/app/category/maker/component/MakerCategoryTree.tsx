@@ -16,12 +16,6 @@ interface MakerCategoryTreeProps {
   /** 페이지 번호를 눌렀을 때 */
   onChangePage: (page: number) => void;
 
-  /** 제조사 추가 버튼을 눌렀을 때 */
-  onInsert: () => void;
-
-  /** 수정 버튼을 눌렀을 때 */
-  onEdit: (target: MakerItem) => void;
-
   /** 삭제 버튼을 눌렀을 때 */
   onDelete: (target: MakerItem) => void;
 }
@@ -29,7 +23,7 @@ interface MakerCategoryTreeProps {
 /**
  * 제조사 목록. 상위만 있는 축이라 목록 한 단이 곧 분류다(CategoryChildPanel).
  */
-const MakerCategoryTree = ({ groups, page, totalPages, onChangePage, onInsert, onEdit, onDelete }: MakerCategoryTreeProps) => {
+const MakerCategoryTree = ({ groups, page, totalPages, onChangePage, onDelete }: MakerCategoryTreeProps) => {
   const { deleteMakerListLoading, fetchDeleteMakerList } = useDeleteMakerList();
 
   return (
@@ -41,10 +35,8 @@ const MakerCategoryTree = ({ groups, page, totalPages, onChangePage, onInsert, o
       page={page}
       totalPages={totalPages}
       renderRow={(item, select) => (
-        <MakerChildRow item={item} onEdit={() => onEdit(item)} onDelete={() => onDelete(item)} {...select} />
+        <MakerChildRow item={item} onDelete={() => onDelete(item)} {...select} />
       )}
-      addLabel="제조사 추가"
-      onAdd={onInsert}
       deleteListLoading={deleteMakerListLoading}
       fetchDeleteList={fetchDeleteMakerList}
       onChangePage={onChangePage}

@@ -16,7 +16,7 @@ export const CATEGORY_AXIS_NAMES: Record<CategoryAxisKey, string> = {
 /** 주소에 축이 없거나 알 수 없는 값이면 처음 보여 줄 축 */
 export const DEFAULT_CATEGORY_AXIS: CategoryAxisKey = 'shop';
 
-/** 서버가 이름 변경과 삭제를 막아 둔 기본 분류의 이름 */
+/** 서버가 삭제를 막아 둔 기본 분류의 이름 */
 export const PROTECTED_CATEGORY_NAME = '기타';
 
 /** 주소의 ?axis= 값이 축 이름인지 확인 */

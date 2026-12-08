@@ -28,28 +28,13 @@ export const FigureDetailButtons: Story = {
   ),
 }
 
-/** 분류 화면 왼쪽 그룹 패널 머리글의 추가 버튼(category/{축}/component/{축}CategoryTree.tsx, 제조사 포함). 작고 꽉 찬 모양(contained) */
-export const CategoryGroupAddButton: Story = {
-  name: '카테고리 > 좌측 > 그룹 추가 버튼',
-  render: () => (
-    <TonalButton size="small" variant="contained" disableElevation>
-      추가
-    </TonalButton>
-  ),
+/** 분류 화면 오른쪽 패널 머리글의 그룹 삭제 버튼(category/{축}/component/{축}CategoryTree.tsx, 제조사 제외) */
+export const CategoryGroupDeleteButton: Story = {
+  name: '카테고리 > 우측 > 그룹 삭제 버튼',
+  render: () => <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>,
 }
 
-/** 분류 화면 오른쪽 패널 머리글의 그룹 수정, 삭제 버튼(category/{축}/component/{축}CategoryTree.tsx) */
-export const CategoryGroupEditButtons: Story = {
-  name: '카테고리 > 우측 > 그룹 수정, 삭제 버튼',
-  render: () => (
-    <Row>
-      <TonalButton size="small">그룹 수정</TonalButton>
-      <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>
-    </Row>
-  ),
-}
-
-/** 모든 창(분류 폼 창, 템플릿 창, 상품 상태 창, 비밀번호 변경 창 등)의 아래쪽 닫기, 취소 버튼 */
+/** 모든 창(템플릿 창, 상품 상태 창, 비밀번호 변경 창 등)의 아래쪽 닫기, 취소 버튼 */
 export const DialogCloseButton: Story = {
   name: '창 > 하단 > 닫기 버튼',
   render: () => <TonalButton>닫기</TonalButton>,

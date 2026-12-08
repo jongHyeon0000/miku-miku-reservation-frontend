@@ -4,7 +4,6 @@ export const API_CODE = {
 
   /* 사용자가 입력을 고치면 되는 서버 에러 코드 (스낵바에서 warning 으로 보여 준다. 여기 없는 실패 코드는 error) */
   VALIDATION_FAILED: 'VALIDATION_FAILED',
-  DUPLICATE_NAME: 'DUPLICATE_NAME',
   DUPLICATE_ACCOUNT: 'DUPLICATE_ACCOUNT',
   PROTECTED_CATEGORY: 'PROTECTED_CATEGORY',
   LAST_CHILD_CATEGORY: 'LAST_CHILD_CATEGORY',

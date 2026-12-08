@@ -9,7 +9,6 @@ const getSeverity = (code: string): 'success' | 'warning' | 'error' => {
     case API_CODE.OK:
       return 'success';
     case API_CODE.VALIDATION_FAILED:
-    case API_CODE.DUPLICATE_NAME:
     case API_CODE.DUPLICATE_ACCOUNT:
     case API_CODE.PROTECTED_CATEGORY:
     case API_CODE.LAST_CHILD_CATEGORY:

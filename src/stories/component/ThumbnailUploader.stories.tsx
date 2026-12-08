@@ -49,9 +49,9 @@ export default meta
 
 type Story = StoryObj<typeof ThumbnailUploader>
 
-/** 카테고리 추가, 수정 창(src/app/category/{축}/component/{축}FormDialog.tsx)과 상품 폼(src/app/figure/page/FigureFormPage.tsx). 새로 등록할 때의 빈 틀. 눌러서 파일을 고르거나 끌어다 놓는다 */
+/** 상품 폼(src/app/figure/page/FigureFormPage.tsx). 새로 등록할 때의 빈 틀. 눌러서 파일을 고르거나 끌어다 놓는다 */
 export const FormEmpty: Story = {
-  name: '카테고리, 상품 폼 > 썸네일 칸 > 빈 틀',
+  name: '상품 폼 > 썸네일 칸 > 빈 틀',
 }
 
 /** 마이페이지 내 정보(src/app/my-page/component/ProfileView.tsx)의 프로필 이미지. 저장 요청 중에는 막힌다 */

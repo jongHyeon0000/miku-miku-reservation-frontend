@@ -8,11 +8,10 @@ import type { GenreCharacterItem } from '@/app/category/genre-character/interfac
 import useDeleteGenreCharacterList from '@/app/category/genre-character/service/useDeleteGenreCharacterList';
 import { PanelHeader, PanelTop, TreeLayout } from '@/app/category/common/style/CategoryPanel.style';
 import { Panel } from '@/app/common/style/CommonList.style';
-import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style';
-import { Row } from '@/app/common/style/CommonLayout.style';
+import { TonalDangerButton } from '@/app/common/style/CommonButton.style';
 
 interface GenreCharacterCategoryTreeProps {
-  /** 상위 목록 (하위 포함). 비어 있지 않을 때만 쓴다 */
+  /** 상위 목록 (하위 포함) */
   groups: GenreCharacterGroup[];
 
   /** 오른쪽에 하위를 펼칠 상위 id. 없으면 첫 번째 상위 */
@@ -33,12 +32,6 @@ interface GenreCharacterCategoryTreeProps {
   /** 페이지 번호를 눌렀을 때 */
   onChangePage: (page: number) => void;
 
-  /** 추가 버튼을 눌렀을 때. 하위를 추가할 때는 속할 상위 id 를 같이 넘긴다 */
-  onInsert: (level: CategoryLevel, parentId?: number) => void;
-
-  /** 수정 버튼을 눌렀을 때 */
-  onEdit: (level: CategoryLevel, target: GenreCharacterItem) => void;
-
   /** 삭제 버튼을 눌렀을 때 */
   onDelete: (level: CategoryLevel, target: GenreCharacterItem) => void;
 }
@@ -54,8 +47,6 @@ const GenreCharacterCategoryTree = ({
   totalPages,
   onSelectGroup,
   onChangePage,
-  onInsert,
-  onEdit,
   onDelete,
 }: GenreCharacterCategoryTreeProps) => {
   const { deleteGenreCharacterListLoading, fetchDeleteGenreCharacterList } = useDeleteGenreCharacterList();
@@ -69,9 +60,6 @@ const GenreCharacterCategoryTree = ({
         <PanelTop>
           <PanelHeader>
             <Typography variant="h6">그룹</Typography>
-            <TonalButton size="small" variant="contained" disableElevation onClick={() => onInsert('group')}>
-              추가
-            </TonalButton>
           </PanelHeader>
         </PanelTop>
         <List disablePadding>
@@ -94,14 +82,9 @@ const GenreCharacterCategoryTree = ({
         renderHeaderActions={(selectMode) =>
           !isGroupProtected &&
           !selectMode && (
-            <Row>
-              <TonalButton size="small" onClick={() => onEdit('group', selectedGroup)}>
-                그룹 수정
-              </TonalButton>
-              <TonalDangerButton size="small" onClick={() => onDelete('group', selectedGroup)}>
-                그룹 삭제
-              </TonalDangerButton>
-            </Row>
+            <TonalDangerButton size="small" onClick={() => onDelete('group', selectedGroup)}>
+              그룹 삭제
+            </TonalDangerButton>
           )
         }
         locked={isGroupProtected}
@@ -109,10 +92,8 @@ const GenreCharacterCategoryTree = ({
         page={page}
         totalPages={totalPages}
         renderRow={(child, select) => (
-          <GenreCharacterChildRow item={child} onEdit={() => onEdit('child', child)} onDelete={() => onDelete('child', child)} {...select} />
+          <GenreCharacterChildRow item={child} onDelete={() => onDelete('child', child)} {...select} />
         )}
-        addLabel="하위 추가"
-        onAdd={() => onInsert('child', selectedGroup.id)}
         deleteListLoading={deleteGenreCharacterListLoading}
         fetchDeleteList={fetchDeleteGenreCharacterList}
         onChangePage={onChangePage}

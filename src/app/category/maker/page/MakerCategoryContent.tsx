@@ -1,12 +1,9 @@
 import { useState } from 'react';
-import { Button } from '@mui/material';
 import MakerCategoryTree from '@/app/category/maker/component/MakerCategoryTree';
-import MakerFormDialog, { type MakerDialogState } from '@/app/category/maker/component/MakerFormDialog';
 import type { MakerItem } from '@/app/category/maker/interface/MakerItem';
 import useDeleteMaker from '@/app/category/maker/service/useDeleteMaker';
 import useReadMakerList from '@/app/category/maker/service/useReadMakerList';
 import useReadMakerUsage from '@/app/category/maker/service/useReadMakerUsage';
-import EmptyView from '@/app/common/component/EmptyView';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
@@ -14,8 +11,8 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
 /**
- * 제조사 목록과 삭제. 상위만 있는 축이라 목록 한 줄이 곧 분류다. 저장은 MakerFormDialog, 일괄 삭제는 CategoryChildPanel 이 맡는다.
- * 추가, 수정, 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
+ * 제조사 목록과 삭제. 상위만 있는 축이라 목록 한 줄이 곧 분류다. 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다.
+ * 일괄 삭제는 CategoryChildPanel 이 맡고, 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const MakerCategoryContent = () => {
   const showResult = useUiStore((state) => state.showResult);
@@ -24,8 +21,6 @@ const MakerCategoryContent = () => {
   const { makerList, makerListLoading, fetchReadMakerList } = useReadMakerList(page);
   const { deleteMakerLoading, fetchDeleteMaker } = useDeleteMaker();
   const { makerUsageLoading, fetchReadMakerUsage } = useReadMakerUsage();
-
-  const [dialog, setDialog] = useState<MakerDialogState | null>(null);
 
   const makerPageData = makerList?.data;
   const makers = makerPageData ? makerPageData.items : [];
@@ -74,30 +69,14 @@ const MakerCategoryContent = () => {
   return (
     <>
       {makerList && makerList.code !== API_CODE.OK && <ErrorView message={makerList.message} onRetry={fetchReadMakerList} />}
-      {makerList?.code === API_CODE.OK && makers.length === 0 && page === 1 && (
-        <EmptyView
-          message="등록된 제조사가 없어요"
-          action={
-            <Button variant="contained" onClick={() => setDialog({ mode: 'insert' })}>
-              제조사 추가
-            </Button>
-          }
-        />
-      )}
-      {makerList?.code === API_CODE.OK && makers.length > 0 && (
+      {makerList?.code === API_CODE.OK && (
         <MakerCategoryTree
           groups={makers}
           page={page}
           totalPages={totalPages}
           onChangePage={setPage}
-          onInsert={() => setDialog({ mode: 'insert' })}
-          onEdit={(target) => setDialog({ mode: 'edit', target })}
           onDelete={handleDelete}
         />
-      )}
-
-      {dialog && (
-        <MakerFormDialog dialog={dialog} onSaved={() => setDialog(null)} onClose={() => setDialog(null)} />
       )}
 
       <LoadingOverlay open={isBusy} />

@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { Button } from '@mui/material';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
 import ShopCategoryTree from '@/app/category/shop/component/ShopCategoryTree';
-import ShopFormDialog, { type ShopDialogState } from '@/app/category/shop/component/ShopFormDialog';
 import type { ShopItem } from '@/app/category/shop/interface/ShopItem';
 import useDeleteShopGroup from '@/app/category/shop/service/useDeleteShopGroup';
 import useDeleteShop from '@/app/category/shop/service/useDeleteShop';
@@ -10,7 +8,6 @@ import useReadShopList from '@/app/category/shop/service/useReadShopList';
 import useReadShopChildList from '@/app/category/shop/service/useReadShopChildList';
 import useReadShopGroupUsage from '@/app/category/shop/service/useReadShopGroupUsage';
 import useReadShopUsage from '@/app/category/shop/service/useReadShopUsage';
-import EmptyView from '@/app/common/component/EmptyView';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
@@ -18,9 +15,9 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
 /**
- * 판매처 분류 목록과 삭제. 상태(조회 결과, 고른 상위, 열린 창)는 이 컴포넌트가 들고 있다.
- * 저장은 ShopFormDialog, 하위 일괄 삭제는 ShopChildPanel 이 맡는다.
- * 추가, 수정, 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
+ * 판매처 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const ShopCategoryContent = () => {
   const showResult = useUiStore((state) => state.showResult);
@@ -33,7 +30,6 @@ const ShopCategoryContent = () => {
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
-  const [dialog, setDialog] = useState<ShopDialogState | null>(null);
 
   const groups = shopList?.data ?? [];
 
@@ -58,16 +54,6 @@ const ShopCategoryContent = () => {
   const handleSelectGroup = (groupId: number) => {
     setSelectedGroupId(groupId);
     setPage(1);
-  };
-
-  /* 저장이 끝나면 창을 닫는다 */
-  const handleSaved = (dialog: ShopDialogState, targetId: number) => {
-    setDialog(null);
-
-    /* 새로 만든 상위는 바로 오른쪽에 펼쳐 보여 준다 */
-    if (dialog.mode === 'insert' && dialog.level === 'group') {
-      handleSelectGroup(targetId);
-    }
   };
 
   const handleDelete = async (level: CategoryLevel, target: ShopItem) => {
@@ -117,17 +103,7 @@ const ShopCategoryContent = () => {
   return (
     <>
       {shopList && shopList.code !== API_CODE.OK && <ErrorView message={shopList.message} onRetry={fetchReadShopList} />}
-      {shopList?.code === API_CODE.OK && groups.length === 0 && (
-        <EmptyView
-          message="등록된 그룹이 없어요"
-          action={
-            <Button variant="contained" onClick={() => setDialog({ mode: 'insert', level: 'group' })}>
-              그룹 추가
-            </Button>
-          }
-        />
-      )}
-      {shopList?.code === API_CODE.OK && groups.length > 0 && (
+      {shopList?.code === API_CODE.OK && hasGroup && (
         <ShopCategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
@@ -136,17 +112,7 @@ const ShopCategoryContent = () => {
           totalPages={totalPages}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
-          onInsert={(level, parentId) => setDialog({ mode: 'insert', level, parentId })}
-          onEdit={(level, target) => setDialog({ mode: 'edit', level, target })}
           onDelete={handleDelete}
-        />
-      )}
-
-      {dialog && (
-        <ShopFormDialog
-          dialog={dialog}
-          onSaved={(targetId) => handleSaved(dialog, targetId)}
-          onClose={() => setDialog(null)}
         />
       )}
 

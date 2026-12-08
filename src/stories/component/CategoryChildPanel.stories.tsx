@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Chip, IconButton } from '@mui/material'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import CategoryChildPanel from '@/app/category/common/component/CategoryChildPanel'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
-import { ButtonGroup } from '@/app/category/common/style/CategoryRow.style'
 import { SelectCheck } from '@/app/common/style/CommonList.style'
 import { API_CODE } from '@/config/axios/constant/apiCode'
 
@@ -29,8 +27,6 @@ const meta: Meta<typeof CategoryChildPanel> = {
     totalPages: { name: '전체 쪽 수' },
     /* 함수와 화면 조각은 입력칸으로 바꿀 수 없어서 조작 칸을 끈다 */
     renderRow: { name: '하위 줄 그리기', control: false },
-    addLabel: { name: '추가 버튼 이름' },
-    onAdd: { name: '추가 누름', control: false },
     deleteListLoading: { name: '일괄 삭제 요청 중' },
     fetchDeleteList: { name: '일괄 삭제 요청', control: false },
     onChangePage: { name: '쪽 바꾸기', control: false },
@@ -38,7 +34,6 @@ const meta: Meta<typeof CategoryChildPanel> = {
   args: {
     title: '샘플 그룹',
     description: '그룹 설명 한 줄입니다',
-    addLabel: '하위 추가',
     childItems: SAMPLE_CHILDREN,
     page: 1,
     totalPages: 1,
@@ -52,14 +47,9 @@ const meta: Meta<typeof CategoryChildPanel> = {
             <Chip label="기본 항목" size="small" variant="outlined" />
           ) : (
             select.selectMode || (
-              <ButtonGroup>
-                <IconButton size="small" aria-label="수정">
-                  <EditOutlinedIcon fontSize="small" />
-                </IconButton>
-                <IconButton size="small" color="error" aria-label="삭제">
-                  <DeleteOutlinedIcon fontSize="small" />
-                </IconButton>
-              </ButtonGroup>
+              <IconButton size="small" color="error" aria-label="삭제">
+                <DeleteOutlinedIcon fontSize="small" />
+              </IconButton>
             )
           )
         }
@@ -68,7 +58,6 @@ const meta: Meta<typeof CategoryChildPanel> = {
     deleteListLoading: false,
     fetchDeleteList: async () => ({ code: API_CODE.OK, message: '', data: null }),
     onChangePage: () => undefined,
-    onAdd: () => undefined,
   },
 }
 
@@ -76,7 +65,7 @@ export default meta
 
 type Story = StoryObj<typeof CategoryChildPanel>
 
-/** 카테고리 화면(판매처, 형태, 시리즈, 장르·캐릭터) 오른쪽 단. 맨 아래 점선 칸에 하위 추가, 일괄 삭제 버튼 (일괄 삭제를 누르면 선택 모드가 된다) */
+/** 카테고리 화면(판매처, 형태, 시리즈, 장르·캐릭터) 오른쪽 단. 맨 아래 점선 칸에 일괄 삭제 버튼 (누르면 선택 모드가 된다) */
 export const CategoryRightPanel: Story = {
   name: '카테고리 > 우측 > 하위 목록 단',
 }
@@ -96,11 +85,10 @@ export const CategoryMakerPanel: Story = {
   args: {
     title: '제조사 목록',
     description: undefined,
-    addLabel: '제조사 추가',
   },
 }
 
-/** 서버가 막아 둔 '기타' 상위. 아래 점선 칸(하위 추가, 일괄 삭제)이 없고, 머리 오른쪽 칸도 비어 있다 */
+/** 서버가 막아 둔 '기타' 상위. 아래 점선 칸(일괄 삭제)이 없고, 머리 오른쪽 칸도 비어 있다 */
 export const CategoryProtectedGroupPanel: Story = {
   name: '카테고리 > 우측 > 기본 항목 상위',
   args: {

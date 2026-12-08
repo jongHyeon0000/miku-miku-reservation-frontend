@@ -1,9 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined'
-import { IconButton, List, ListItemText, Typography } from '@mui/material'
-import { ButtonGroup, Description, GroupButton, TextBox } from '@/app/category/common/style/CategoryRow.style'
+import { List, ListItemText, Typography } from '@mui/material'
+import { Description, GroupButton, TextBox } from '@/app/category/common/style/CategoryRow.style'
 import { RowBox } from '@/app/common/style/CommonList.style'
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style'
 import { BoldText } from '@/app/common/style/CommonText.style'
@@ -34,29 +32,6 @@ export const CategoryRowText: Story = {
           설명이 아주 길어지면 한 줄까지만 보이고 나머지는 말줄임표로 줄어들어요. 설명이 아주 길어지면 한 줄까지만 보이고 나머지는 말줄임표로 줄어들어요.
         </Description>
       </TextBox>
-    </RowBox>
-  ),
-}
-
-/**
- * 분류 줄 오른쪽의 수정, 삭제 버튼 묶음(src/app/category/shop/component/ShopChildRow.tsx 등 5개 축의 하위 줄).
- * 줄어들지 않고 버튼 사이 간격을 맡는다
- */
-export const CategoryRowButtons: Story = {
-  name: '카테고리 > 우측 > 수정 삭제 버튼 묶음',
-  render: () => (
-    <RowBox>
-      <TextBox>
-        <BoldText>샘플 분류</BoldText>
-      </TextBox>
-      <ButtonGroup>
-        <IconButton size="small" aria-label="수정">
-          <EditOutlinedIcon fontSize="small" />
-        </IconButton>
-        <IconButton size="small" color="error" aria-label="삭제">
-          <DeleteOutlinedIcon fontSize="small" />
-        </IconButton>
-      </ButtonGroup>
     </RowBox>
   ),
 }

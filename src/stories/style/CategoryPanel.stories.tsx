@@ -1,12 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import AddOutlinedIcon from '@mui/icons-material/AddOutlined'
 import { Box, List, ListItemText, Typography } from '@mui/material'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
 import { BulkDeleteButton, PanelHeader, PanelTop, TreeLayout } from '@/app/category/common/style/CategoryPanel.style'
 import { GroupButton } from '@/app/category/common/style/CategoryRow.style'
-import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
-import { Row } from '@/app/common/style/CommonLayout.style'
-import { AddButton, AddRow, Panel } from '@/app/common/style/CommonList.style'
+import { TonalDangerButton } from '@/app/common/style/CommonButton.style'
+import { AddRow, Panel } from '@/app/common/style/CommonList.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 패널을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -19,7 +17,7 @@ type Story = StoryObj
 
 /**
  * 카테고리 화면의 상위, 하위 두 칸 목록(판매처, 형태, 시리즈, 장르·캐릭터 공통.
- * 예: src/app/category/shop/component/ShopCategoryTree.tsx). 왼쪽은 상위 목록, 오른쪽(CategoryChildPanel)은 고른 상위의 하위 목록과 맨 아래 점선 칸(하위 추가, 일괄 삭제)
+ * 예: src/app/category/shop/component/ShopCategoryTree.tsx). 왼쪽은 상위 목록, 오른쪽(CategoryChildPanel)은 고른 상위의 하위 목록과 맨 아래 점선 칸(일괄 삭제)
  */
 export const CategoryTwoPanelTree: Story = {
   name: '카테고리 > 목록 > 상위와 하위 두 칸',
@@ -29,9 +27,6 @@ export const CategoryTwoPanelTree: Story = {
         <PanelTop>
           <PanelHeader>
             <Typography variant="h6">그룹</Typography>
-            <TonalButton size="small" variant="contained" disableElevation>
-              추가
-            </TonalButton>
           </PanelHeader>
         </PanelTop>
         <List disablePadding>
@@ -54,10 +49,7 @@ export const CategoryTwoPanelTree: Story = {
         <PanelTop>
           <PanelHeader>
             <Typography variant="h6">샘플 그룹 하나</Typography>
-            <Row>
-              <TonalButton size="small">그룹 수정</TonalButton>
-              <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>
-            </Row>
+            <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>
           </PanelHeader>
         </PanelTop>
         <Box>
@@ -65,14 +57,9 @@ export const CategoryTwoPanelTree: Story = {
           <CategoryRow name="샘플 하위 둘" />
         </Box>
         <AddRow>
-          <Row>
-            <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />}>
-              하위 추가
-            </AddButton>
-            <BulkDeleteButton variant="outlined" size="small" color="error">
-              일괄 삭제
-            </BulkDeleteButton>
-          </Row>
+          <BulkDeleteButton variant="outlined" size="small" color="error">
+            일괄 삭제
+          </BulkDeleteButton>
         </AddRow>
       </Panel>
     </TreeLayout>
@@ -90,9 +77,6 @@ export const CategorySinglePanel: Story = {
       <PanelTop>
         <PanelHeader>
           <Typography variant="h6">제조사 목록</Typography>
-          <TonalButton size="small" variant="contained" disableElevation>
-            제조사 추가
-          </TonalButton>
         </PanelHeader>
       </PanelTop>
       <Box>

@@ -179,39 +179,7 @@ export const validateNewPasswordConfirm = (confirm: string, formValues: { newPas
 };
 
 /**
- * [카테고리 페이지]
- *
- * 분류 이름: 앞뒤 공백을 뺀 1~100자
- */
-export const validateCategoryName = (value: string): string | undefined => {
-  const trimmed = value.trim();
-
-  if (trimmed === '') {
-    return '이름을 입력해 주세요.';
-  }
-
-  if (trimmed.length > 100) {
-    return '이름은 100자 이하로 입력해 주세요.';
-  }
-
-  return undefined;
-};
-
-/**
- * [카테고리 페이지]
- *
- * 분류 설명: 선택 입력, 1000자 이하
- */
-export const validateCategoryDescription = (value: string): string | undefined => {
-  if (value.length > 1000) {
-    return '설명은 1000자 이하로 입력해 주세요.';
-  }
-
-  return undefined;
-};
-
-/**
- * [카테고리 페이지, 상품 폼, 상품 설명 에디터]
+ * [상품 폼, 마이페이지, 상품 설명 에디터]
  *
  * 썸네일 파일: 한 장, 확장자(jpg, jpeg, png, gif, webp), 5MB 이하
  * 고른 파일이나 끌어다 놓은 파일 목록을 그대로 받는다. 파일 내용(실제 이미지인지)은 서버만 검사한다.
