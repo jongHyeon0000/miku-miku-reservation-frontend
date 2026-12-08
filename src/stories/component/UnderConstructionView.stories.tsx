@@ -15,3 +15,8 @@ type Story = StoryObj<typeof UnderConstructionView>
 export const StatsBody: Story = {
   name: '통계 > 본문 > 화면 전체',
 }
+
+/** 소개 화면의 분류, 등록, 검색, 상태 전이, 알림 장면(src/app/welcome-intro/component/WelcomeIntro*Scene.tsx) 전체. 장면 개편 전까지 쓴다 */
+export const WelcomeIntroScene: Story = {
+  name: '소개 > 2~6번 장면 > 화면 전체',
+}
