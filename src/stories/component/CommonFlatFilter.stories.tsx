@@ -50,9 +50,9 @@ export const FigureSortFilter: Story = {
   },
 }
 
-/** 커뮤니티 목록 제목 줄 오른쪽 검색 줄의 검색 대상(community/component/list/PostSearchBar.tsx). 전체 항목 없이 항상 하나가 골라져 있다 */
-export const CommunitySearchType: Story = {
-  name: '커뮤니티 목록 > 검색 줄 > 검색 대상',
+/** 검색 줄(common/component/CommonSearchBar.tsx)의 검색 대상. 커뮤니티 목록과 템플릿 창이 같이 쓴다. 전체 항목 없이 항상 하나가 골라져 있다 */
+export const SearchBarSearchType: Story = {
+  name: '커뮤니티 목록, 템플릿 창 > 검색 줄 > 검색 대상',
   args: {
     options: [
       { value: 'TITLE_CONTENT', label: '제목+내용' },
@@ -61,18 +61,5 @@ export const CommunitySearchType: Story = {
       { value: 'AUTHOR', label: '작성자' },
     ],
     value: 'TITLE_CONTENT',
-  },
-}
-
-/** 템플릿 가져오기 창 탭 아래 검색 줄의 검색 대상(category/template/component/TemplateSearchBar.tsx). 전체 항목 없이 항상 하나가 골라져 있다 */
-export const TemplateSearchType: Story = {
-  name: '템플릿 창 > 검색 줄 > 검색 대상',
-  args: {
-    options: [
-      { value: 'NAME_ITEM', label: '템플릿+항목' },
-      { value: 'NAME', label: '템플릿' },
-      { value: 'ITEM', label: '항목' },
-    ],
-    value: 'NAME_ITEM',
   },
 }

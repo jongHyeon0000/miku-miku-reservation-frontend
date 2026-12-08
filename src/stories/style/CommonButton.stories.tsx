@@ -40,15 +40,9 @@ export const DialogCloseButton: Story = {
   render: () => <TonalButton>닫기</TonalButton>,
 }
 
-/** 커뮤니티 목록 제목 줄 오른쪽 검색 줄의 검색 버튼(community/component/list/PostSearchBar.tsx). 검색어 칸 오른쪽 */
-export const CommunitySearchButton: Story = {
-  name: '커뮤니티 목록 > 검색 줄 > 검색 버튼',
-  render: () => <TonalButton type="submit">검색</TonalButton>,
-}
-
-/** 템플릿 가져오기 창 탭 아래 검색 줄의 검색 버튼(category/template/component/TemplateSearchBar.tsx). 검색어 칸 오른쪽 */
-export const TemplateSearchButton: Story = {
-  name: '템플릿 창 > 검색 줄 > 검색 버튼',
+/** 검색 줄(common/component/CommonSearchBar.tsx)의 검색 버튼. 커뮤니티 목록과 템플릿 창이 같이 쓴다. 검색어 칸 오른쪽 */
+export const SearchBarSearchButton: Story = {
+  name: '커뮤니티 목록, 템플릿 창 > 검색 줄 > 검색 버튼',
   render: () => <TonalButton type="submit">검색</TonalButton>,
 }
 

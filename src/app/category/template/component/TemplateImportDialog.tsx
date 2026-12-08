@@ -5,8 +5,7 @@ import { CATEGORY_AXIS_NAMES } from '@/app/category/common/constant/categoryAxes
 import { Panel } from '@/app/common/style/CommonList.style';
 import TemplateFoundItems from '@/app/category/template/component/TemplateFoundItems';
 import TemplateImportConfirmDialog from '@/app/category/template/component/TemplateImportConfirmDialog';
-import TemplateSearchBar from '@/app/category/template/component/TemplateSearchBar';
-import { DEFAULT_TEMPLATE_SEARCH_TYPE } from '@/app/category/template/constant/templateSearchTypes';
+import { DEFAULT_TEMPLATE_SEARCH_TYPE, TEMPLATE_SEARCH_TYPE_OPTIONS, type TemplateSearchType } from '@/app/category/template/constant/templateSearchTypes';
 import { TEMPLATE_TYPE_AXES, TEMPLATE_TYPES, type TemplateType } from '@/app/category/template/constant/templateType';
 import type { Template } from '@/app/category/template/interface/Template';
 import type { TemplateImportPreview } from '@/app/category/template/interface/TemplateImportPreview';
@@ -14,11 +13,13 @@ import type { TemplateSearchValues } from '@/app/category/template/interface/Tem
 import useImportTemplate from '@/app/category/template/service/useImportTemplate';
 import useReadTemplateImportPreview from '@/app/category/template/service/useReadTemplateImportPreview';
 import useReadTemplateList from '@/app/category/template/service/useReadTemplateList';
+import CommonSearchBar from '@/app/common/component/CommonSearchBar';
 import EmptyView from '@/app/common/component/EmptyView';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
+import type { CommonSearchValues } from '@/app/common/interface/CommonSearchValues';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
-import { FormActions } from '@/app/common/style/CommonForm.style';
+import { FieldStack, FormActions } from '@/app/common/style/CommonForm.style';
 import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
@@ -62,6 +63,11 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
 
   const handleTabChange = (_event: SyntheticEvent, value: TemplateType) => setTab(value);
 
+  const handleSearch = (values: CommonSearchValues) => {
+    const searchType = values.searchType as TemplateSearchType;
+    setSearch({ searchType: searchType, keyword: values.keyword });
+  };
+
   const handleSearchReset = () => setSearch(INITIAL_TEMPLATE_SEARCH);
 
   const handleImportClick = async (template: Template) => {
@@ -101,42 +107,47 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
             <Tab key={type} value={type} label={CATEGORY_AXIS_NAMES[TEMPLATE_TYPE_AXES[type]]} />
           ))}
         </UnderlineTabs>
-        <TemplateSearchBar
-          key={`${search.searchType}:${search.keyword}`}
-          value={search}
-          onSearch={setSearch}
-          onReset={handleSearchReset}
-        />
 
-        {templateList && templateList.code !== API_CODE.OK && (
-          <ErrorView message={templateList.message} onRetry={fetchReadTemplateList} />
-        )}
-        {templateList?.code === API_CODE.OK && templates.length === 0 && (
-          <EmptyView message={searching ? '검색 결과가 없어요' : '가져올 수 있는 템플릿이 없어요'} />
-        )}
-        {templates.length > 0 && (
-          <Panel>
-            {templates.map((template) => (
-              <CategoryRow
-                key={template.templateId}
-                name={template.name}
-                description={template.description}
-                thumbnailUrl={template.thumbnailUrl}
-                actions={
-                  <>
-                    <TemplateFoundItems template={template} />
-                    <Typography variant="mono" color="text.secondary" noWrap>
-                      {template.itemCount}개
-                    </Typography>
-                    <TonalButton size="small" onClick={() => handleImportClick(template)}>
-                      가져오기
-                    </TonalButton>
-                  </>
-                }
-              />
-            ))}
-          </Panel>
-        )}
+        {/* 검색 줄과 목록(또는 빈 화면, 오류) 사이를 띄운다 */}
+        <FieldStack>
+          <CommonSearchBar
+            key={`${search.searchType}:${search.keyword}`}
+            options={TEMPLATE_SEARCH_TYPE_OPTIONS}
+            value={search}
+            onSearch={handleSearch}
+            onReset={handleSearchReset}
+          />
+
+          {templateList && templateList.code !== API_CODE.OK && (
+            <ErrorView message={templateList.message} onRetry={fetchReadTemplateList} />
+          )}
+          {templateList?.code === API_CODE.OK && templates.length === 0 && (
+            <EmptyView message={searching ? '검색 결과가 없어요' : '가져올 수 있는 템플릿이 없어요'} />
+          )}
+          {templates.length > 0 && (
+            <Panel>
+              {templates.map((template) => (
+                <CategoryRow
+                  key={template.templateId}
+                  name={template.name}
+                  description={template.description}
+                  thumbnailUrl={template.thumbnailUrl}
+                  actions={
+                    <>
+                      <TemplateFoundItems template={template} />
+                      <Typography variant="mono" color="text.secondary" noWrap>
+                        {template.itemCount}개
+                      </Typography>
+                      <TonalButton size="small" onClick={() => handleImportClick(template)}>
+                        가져오기
+                      </TonalButton>
+                    </>
+                  }
+                />
+              ))}
+            </Panel>
+          )}
+        </FieldStack>
       </DialogContent>
       <FormActions>
         <TonalButton onClick={onClose}>닫기</TonalButton>

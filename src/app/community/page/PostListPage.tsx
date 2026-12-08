@@ -1,13 +1,14 @@
 import { Button, Typography } from '@mui/material';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import CommonSearchBar from '@/app/common/component/CommonSearchBar';
 import EmptyView from '@/app/common/component/EmptyView';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
+import type { CommonSearchValues } from '@/app/common/interface/CommonSearchValues';
 import { EndRow } from '@/app/common/style/CommonLayout.style';
 import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonPage.style';
 import PostListTable from '@/app/community/component/list/PostListTable';
-import PostSearchBar from '@/app/community/component/list/PostSearchBar';
-import type { PostSearchValues } from '@/app/community/interface/PostListQuery';
+import { POST_SEARCH_TYPE_OPTIONS, type PostSearchType } from '@/app/community/constant/postSearchTypes';
 import useReadPostList from '@/app/community/service/useReadPostList';
 import { toPostListQuery, toPostListSearchParams } from '@/app/community/utils/PostUtils';
 import { API_CODE } from '@/config/axios/constant/apiCode';
@@ -39,8 +40,9 @@ const PostListPage = () => {
   };
 
   /* 검색 결과는 쪽 수가 달라서 1쪽부터 본다. 작성자 조건은 그대로 둔다 */
-  const handleSearch = (values: PostSearchValues) => {
-    setSearchParams(toPostListSearchParams({ ...query, ...values, page: 1 }));
+  const handleSearch = (values: CommonSearchValues) => {
+    const searchType = values.searchType as PostSearchType;
+    setSearchParams(toPostListSearchParams({ ...query, searchType: searchType, keyword: values.keyword, page: 1 }));
   };
 
   /* 작성자, 검색 대상, 검색어, 쪽 조건을 모두 떼고 전체 목록 1쪽을 본다 */
@@ -79,7 +81,13 @@ const PostListPage = () => {
           )}
         </PageTitle>
         {/* 주소의 검색 조건이 바뀌면(뒤로 가기 등) 칸을 새로 그려 처음 값을 다시 맞춘다 */}
-        <PostSearchBar key={`${query.searchType}:${query.keyword}`} value={query} onSearch={handleSearch} onReset={handleReset} />
+        <CommonSearchBar
+          key={`${query.searchType}:${query.keyword}`}
+          options={POST_SEARCH_TYPE_OPTIONS}
+          value={query}
+          onSearch={handleSearch}
+          onReset={handleReset}
+        />
       </PageHeader>
 
       {postListPage && postListPage.code !== API_CODE.OK && <ErrorView message={postListPage.message} onRetry={fetchReadPostList} />}
