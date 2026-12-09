@@ -57,7 +57,7 @@ export default meta
 
 type Story = StoryObj<typeof GnbShopPanel>
 
-/** 상단 메뉴(src/app/common/component/GNB.tsx)의 '판매처' 탭에 마우스를 올리면 메뉴 아래로 펼쳐지는 패널. 주소가 있는 판매처는 새 탭으로 열리고 없는 곳은 흐리게 보인다 */
+/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처' 탭에 마우스를 올리면 메뉴 아래로 펼쳐지는 패널. 주소가 있는 판매처는 새 탭으로 열리고 없는 곳은 흐리게 보인다 */
 export const GnbShopPanelOpen: Story = {
   name: '상단 메뉴 > 판매처 탭 아래 > 바로가기 패널',
 }

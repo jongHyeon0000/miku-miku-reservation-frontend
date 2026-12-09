@@ -74,7 +74,7 @@ export default meta
 
 type Story = StoryObj<typeof CommonProfilePopover>
 
-/** 상단 메뉴 오른쪽 내 사진(common/component/GNB.tsx). 사진 오른쪽 끝에 맞춰 뜨고, 버튼은 내 프로필 보기와 로그아웃 */
+/** 상단 메뉴 오른쪽 내 사진(common/component/CommonGnb.tsx). 사진 오른쪽 끝에 맞춰 뜨고, 버튼은 내 프로필 보기와 로그아웃 */
 export const GnbMyProfile: Story = {
   name: '상단 메뉴 > 내 사진 > 프로필 팝오버',
   args: {

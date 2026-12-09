@@ -11,7 +11,7 @@ export default meta
 
 type Story = StoryObj
 
-/** 상단 메뉴 탭(common/component/GNB.tsx). 판매처 패널이 열려 있는 동안은 해당 탭이 마우스를 올린 모양(shop-open) */
+/** 상단 메뉴 탭(common/component/CommonGnb.tsx). 판매처 패널이 열려 있는 동안은 해당 탭이 마우스를 올린 모양(shop-open) */
 export const GnbTabs: Story = {
   name: '상단 메뉴 > 탭 줄 > 메뉴 탭',
   render: () => (

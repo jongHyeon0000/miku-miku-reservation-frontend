@@ -104,7 +104,7 @@ export const ErrorState: Story = {
   ),
 }
 
-/** 상단 메뉴 오른쪽 사진(common/component/GNB.tsx), 커뮤니티 글 상세 작성자(community/component/detail/PostDetailCard.tsx), 댓글(PostCommentItem.tsx, PostCommentForm.tsx). 작은 동그란 사진이고, 사진이 없으면 기본 사람 모양 */
+/** 상단 메뉴 오른쪽 사진(common/component/CommonGnb.tsx), 커뮤니티 글 상세 작성자(community/component/detail/PostDetailCard.tsx), 댓글(PostCommentItem.tsx, PostCommentForm.tsx). 작은 동그란 사진이고, 사진이 없으면 기본 사람 모양 */
 export const SmallAvatar: Story = {
   name: '상단 메뉴, 커뮤니티 > 작성자 > 작은 사진',
   render: () => (

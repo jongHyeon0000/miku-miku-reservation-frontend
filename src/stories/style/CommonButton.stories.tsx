@@ -46,7 +46,7 @@ export const SearchBarSearchButton: Story = {
   render: () => <TonalButton type="submit">검색</TonalButton>,
 }
 
-/** 상단 메뉴 내 사진의 프로필 팝오버(common/component/GNB.tsx) 맨 아래 버튼 줄. 반씩 나눈 내 프로필 보기와 로그아웃 */
+/** 상단 메뉴 내 사진의 프로필 팝오버(common/component/CommonGnb.tsx) 맨 아래 버튼 줄. 반씩 나눈 내 프로필 보기와 로그아웃 */
 export const GnbProfileButtons: Story = {
   name: '상단 메뉴 > 프로필 팝오버 > 내 프로필 보기, 로그아웃',
   render: () => (

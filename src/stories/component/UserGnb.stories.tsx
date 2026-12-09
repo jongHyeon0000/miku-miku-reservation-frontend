@@ -1,6 +1,6 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import GNB from '@/app/common/component/GNB'
+import UserGnb from '@/app/common/component/UserGnb'
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup'
 import { shopKeys } from '@/app/category/shop/constant/shopQueryKeys'
 import { notificationKeys } from '@/app/notification/constant/notificationQueryKeys'
@@ -81,23 +81,23 @@ const withAuth = (loggedIn: boolean, user: UserInfo | null): Decorator => {
 }
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 상단 메뉴를 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
-const meta: Meta<typeof GNB> = {
-  title: '공통 컴포넌트/상단 메뉴 [GNB.tsx]',
-  component: GNB,
+const meta: Meta<typeof UserGnb> = {
+  title: '공통 컴포넌트/사용자 상단 메뉴 [UserGnb.tsx]',
+  component: UserGnb,
 }
 
 export default meta
 
-type Story = StoryObj<typeof GNB>
+type Story = StoryObj<typeof UserGnb>
 
-/** 앱 전체(src/App.tsx)의 맨 위 고정 메뉴. 로그인한 상태. 메뉴 탭, 판매처 탭(마우스를 올리면 패널이 열린다), 알림 종(빨간 숫자, 누르면 알림 팝오버. 서버가 없어서 목록은 읽기 실패로 보인다), 프로필 버튼(누르면 프로필 팝오버: 내 프로필 보기, 로그아웃) */
+/** 사용자 화면(src/App.tsx, /admin 이 아닌 주소)의 맨 위 고정 메뉴. 로그인한 상태. 메뉴 탭, 판매처 탭(마우스를 올리면 패널이 열린다), 알림 종(빨간 숫자, 누르면 알림 팝오버. 서버가 없어서 목록은 읽기 실패로 보인다), 프로필 버튼(누르면 프로필 팝오버: 내 프로필 보기, 로그아웃) */
 export const GnbLoggedIn: Story = {
-  name: '앱 전체 > 맨 위 > 로그인 상태 메뉴',
+  name: '사용자 화면 > 맨 위 > 로그인 상태 메뉴',
   decorators: [withAuth(true, SAMPLE_USER)],
 }
 
-/** 앱 전체(src/App.tsx)의 맨 위 고정 메뉴. 로그인하지 않은 상태. 로고와 로그인 버튼만 보인다 */
+/** 사용자 화면(src/App.tsx, /admin 이 아닌 주소)의 맨 위 고정 메뉴. 로그인하지 않은 상태. 로고와 로그인 버튼만 보인다 */
 export const GnbLoggedOut: Story = {
-  name: '앱 전체 > 맨 위 > 비로그인 상태 메뉴',
+  name: '사용자 화면 > 맨 위 > 비로그인 상태 메뉴',
   decorators: [withAuth(false, null)],
 }

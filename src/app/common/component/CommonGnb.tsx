@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AppBar, Button, IconButton, Tab, Toolbar, Typography } from '@mui/material';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import useAuth from '@/app/auth/service/useAuth';
-import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
-import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
-import useReadShopList from '@/app/category/shop/service/useReadShopList';
 import CommonProfilePopover from '@/app/common/component/CommonProfilePopover';
-import GnbShopPanel from '@/app/common/component/GnbShopPanel';
 import mainIcon from '@/assets/common/main-icon.png';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
@@ -15,65 +11,46 @@ import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { HoverTabs } from '@/app/common/style/CommonTabs.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 import NotificationBell from '@/app/notification/component/NotificationBell';
-import { API_CODE } from '@/config/axios/constant/apiCode';
-import { APP_ROUTES } from '@/config/route/RoutesConfig';
+import type { RouteType } from '@/config/route/RoutesConfig';
 import { useUiStore } from '@/store/uiStore';
 import { styled } from '@mui/material/styles';
 
 /** 화면에 보이는 앱 이름. index.html 의 <title> 은 코드가 아니라서 같은 글자를 따로 적는다 */
 const APP_NAME = '미쿠미쿠예약시스템';
 
+interface CommonGnbProps {
+  /** 로고를 누르면 가는 주소 */
+  homePath: string;
+
+  /** 메뉴 탭으로 보여 줄 라우트 */
+  routes: readonly RouteType[];
+
+  /** 알림 종 왼쪽에 회색 글자로 보이는 모드 이름 (예: 관리자 모드) */
+  modeText?: string;
+
+  /** 라우트 탭들 뒤에 붙는 탭 하나 (예: 판매처). Tabs 의 바로 아래 자식이어야 해서 Tab 하나만 받는다 */
+  extraTab?: ReactNode;
+
+  /** 메뉴 줄 아래로 펼쳐지는 패널 (예: 판매처 패널) */
+  panel?: ReactNode;
+
+  /** 로그인하지 않았을 때 오른쪽 끝에 보이는 버튼 (예: 로그인) */
+  guestAction?: ReactNode;
+}
+
 /**
-* 상단 메뉴에 나올 라우트 (APP_ROUTES 에서 type 이 gnb 인 것)
-* */
-const GNB_ROUTES = APP_ROUTES.filter((route) => route.type === 'gnb');
-
-/** 판매처 탭은 이동하는 주소가 없어서 라우트 표에 없다. 라우트 탭들 뒤에 붙인다 */
-/** 기본 분류 '기타'와, 빠진 뒤 하위가 하나도 없는 상위를 뺀 판매처 목록 */
-const toVisibleShopGroups = (groups: ShopGroup[]): ShopGroup[] => {
-  const namedGroups = groups.filter((group) => group.name !== PROTECTED_CATEGORY_NAME);
-  const trimmedGroups = namedGroups.map((group) => ({
-    ...group,
-    children: group.children.filter((shop) => shop.name !== PROTECTED_CATEGORY_NAME),
-  }));
-
-  return trimmedGroups.filter((group) => group.children.length > 0);
-};
-
-/** 탭에서 패널로 마우스가 건너가는 사이에 닫히지 않도록 닫기를 미루는 시간(ms) */
-const SHOP_CLOSE_DELAY = 150;
-
-/**
- * 상단 고정 메뉴바
- * 로그인하면 메뉴 탭과 프로필 메뉴가, 하지 않았으면 로그인 버튼이 보인다.
+ * 상단 고정 메뉴바의 공통 틀 (UserGnb, AdminGnb 가 쓴다)
+ * 로고, 메뉴 탭 줄, 알림 종, 프로필 사진과 팝오버(내 프로필 보기, 로그아웃)를 그리고, 메뉴와 덧붙는 칸은 쓰는 쪽이 넘긴다.
  */
-const GNB = () => {
+const CommonGnb = ({ homePath, routes, modeText, extraTab, panel, guestAction }: CommonGnbProps) => {
   const { user, isAuthenticated, logout } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const showSnackbar = useUiStore((state) => state.showSnackbar);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const { shopList } = useReadShopList(isAuthenticated);
-  const [shopOpen, setShopOpen] = useState<boolean>(false);
-  const shopCloseTimer = useRef<number | undefined>(undefined);
-
-  useEffect(() => () => window.clearTimeout(shopCloseTimer.current), []);
-
-  /* 기본 분류 '기타'와, 빠진 뒤 하위가 하나도 없는 상위는 패널에 보이지 않는다 */
-  const shopGroups = shopList?.code === API_CODE.OK ? toVisibleShopGroups(shopList.data ?? []) : [];
 
   /* 현재 주소가 속한 메뉴 탭 (상품 상세 같은 하위 주소도 '상품' 탭으로 본다) */
-  const activeRoute = GNB_ROUTES.find((route) => pathname === route.path || pathname.startsWith(`${route.path}/`));
-
-  const handleShopEnter = () => {
-    window.clearTimeout(shopCloseTimer.current);
-    setShopOpen(true);
-  };
-
-  const handleShopLeave = () => {
-    window.clearTimeout(shopCloseTimer.current);
-    shopCloseTimer.current = window.setTimeout(() => setShopOpen(false), SHOP_CLOSE_DELAY);
-  };
+  const activeRoute = routes.find((route) => pathname === route.path || pathname.startsWith(`${route.path}/`));
 
   const handleOpenMenu = (event: MouseEvent<HTMLElement>) => setAnchorEl(event.currentTarget);
   const handleCloseMenu = () => setAnchorEl(null);
@@ -93,7 +70,7 @@ const GNB = () => {
   return (
     <GnbBar position="sticky" elevation={0}>
       <Toolbar>
-        <Brand variant="h6" component={Link} to="/">
+        <Brand variant="h6" component={Link} to={homePath}>
           <BrandIcon src={mainIcon} alt="" />
           {APP_NAME}
         </Brand>
@@ -101,21 +78,17 @@ const GNB = () => {
         {isAuthenticated ? (
           <>
             <NavTabs value={activeRoute?.path ?? false}>
-              {GNB_ROUTES.map((route) => (
+              {routes.map((route) => (
                 <Tab key={route.path} value={route.path} label={route.nameKr} component={Link} to={route.path} />
               ))}
-              {shopGroups.length > 0 && (
-                <Tab
-                  key="shop"
-                  value="shop"
-                  label="판매처"
-                  className={shopOpen ? 'shop-open' : undefined}
-                  onMouseEnter={handleShopEnter}
-                  onMouseLeave={handleShopLeave}
-                />
-              )}
+              {extraTab}
             </NavTabs>
 
+            {modeText && (
+              <ModeText variant="body2">
+                {modeText}
+              </ModeText>
+            )}
             <NotificationBell />
             <IconButton aria-label="프로필 메뉴" onClick={handleOpenMenu}>
               {user!.thumbnailUrl ? (
@@ -144,20 +117,16 @@ const GNB = () => {
         ) : (
           <>
             <Spacer />
-            <Button color="primary" component={Link} to="/login">
-              로그인
-            </Button>
+            {guestAction}
           </>
         )}
       </Toolbar>
-      {isAuthenticated && (
-        <GnbShopPanel groups={shopGroups} open={shopOpen} onMouseEnter={handleShopEnter} onMouseLeave={handleShopLeave} />
-      )}
+      {isAuthenticated && panel}
     </GnbBar>
   );
 };
 
-export default GNB;
+export default CommonGnb;
 
 /** ───────── styles ───────── */
 
@@ -181,6 +150,12 @@ const BrandIcon = styled('img')(({ theme }) => ({
 }));
 
 const Spacer = styled('div')({ flexGrow: 1 });
+
+/** 알림 종 왼쪽 모드 이름. 종 버튼 안쪽 여백에 기본 간격을 더해 살짝 띄운다 */
+const ModeText = styled(Typography)(({ theme }) => ({
+  marginRight: theme.spacing(1),
+  color: theme.palette.text.secondary,
+}));
 
 /** 상단 메뉴 탭 줄. 남는 폭을 차지하고 로고와 간격을 둔다 */
 const NavTabs = styled(HoverTabs)(({ theme }) => ({
