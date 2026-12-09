@@ -57,21 +57,17 @@ const UserGnb = () => {
 
   const isAdmin = user?.role === 'ADMIN';
 
-  /* 판매처 이동은 보여 줄 판매처가 있을 때만, 관리자 이동은 관리자일 때만 붙인다 */
-  const extraTabs: ReactNode[] = [];
-
-  if (shopGroups.length > 0) {
-    extraTabs.push(
-      <Tab
-        key="shop"
-        value="shop"
-        label="판매처 이동"
-        className={shopOpen ? 'shop-open' : undefined}
-        onMouseEnter={handleShopEnter}
-        onMouseLeave={handleShopLeave}
-      />,
-    );
-  }
+  /* 판매처 이동은 판매처가 없어도 항상(패널이 비어서 열린다), 관리자 이동은 관리자일 때만 붙인다 */
+  const extraTabs: ReactNode[] = [
+    <Tab
+      key="shop"
+      value="shop"
+      label="판매처 이동"
+      className={shopOpen ? 'shop-open' : undefined}
+      onMouseEnter={handleShopEnter}
+      onMouseLeave={handleShopLeave}
+    />,
+  ];
 
   if (isAdmin) {
     extraTabs.push(<Tab key="admin" value="/admin" label="관리자 이동" component={Link} to="/admin" />);

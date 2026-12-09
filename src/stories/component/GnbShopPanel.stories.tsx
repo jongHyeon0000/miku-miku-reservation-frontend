@@ -61,3 +61,11 @@ type Story = StoryObj<typeof GnbShopPanel>
 export const GnbShopPanelOpen: Story = {
   name: '상단 메뉴 > 판매처 이동 탭 아래 > 판매처 이동 패널',
 }
+
+/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처 이동' 패널. 보여 줄 판매처가 없을 때('기타'만 있거나 아직 못 읽음) 빈 띠로 열린다 */
+export const ShopPanelEmpty: Story = {
+  name: '상단 메뉴 > 판매처 이동 탭 아래 > 판매처 없음',
+  args: {
+    groups: [],
+  },
+}
