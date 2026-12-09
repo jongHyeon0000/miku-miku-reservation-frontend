@@ -26,7 +26,7 @@ const SAMPLE_GROUPS: ShopGroup[] = [
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 판매처 패널을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta<typeof GnbShopPanel> = {
-  title: '공통 컴포넌트/판매처 바로가기 패널 [GnbShopPanel.tsx]',
+  title: '공통 컴포넌트/판매처 이동 패널 [GnbShopPanel.tsx]',
   component: GnbShopPanel,
   /* 패널은 상단 메뉴 바로 아래에 붙도록 위치가 정해져 있어서, 상단 메뉴 모양의 바를 기준으로 그린다 */
   decorators: [
@@ -57,7 +57,7 @@ export default meta
 
 type Story = StoryObj<typeof GnbShopPanel>
 
-/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처' 탭에 마우스를 올리면 메뉴 아래로 펼쳐지는 패널. 주소가 있는 판매처는 새 탭으로 열리고 없는 곳은 흐리게 보인다 */
+/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처 이동' 탭에 마우스를 올리면 메뉴 아래로 펼쳐지는 패널. 주소가 있는 판매처는 새 탭으로 열리고 없는 곳은 흐리게 보인다 */
 export const GnbShopPanelOpen: Story = {
-  name: '상단 메뉴 > 판매처 탭 아래 > 바로가기 패널',
+  name: '상단 메뉴 > 판매처 이동 탭 아래 > 판매처 이동 패널',
 }

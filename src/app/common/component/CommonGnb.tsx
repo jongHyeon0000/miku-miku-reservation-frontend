@@ -28,10 +28,10 @@ interface CommonGnbProps {
   /** 알림 종 왼쪽에 회색 글자로 보이는 모드 이름 (예: 관리자 모드) */
   modeText?: string;
 
-  /** 라우트 탭들 뒤에 붙는 탭 하나 (예: 판매처). Tabs 의 바로 아래 자식이어야 해서 Tab 하나만 받는다 */
-  extraTab?: ReactNode;
+  /** 라우트 탭들 뒤에 붙는 탭 목록 (예: 판매처 이동, 관리자 이동). Tabs 는 Fragment 안의 탭을 알아보지 못해서 배열로 받는다 */
+  extraTabs?: ReactNode[];
 
-  /** 메뉴 줄 아래로 펼쳐지는 패널 (예: 판매처 패널) */
+  /** 메뉴 줄 아래로 펼쳐지는 패널 (예: 판매처 이동 패널) */
   panel?: ReactNode;
 
   /** 로그인하지 않았을 때 오른쪽 끝에 보이는 버튼 (예: 로그인) */
@@ -42,7 +42,7 @@ interface CommonGnbProps {
  * 상단 고정 메뉴바의 공통 틀 (UserGnb, AdminGnb 가 쓴다)
  * 로고, 메뉴 탭 줄, 알림 종, 프로필 사진과 팝오버(내 프로필 보기, 로그아웃)를 그리고, 메뉴와 덧붙는 칸은 쓰는 쪽이 넘긴다.
  */
-const CommonGnb = ({ homePath, routes, modeText, extraTab, panel, guestAction }: CommonGnbProps) => {
+const CommonGnb = ({ homePath, routes, modeText, extraTabs, panel, guestAction }: CommonGnbProps) => {
   const { user, isAuthenticated, logout } = useAuth();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -81,7 +81,7 @@ const CommonGnb = ({ homePath, routes, modeText, extraTab, panel, guestAction }:
               {routes.map((route) => (
                 <Tab key={route.path} value={route.path} label={route.nameKr} component={Link} to={route.path} />
               ))}
-              {extraTab}
+              {extraTabs}
             </NavTabs>
 
             {modeText && (

@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '@mui/material'
+import { Button, Tab } from '@mui/material'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import CommonGnb from '@/app/common/component/CommonGnb'
 import { notificationKeys } from '@/app/notification/constant/notificationQueryKeys'
@@ -56,7 +56,7 @@ const meta: Meta<typeof CommonGnb> = {
   decorators: [withLoggedIn],
   argTypes: {
     routes: { control: false },
-    extraTab: { control: false },
+    extraTabs: { control: false },
     panel: { control: false },
     guestAction: { control: false },
   },
@@ -66,7 +66,7 @@ export default meta
 
 type Story = StoryObj<typeof CommonGnb>
 
-/** 사용자 상단 메뉴(common/component/UserGnb.tsx)가 쓰는 모양. 사용자 메뉴 탭과 로그인 버튼을 넘긴다(판매처 탭과 패널은 사용자 상단 메뉴 견본에서 본다) */
+/** 사용자 상단 메뉴(common/component/UserGnb.tsx)가 쓰는 모양. 사용자 메뉴 탭과 로그인 버튼을 넘긴다(판매처 이동 탭과 패널, 관리자 이동 탭은 사용자 상단 메뉴 견본에서 본다) */
 export const UserGnbFrame: Story = {
   name: '사용자 화면 > 맨 위 > 메뉴 틀',
   args: {
@@ -76,12 +76,13 @@ export const UserGnbFrame: Story = {
   },
 }
 
-/** 관리자 상단 메뉴(admin/component/AdminGnb.tsx)가 쓰는 모양. 알림 종 왼쪽 회색 글자 관리자 모드와 관리자 메뉴 탭(회원 관리, 커뮤니티 관리, 템플릿 관리) */
+/** 관리자 상단 메뉴(admin/component/AdminGnb.tsx)가 쓰는 모양. 알림 종 왼쪽 회색 글자 관리자 모드와 관리자 메뉴 탭(회원 관리, 커뮤니티 관리, 템플릿 관리, 사용자 이동) */
 export const AdminGnbFrame: Story = {
   name: '관리자 화면 > 맨 위 > 메뉴 틀',
   args: {
     homePath: '/admin',
     routes: APP_ROUTES.filter((route) => route.type === 'admin-gnb'),
+    extraTabs: [<Tab key="user" value="/" label="사용자 이동" />],
     modeText: '관리자 모드',
   },
 }

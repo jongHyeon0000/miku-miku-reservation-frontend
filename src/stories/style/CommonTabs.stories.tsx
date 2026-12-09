@@ -11,7 +11,7 @@ export default meta
 
 type Story = StoryObj
 
-/** 상단 메뉴 탭(common/component/CommonGnb.tsx). 판매처 패널이 열려 있는 동안은 해당 탭이 마우스를 올린 모양(shop-open) */
+/** 상단 메뉴 탭(common/component/CommonGnb.tsx). 판매처 이동 패널이 열려 있는 동안은 해당 탭이 마우스를 올린 모양(shop-open) */
 export const GnbTabs: Story = {
   name: '상단 메뉴 > 탭 줄 > 메뉴 탭',
   render: () => (
@@ -19,7 +19,7 @@ export const GnbTabs: Story = {
       <Tab value="/figures" label="상품" />
       <Tab value="/category" label="카테고리" />
       <Tab value="/community" label="커뮤니티" />
-      <Tab value="shop" label="판매처" className="shop-open" />
+      <Tab value="shop" label="판매처 이동" className="shop-open" />
     </HoverTabs>
   ),
 }
@@ -44,7 +44,7 @@ export const CategoryAxisTabs: Story = {
   name: '카테고리 > 위 > 분류 축 탭',
   render: () => (
     <UnderlineTabs value="shop">
-      <Tab value="shop" label="판매처" />
+      <Tab value="shop" label="판매처 이동" />
       <Tab value="figureType" label="형태" />
       <Tab value="series" label="시리즈" />
       <Tab value="genreCharacter" label="장르·캐릭터" />
