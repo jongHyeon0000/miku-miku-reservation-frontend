@@ -10,4 +10,7 @@ export interface UserInfo extends UserProfile {
 
   /** 수정 일시 */
   updatedAt: string;
+
+  /** 권한. ADMIN 이면 관리자 화면을 쓸 수 있다(실제 차단은 서버가 한다) */
+  role: 'USER' | 'ADMIN';
 }

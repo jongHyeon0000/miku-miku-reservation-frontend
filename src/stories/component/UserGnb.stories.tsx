@@ -21,6 +21,7 @@ const SAMPLE_USER: UserInfo = {
   commentCount: 0,
   createdAt: '2026-01-01T00:00:00',
   updatedAt: '2026-01-01T00:00:00',
+  role: 'USER',
 }
 
 /** 견본에 쓰는 가짜 판매처 목록 (GET /api/shop-group 응답과 같은 모양). 기본 분류 '기타'는 상단 메뉴가 걸러 낸다 */

@@ -21,6 +21,7 @@ const SAMPLE_USER: UserInfo = {
   commentCount: 0,
   createdAt: '2026-01-01T00:00:00',
   updatedAt: '2026-01-01T00:00:00',
+  role: 'USER',
 }
 
 /** 견본에 쓰는 가짜 안 읽은 알림 수 (GET /api/notification/unread-count 응답과 같은 모양) */
