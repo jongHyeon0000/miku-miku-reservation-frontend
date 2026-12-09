@@ -107,3 +107,17 @@ export const SearchBarReset: Story = {
     </FilterResetButton>
   ),
 }
+
+/** 상단 메뉴 알림 팝오버(notification/component/NotificationPopover.tsx)의 카드. 필터 목록 카드와 같은 보라색 면, 선, 모서리, 그림자(앱에서는 폭 360으로 넓히고 머리와 목록을 세로로 쌓는다) */
+export const NotificationPopoverCard: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 카드',
+  render: () => (
+    <FilterColumn>
+      <List disablePadding>
+        <FilterItem>
+          <ListItemText primary="새 예산 기간이 시작됐어요." />
+        </FilterItem>
+      </List>
+    </FilterColumn>
+  ),
+}

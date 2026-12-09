@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Typography } from '@mui/material';
 import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutlineOutlined';
 import EmptyView from '@/app/common/component/EmptyView';
@@ -25,6 +26,23 @@ const DELETE_ALERT = {
   confirmText: '삭제',
 };
 
+/** 알림을 눌러 글 상세로 올 때 함께 넘어오는 값 (navigate 의 state) */
+interface CommentLocationState {
+  /** 이동해서 깜빡일 답글 id */
+  commentId?: number;
+}
+
+/** 넘어온 state 에서 답글 id 를 꺼낸다. 없으면 null */
+const toFlashCommentId = (state: unknown): number | null => {
+  const locationState = state as CommentLocationState | null;
+
+  if (locationState === null || locationState.commentId === undefined) {
+    return null;
+  }
+
+  return locationState.commentId;
+};
+
 interface PostCommentSectionProps {
   /** 댓글을 쓰는 글 */
   postId: number;
@@ -44,6 +62,8 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
   const showResult = useUiStore((state) => state.showResult);
   const { deletePostCommentLoading, fetchDeletePostComment } = useDeletePostComment(postId);
   const [composer, setComposer] = useState<PostCommentComposer | null>(null);
+  const { state } = useLocation();
+  const flashCommentId = toFlashCommentId(state);
 
   /* 확인창을 거쳐 지운다. 지울 수 없었던 경우(이미 삭제됨 등)에는 목록을 다시 읽어 화면을 서버와 맞춘다 */
   const handleDelete = async (postCommentId: number) => {
@@ -97,6 +117,7 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
               onEdit={(postCommentId) => setComposer({ kind: 'edit', postCommentId })}
               onDelete={handleDelete}
               onCloseComposer={() => setComposer(null)}
+              flashCommentId={flashCommentId}
             />
           ))}
         </CommentStack>

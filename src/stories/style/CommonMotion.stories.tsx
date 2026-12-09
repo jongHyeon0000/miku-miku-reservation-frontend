@@ -4,7 +4,8 @@ import { ColumnCard } from '@/app/common/style/CommonCard.style'
 import { Row } from '@/app/common/style/CommonLayout.style'
 import { LabelText, LabelValueGrid, LabelValueRow } from '@/app/common/style/CommonText.style'
 import { SceneTitle } from '@/app/common/style/CommonScene.style'
-import { blinkAnimate, blinkTransition, cardEnterVariants, getRollTransition, rollAnimate } from '@/app/common/style/CommonMotion.style'
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined'
+import { blinkAnimate, blinkOnceTransition, blinkTransition, cardEnterVariants, getRollTransition, ringAnimate, ringTransition, rollAnimate } from '@/app/common/style/CommonMotion.style'
 import imageA from '@/assets/intro/figures/002.jpg'
 import imageB from '@/assets/intro/figures/005.jpg'
 import imageC from '@/assets/intro/figures/006.jpg'
@@ -81,4 +82,24 @@ export const ImageRolling: Story = {
       </motion.div>
     )
   },
+}
+
+/** 글 상세 댓글(community/component/comment/PostCommentItem.tsx). 알림을 눌러 도착한 답글이 한 번 깜빡인다. 화면을 새로고침하면 다시 보인다 */
+export const CommentFlashOnce: Story = {
+  name: '글 상세 > 댓글 > 알림으로 도착한 답글 깜빡임',
+  render: () => (
+    <motion.div animate={blinkAnimate} transition={blinkOnceTransition}>
+      <ColumnCard>도착한 답글</ColumnCard>
+    </motion.div>
+  ),
+}
+
+/** 상단 메뉴 알림 종(notification/component/NotificationBell.tsx). 30초마다 다시 읽은 안 읽은 수가 늘었을 때 고리를 축으로 한 번 흔들린다. 화면을 새로고침하면 다시 보인다 */
+export const BellRing: Story = {
+  name: '상단 메뉴 > 알림 종 > 새 알림 흔들림',
+  render: () => (
+    <motion.span animate={ringAnimate} transition={ringTransition} style={{ display: 'inline-flex', transformOrigin: '50% 8%' }}>
+      <NotificationsNoneOutlinedIcon />
+    </motion.span>
+  ),
 }

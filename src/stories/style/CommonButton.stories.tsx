@@ -111,3 +111,16 @@ export const BudgetDisableButtonStory: Story = {
   name: '예산관리 > 제목 줄 > 기능끄기 버튼',
   render: () => <TonalDangerButton>예산관리 기능끄기</TonalDangerButton>,
 }
+
+/** 상단 메뉴 알림 팝오버 머리(notification/component/NotificationPopover.tsx)의 모두 읽음 처리. 작은 은은한 버튼이고, 안 읽은 알림이 없으면 막힌다 */
+export const NotificationReadAllButton: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 모두 읽음 처리',
+  render: () => (
+    <Row>
+      <TonalButton size="small">모두 읽음 처리</TonalButton>
+      <TonalButton size="small" disabled>
+        모두 읽음 처리
+      </TonalButton>
+    </Row>
+  ),
+}

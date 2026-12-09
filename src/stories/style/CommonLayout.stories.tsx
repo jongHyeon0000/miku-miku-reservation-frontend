@@ -243,3 +243,16 @@ export const TemplateImportCountCards: Story = {
     </TripleGrid>
   ),
 }
+
+/** 상단 메뉴 알림 팝오버(notification/component/NotificationPopover.tsx)의 머리 줄. 왼쪽 제목, 오른쪽 모두 읽음 처리 */
+export const NotificationPopoverHead: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 머리 줄',
+  render: () => (
+    <SpreadRow>
+      <Typography variant="h6" component="h2">
+        알림
+      </Typography>
+      <TonalButton size="small">모두 읽음 처리</TonalButton>
+    </SpreadRow>
+  ),
+}

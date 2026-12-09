@@ -332,3 +332,28 @@ export const BudgetCardBody: Story = {
     </Panel>
   ),
 }
+
+/** 상단 메뉴 알림 팝오버(notification/component/NotificationRow.tsx)의 알림 줄. 줄무늬 줄 안에 문장과 날짜를 세로로 쌓는다(앱에서는 알림 화면이 누르는 줄과 글자 모양을 더한다) */
+export const NotificationRows: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 알림 줄',
+  render: () => (
+    <Box>
+      <RowBox>
+        <Box>
+          <Typography variant="body2">새 예산 기간이 시작됐어요.</Typography>
+          <Typography variant="caption" color="text.secondary">
+            2026.12.01
+          </Typography>
+        </Box>
+      </RowBox>
+      <RowBox>
+        <Box>
+          <Typography variant="body2">메인테스트님이 답글을 남겼어요: "감사합니다"</Typography>
+          <Typography variant="caption" color="text.secondary">
+            2026.11.28
+          </Typography>
+        </Box>
+      </RowBox>
+    </Box>
+  ),
+}

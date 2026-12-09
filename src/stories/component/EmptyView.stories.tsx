@@ -68,3 +68,11 @@ export const MessageOnly: Story = {
     message: '아직 댓글이 없어요',
   },
 }
+
+/** 상단 메뉴 알림 팝오버(src/app/notification/component/NotificationPopover.tsx)에 받은 알림이 하나도 없을 때. 동작 칸 없음 */
+export const NotificationEmpty: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 알림 없음',
+  args: {
+    message: '아직 받은 알림이 없어요',
+  },
+}

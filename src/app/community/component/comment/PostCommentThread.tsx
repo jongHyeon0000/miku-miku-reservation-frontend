@@ -27,6 +27,9 @@ interface PostCommentThreadProps {
 
   /** 입력 상자를 닫을 때 */
   onCloseComposer: () => void;
+
+  /** 알림을 눌러 도착한 댓글 id (한 번 깜빡인다. 없으면 null) */
+  flashCommentId: number | null;
 }
 
 /**
@@ -34,7 +37,7 @@ interface PostCommentThreadProps {
  * 어느 댓글이나 답글에 "답글"을 눌러도 상자는 이 묶음의 답글 목록 맨 끝에 열린다(서버 규칙상 부모는 항상 최상위 댓글).
  * 수정 중인 댓글은 그 자리에서 입력 상자로 바뀐다.
  */
-const PostCommentThread = ({ postId, comment, composer, onReply, onEdit, onDelete, onCloseComposer }: PostCommentThreadProps) => {
+const PostCommentThread = ({ postId, comment, composer, onReply, onEdit, onDelete, onCloseComposer, flashCommentId }: PostCommentThreadProps) => {
   const replyTarget = composer !== null && composer.kind === 'reply' ? composer.target : null;
   const isFormOpen = replyTarget !== null && replyTarget.parentPostCommentId === comment.postCommentId;
   const hasReplies = comment.replies.length > 0;
@@ -55,6 +58,7 @@ const PostCommentThread = ({ postId, comment, composer, onReply, onEdit, onDelet
         onReply={() => onReply(toReplyTarget(comment.postCommentId, target))}
         onEdit={() => onEdit(target.postCommentId)}
         onDelete={() => onDelete(target.postCommentId)}
+        flash={target.postCommentId === flashCommentId}
       />
     );
   };

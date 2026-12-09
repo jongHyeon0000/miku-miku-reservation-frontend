@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, Typography } from '@mui/material'
+import { Button, CircularProgress, Typography } from '@mui/material'
 import ErrorOutlinedIcon from '@mui/icons-material/ErrorOutlined'
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
@@ -76,6 +76,16 @@ export const IntroStartState: Story = {
         </Button>
         <TonalButton size="large">회원가입</TonalButton>
       </Row>
+    </StateStack>
+  ),
+}
+
+/** 상단 메뉴 알림 팝오버(notification/component/NotificationPopover.tsx)에서 목록을 처음 읽는 중. 가운데에 돌아가는 원 */
+export const NotificationLoading: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 읽는 중',
+  render: () => (
+    <StateStack>
+      <CircularProgress color="primary" />
     </StateStack>
   ),
 }

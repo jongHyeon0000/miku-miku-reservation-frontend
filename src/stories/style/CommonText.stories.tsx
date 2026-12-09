@@ -230,3 +230,20 @@ export const NegativeValue: Story = {
     </LabelValueGrid>
   ),
 }
+
+/** 상단 메뉴 알림 팝오버(notification/component/NotificationRow.tsx)의 마감 알림. 상품 이름은 한 줄 값 글자(길면 …), 문장은 두 줄까지(길면 …), 문장 안 동적 값은 굵게. 앱에서는 이름을 굵게 하고 읽은 알림은 흐린 글자로 바꾼다 */
+export const NotificationDeadlineText: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 상품 이름과 기한 문장',
+  render: () => (
+    <ColumnCard>
+      <ValueText>[예약][특전] 넨도로이드 서프라이즈 피아프로 캐릭터즈 유키 미쿠 컬러 (6종세트)</ValueText>
+      <ClampText variant="body2">
+        예약마감이{' '}
+        <BoldText component="span" variant="inherit">
+          내일
+        </BoldText>
+        이에요.
+      </ClampText>
+    </ColumnCard>
+  ),
+}

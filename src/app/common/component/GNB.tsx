@@ -14,6 +14,7 @@ import { Row } from '@/app/common/style/CommonLayout.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { HoverTabs } from '@/app/common/style/CommonTabs.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
+import NotificationBell from '@/app/notification/component/NotificationBell';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { APP_ROUTES } from '@/config/route/RoutesConfig';
 import { useUiStore } from '@/store/uiStore';
@@ -115,6 +116,7 @@ const GNB = () => {
               )}
             </NavTabs>
 
+            <NotificationBell />
             <IconButton aria-label="프로필 메뉴" onClick={handleOpenMenu}>
               {user!.thumbnailUrl ? (
                 <ThumbAvatar size="sm" src={imageUrl(user!.thumbnailUrl)} />

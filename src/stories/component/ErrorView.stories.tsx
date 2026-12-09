@@ -34,3 +34,11 @@ export const ReadFailedWithRetry: Story = {
 export const ReadFailedMessageOnly: Story = {
   name: '조회 실패 화면 > 본문 > 메시지만',
 }
+
+/** 상단 메뉴 알림 팝오버(src/app/notification/component/NotificationPopover.tsx)에서 목록 읽기에 실패했을 때. 서버 메시지와 다시 시도 버튼 */
+export const NotificationReadFailed: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 읽기 실패',
+  args: {
+    onRetry: handleRetry,
+  },
+}

@@ -1,4 +1,5 @@
 import { Box, Button, IconButton, Typography } from '@mui/material';
+import { motion } from 'motion/react';
 import { styled } from '@mui/material/styles';
 import type { Theme } from '@mui/material/styles';
 
@@ -28,12 +29,14 @@ export const CommentStack = styled(Box)(({ theme }) => ({
 }));
 
 /**
- * 댓글 한 줄 (왼쪽은 사진 칸, 오른쪽은 내용). 위쪽 맞춤이라 내용이 길어도 사진은 맨 위에 있다
+ * 댓글 한 줄 (왼쪽은 사진 칸, 오른쪽은 내용). 위쪽 맞춤이라 내용이 길어도 사진은 맨 위에 있다.
+ * 알림을 눌러 이 줄로 바로 이동했을 때 고정된 GNB(툴바 높이 64) 밑에 가리지 않도록, GNB 높이에 댓글 묶음 사이 간격(THREAD_GAP_SPACING)을 더한 만큼 위에 두고 멈춘다. 도착한 줄은 한 번 깜빡인다(motion)
  */
-export const CommentRow = styled(Box)(({ theme }) => ({
+export const CommentRow = styled(motion.div)(({ theme }) => ({
   display: 'flex',
   alignItems: 'stretch',
   gap: theme.spacing(1),
+  scrollMarginTop: theme.spacing(8 + THREAD_GAP_SPACING),
 }));
 
 /**

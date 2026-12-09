@@ -3,6 +3,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import GNB from '@/app/common/component/GNB'
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup'
 import { shopKeys } from '@/app/category/shop/constant/shopQueryKeys'
+import { notificationKeys } from '@/app/notification/constant/notificationQueryKeys'
+import type { NotificationUnreadCountResponseData } from '@/app/notification/interface/NotificationUnreadCountResponseData'
 import type { UserInfo } from '@/app/auth/interface/UserInfo'
 import { API_CODE } from '@/config/axios/constant/apiCode'
 import type { ApiResponse } from '@/config/axios/interface/ApiResponse'
@@ -43,8 +45,15 @@ const SAMPLE_SHOP_RESPONSE: ApiResponse<ShopGroup[]> = {
   ],
 }
 
+/** 견본에 쓰는 가짜 안 읽은 알림 수 (GET /api/notification/unread-count 응답과 같은 모양) */
+const SAMPLE_UNREAD_COUNT_RESPONSE: ApiResponse<NotificationUnreadCountResponseData> = {
+  code: API_CODE.OK,
+  message: '',
+  data: { unreadCount: 3 },
+}
+
 /**
- * 로그인 상태(쿠키 토큰 + user)와 판매처 목록 보관값을 미리 채워 둔 틀을 씌운다.
+ * 로그인 상태(쿠키 토큰 + user)와 판매처 목록, 안 읽은 알림 수 보관값을 미리 채워 둔 틀을 씌운다.
  * 서버가 없어서 목록을 다시 읽으면 값이 덮어써지므로, 보관값이 항상 새것으로 보이게 staleTime 을 끝없이 둔다.
  */
 const withAuth = (loggedIn: boolean, user: UserInfo | null): Decorator => {
@@ -54,6 +63,7 @@ const withAuth = (loggedIn: boolean, user: UserInfo | null): Decorator => {
     if (loggedIn) {
       setAccessToken('storybook-token')
       queryClient.setQueryData(shopKeys.groupAll(), SAMPLE_SHOP_RESPONSE)
+      queryClient.setQueryData(notificationKeys.unreadCount(), SAMPLE_UNREAD_COUNT_RESPONSE)
     } else {
       removeAccessToken()
     }
@@ -80,7 +90,7 @@ export default meta
 
 type Story = StoryObj<typeof GNB>
 
-/** 앱 전체(src/App.tsx)의 맨 위 고정 메뉴. 로그인한 상태. 메뉴 탭, 판매처 탭(마우스를 올리면 패널이 열린다), 프로필 버튼(누르면 프로필 팝오버: 내 프로필 보기, 로그아웃) */
+/** 앱 전체(src/App.tsx)의 맨 위 고정 메뉴. 로그인한 상태. 메뉴 탭, 판매처 탭(마우스를 올리면 패널이 열린다), 알림 종(빨간 숫자, 누르면 알림 팝오버. 서버가 없어서 목록은 읽기 실패로 보인다), 프로필 버튼(누르면 프로필 팝오버: 내 프로필 보기, 로그아웃) */
 export const GnbLoggedIn: Story = {
   name: '앱 전체 > 맨 위 > 로그인 상태 메뉴',
   decorators: [withAuth(true, SAMPLE_USER)],
