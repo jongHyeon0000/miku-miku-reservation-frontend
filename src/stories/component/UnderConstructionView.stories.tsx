@@ -21,11 +21,6 @@ export const WelcomeIntroScene: Story = {
   name: '소개 > 2~6번 장면 > 화면 전체',
 }
 
-/** 관리자 로그인 화면(src/app/admin/page/AdminLoginPage.tsx) 본문 전체 */
-export const AdminLoginBody: Story = {
-  name: '관리자 로그인 > 본문 > 화면 전체',
-}
-
 /** 회원 관리 화면(src/app/admin/page/AdminMemberPage.tsx) 본문 전체 */
 export const AdminMemberBody: Story = {
   name: '회원 관리 > 본문 > 화면 전체',

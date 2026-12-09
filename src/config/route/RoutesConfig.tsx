@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
-import AdminLoginPage from '@/app/admin/page/AdminLoginPage';
 import AdminMemberPage from '@/app/admin/page/AdminMemberPage';
 import AdminPostListPage from '@/app/admin/page/AdminPostListPage';
 import AdminTemplatePage from '@/app/admin/page/AdminTemplatePage';
@@ -23,7 +22,7 @@ import StatsPage from '@/app/stats/page/StatsPage';
 import NotFoundPage from '@/app/common/page/NotFoundPage';
 
 /** 라우트 종류. gnb 는 사용자 상단 메뉴, admin-gnb 는 관리자 상단 메뉴에 나오는 라우트 */
-type RouteKind = 'root' | 'gnb' | 'intro' | 'login' | 'signup' | 'find-id' | 'reset-password' | 'figure' | 'community-post' | 'my-page' | 'user-profile' | 'admin-login' | 'admin-gnb' | 'not-found';
+type RouteKind = 'root' | 'gnb' | 'intro' | 'login' | 'signup' | 'find-id' | 'reset-password' | 'figure' | 'community-post' | 'my-page' | 'user-profile' | 'admin' | 'admin-gnb' | 'not-found';
 
 export type RouteType = {
   path: string;
@@ -65,7 +64,7 @@ export const APP_ROUTES: readonly RouteType[] = [
   { path: '/my-page', nameKr: '마이페이지', element: <MyPagePage />, type: 'my-page', requireAuth: true },
   { path: '/profile/:userId', nameKr: '프로필', element: <UserProfilePage />, type: 'user-profile', requireAuth: true },
 
-  { path: '/admin/login', nameKr: '관리자 로그인', element: <AdminLoginPage />, type: 'admin-login', requireAuth: false },
+  { path: '/admin', nameKr: '관리자', element: <Navigate to="/admin/members" replace />, type: 'admin', requireAuth: true },
   { path: '/admin/members', nameKr: '회원 관리', element: <AdminMemberPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/community', nameKr: '커뮤니티 관리', element: <AdminPostListPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/templates', nameKr: '템플릿 관리', element: <AdminTemplatePage />, type: 'admin-gnb', requireAuth: true },

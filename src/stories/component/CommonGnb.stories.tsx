@@ -79,7 +79,7 @@ export const UserGnbFrame: Story = {
 export const AdminGnbFrame: Story = {
   name: '관리자 화면 > 맨 위 > 메뉴 틀',
   args: {
-    homePath: '/admin/members',
+    homePath: '/admin',
     routes: APP_ROUTES.filter((route) => route.type === 'admin-gnb'),
     modeText: '관리자 모드',
   },
