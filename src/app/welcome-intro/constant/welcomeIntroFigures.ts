@@ -46,7 +46,7 @@ const makerByName = (name: string): FigureMakerRef => {
   return { id: found.id, name: found.name };
 };
 
-/** 형태: 넨도로이드는 기본형, 스케일은 이름에 1/7 이 있으면 1/7 스케일 */
+/** 종류: 넨도로이드는 기본형, 스케일은 이름에 1/7 이 있으면 1/7 스케일 */
 const figureTypeOf = (source: WelcomeIntroFigureSource): FigureCategoryRef => {
   if (source.style === '넨도로이드') {
     return refById(WELCOME_INTRO_FIGURE_TYPE_GROUPS, 21);

@@ -7,7 +7,7 @@ export type CategoryLevel = 'group' | 'child';
 /** 탭에 보여 줄 축 이름 (탭 순서는 이 순서) */
 export const CATEGORY_AXIS_NAMES: Record<CategoryAxisKey, string> = {
   'shop': '판매처',
-  'figure-type': '형태',
+  'figure-type': '종류',
   'series': '시리즈',
   'genre-character': '장르·캐릭터',
   'maker': '제조사',

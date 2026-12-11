@@ -14,7 +14,7 @@ export const FIGURE_FILTER_KEYS: readonly FigureFilterKey[] = ['figureType', 'sh
 
 /** 분류 필터의 이름 */
 export const FIGURE_FILTER_LABELS: Record<FigureFilterKey, string> = {
-  figureType: '형태',
+  figureType: '종류',
   shop: '판매처',
   maker: '제조사',
   series: '시리즈',

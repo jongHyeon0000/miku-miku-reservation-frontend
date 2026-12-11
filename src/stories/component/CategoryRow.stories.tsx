@@ -31,7 +31,7 @@ export default meta
 
 type Story = StoryObj<typeof CategoryRow>
 
-/** 카테고리 화면 오른쪽 하위 목록의 기본 줄 (판매처, 형태, 시리즈, 장르·캐릭터, 제조사 공통). 오른쪽에 삭제 버튼 */
+/** 카테고리 화면 오른쪽 하위 목록의 기본 줄 (판매처, 종류, 시리즈, 장르·캐릭터, 제조사 공통). 오른쪽에 삭제 버튼 */
 export const CategoryChildRow: Story = {
   name: '카테고리 > 우측 > 기본 줄',
   args: {

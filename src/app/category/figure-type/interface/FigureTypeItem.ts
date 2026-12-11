@@ -1,4 +1,4 @@
-/** 형태 한 건 (서버가 주는 모양 그대로) */
+/** 종류 한 건 (서버가 주는 모양 그대로) */
 export interface FigureTypeItem {
   /** 분류 id */
   id: number;

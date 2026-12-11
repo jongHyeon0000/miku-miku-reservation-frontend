@@ -8,7 +8,7 @@ import type { FigureTypeItem } from '@/app/category/figure-type/interface/Figure
 import type { PageData } from '@/app/common/interface/PageData';
 
 /**
- * 형태 하위 목록 조회 훅 (GET /api/figure-type)
+ * 종류 하위 목록 조회 훅 (GET /api/figure-type)
  * 상위(groupId)와 페이지 번호마다 결과가 따로 보관된다.
  * enabled 가 false 면 읽지 않는다(상위가 하나도 없을 때).
  */

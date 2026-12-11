@@ -64,7 +64,7 @@ export const SpreadFilterBar: Story = {
     <SpreadRow>
       <Row>
         <Button variant="outlined" color="inherit">
-          형태
+          종류
         </Button>
         <Button variant="outlined" color="inherit">
           판매처

@@ -37,7 +37,7 @@ interface FigureTypeCategoryTreeProps {
 }
 
 /**
- * 형태 분류 목록. 왼쪽에 상위 목록, 오른쪽에 고른 상위의 하위 목록(CategoryChildPanel)을 둔다.
+ * 종류 분류 목록. 왼쪽에 상위 목록, 오른쪽에 고른 상위의 하위 목록(CategoryChildPanel)을 둔다.
  */
 const FigureTypeCategoryTree = ({
   groups,

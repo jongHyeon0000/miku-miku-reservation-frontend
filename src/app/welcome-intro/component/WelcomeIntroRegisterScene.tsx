@@ -49,7 +49,7 @@ export default WelcomeIntroRegisterScene;
 //             </>
 //           }
 //         >
-//           <SceneDesc>굿즈마다 다른 형태, 판매처, 시리즈, 제조사를 내가 만든 분류에서 골라 붙여요.</SceneDesc>
+//           <SceneDesc>굿즈마다 다른 종류, 판매처, 시리즈, 제조사를 내가 만든 분류에서 골라 붙여요.</SceneDesc>
 //           <SceneDesc>설명에는 간단한 이미지도 넣을 수 있어요.</SceneDesc>
 //         </CommonSceneTextBlock>
 // 
@@ -57,8 +57,8 @@ export default WelcomeIntroRegisterScene;
 //           <FieldStack>
 //             <InfoGroup>
 //               <FigurePickField
-//                 label="형태"
-//                 dialogTitle="형태 추가"
+//                 label="종류"
+//                 dialogTitle="종류 추가"
 //                 chips={chosen.figureType}
 //                 pool={WELCOME_INTRO_PICK_POOLS.figureType}
 //                 multiple={false}

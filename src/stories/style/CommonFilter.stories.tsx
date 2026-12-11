@@ -21,7 +21,7 @@ export const FigureFilterButtons: Story = {
   render: () => (
     <Row>
       <FilterButton variant="outlined" color="inherit" endIcon={<ArrowDropDownIcon />}>
-        형태 전체
+        종류 전체
       </FilterButton>
       <FilterButton variant="outlined" color="inherit" filled endIcon={<ArrowDropDownIcon />}>
         판매처

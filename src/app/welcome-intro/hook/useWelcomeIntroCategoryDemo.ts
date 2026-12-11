@@ -25,7 +25,7 @@ const buildSteps = (axis: CategoryAxisKey, groups: DemoGroup[]): CategoryDemoSte
   );
 };
 
-/** 형태 축을 채운 뒤 시리즈 축으로 넘어간다 */
+/** 종류 축을 채운 뒤 시리즈 축으로 넘어간다 */
 const STEPS: CategoryDemoStep[] = [
   ...buildSteps('figure-type', WELCOME_INTRO_FIGURE_TYPE_GROUPS),
   ...buildSteps('series', WELCOME_INTRO_SERIES_GROUPS),

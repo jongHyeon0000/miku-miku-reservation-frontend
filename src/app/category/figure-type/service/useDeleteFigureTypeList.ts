@@ -8,8 +8,8 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 형태 하위 여러 개 삭제 훅 (DELETE /api/figure-type, 본문 { figureTypeIds })
- * 하나라도 지울 수 없으면 서버가 전부 취소한다. 지운 항목을 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 형태 목록과 상품 쪽을 낡았다고 알린다.
+ * 종류 하위 여러 개 삭제 훅 (DELETE /api/figure-type, 본문 { figureTypeIds })
+ * 하나라도 지울 수 없으면 서버가 전부 취소한다. 지운 항목을 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 종류 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteFigureTypeList = () => {
   const queryClient = useQueryClient();

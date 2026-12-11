@@ -8,8 +8,8 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 형태 상위 삭제 훅 (DELETE /api/figure-type-group/{id})
- * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 형태 목록과 상품 쪽을 낡았다고 알린다.
+ * 종류 상위 삭제 훅 (DELETE /api/figure-type-group/{id})
+ * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 종류 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteFigureTypeGroup = () => {
   const queryClient = useQueryClient();

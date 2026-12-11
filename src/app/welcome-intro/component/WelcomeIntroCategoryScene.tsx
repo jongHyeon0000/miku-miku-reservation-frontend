@@ -14,7 +14,7 @@ const WelcomeIntroCategoryScene = () => {
 
 export default WelcomeIntroCategoryScene;
 
-/* 이전 데모 코드 (장면 2. 분류를 직접 만드는 모습. 형태, 시리즈 같은 축에서 상위 분류와 그 아래 하위 분류가 차례로 채워진다.) */
+/* 이전 데모 코드 (장면 2. 분류를 직접 만드는 모습. 종류, 시리즈 같은 축에서 상위 분류와 그 아래 하위 분류가 차례로 채워진다.) */
 // import CategoryAxisTabs from '@/app/category/common/component/CategoryAxisTabs';
 // import FigureTypeCategoryTree from '@/app/category/figure-type/component/FigureTypeCategoryTree';
 // import SeriesCategoryTree from '@/app/category/series/component/SeriesCategoryTree';
@@ -27,7 +27,7 @@ export default WelcomeIntroCategoryScene;
 // import { noop } from '@/app/welcome-intro/utils/WelcomeIntroUtils';
 // 
 // /**
-//  * 장면 2. 분류를 직접 만드는 모습. 형태, 시리즈 같은 축에서 상위 분류와 그 아래 하위 분류가 차례로 채워진다.
+//  * 장면 2. 분류를 직접 만드는 모습. 종류, 시리즈 같은 축에서 상위 분류와 그 아래 하위 분류가 차례로 채워진다.
 //  */
 // const WelcomeIntroCategoryScene = () => {
 //   const { sceneRef, active } = useSceneActive();
@@ -49,7 +49,7 @@ export default WelcomeIntroCategoryScene;
 //             </>
 //           }
 //         >
-//           <SceneDesc>판매처, 형태, 시리즈, 장르, 캐릭터, 제조사를 상위, 하위 분류로 내 맘대로 만들어요.</SceneDesc>
+//           <SceneDesc>판매처, 종류, 시리즈, 장르, 캐릭터, 제조사를 상위, 하위 분류로 내 맘대로 만들어요.</SceneDesc>
 //           <SceneDesc>피규어든 아크릴이든, 내 컬렉션에 맞는 분류 체계를 스스로 만들어 관리할 수 있어요.</SceneDesc>
 //         </CommonSceneTextBlock>
 // 

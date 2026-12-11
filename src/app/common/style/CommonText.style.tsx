@@ -10,7 +10,7 @@ export const Highlight = styled('b')(({ theme }) => ({
 }));
 
 /**
-* 이름표 글자 (흐린 색). 값 앞에 붙는 "장르", "형태" 같은 글자
+* 이름표 글자 (흐린 색). 값 앞에 붙는 "장르", "종류" 같은 글자
 * */
 export const LabelText = styled('span')(({ theme }) => ({
   color: theme.palette.text.secondary,

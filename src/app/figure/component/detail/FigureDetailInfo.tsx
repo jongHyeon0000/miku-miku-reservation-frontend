@@ -19,7 +19,7 @@ interface FigureDetailInfoProps {
 }
 
 /**
- * 상품 정보 구역. 이름, 분류(장르·캐릭터, 형태, 판매처, 제조사, 시리즈), 구매 링크(표시 전용).
+ * 상품 정보 구역. 이름, 분류(장르·캐릭터, 종류, 판매처, 제조사, 시리즈), 구매 링크(표시 전용).
  * 장르는 캐릭터의 상위라서 상품 응답의 캐릭터에서 이름을 가져온다.
  */
 const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
@@ -54,7 +54,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
 
       <InfoGroup>
         <InfoRow>
-          <LabelText>형태</LabelText>
+          <LabelText>종류</LabelText>
           <InfoChips>
             <FigureCategoryChip
               name={figure.figureType.name}

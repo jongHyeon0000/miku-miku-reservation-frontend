@@ -40,7 +40,7 @@ export interface FigureSummary {
   /** 구매 링크 */
   purchaseLink: string;
 
-  /** 형태 */
+  /** 종류 */
   figureType: FigureCategoryRef;
 
   /** 판매처 */

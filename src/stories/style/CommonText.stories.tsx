@@ -57,14 +57,14 @@ export const FindIdResult: Story = {
   ),
 }
 
-/** 상품 목록 카드(figure/component/list/FigureListComponent.tsx)의 이름 아래 장르, 형태 줄. 이름표와 값이 같은 세로선에서 시작한다 */
+/** 상품 목록 카드(figure/component/list/FigureListComponent.tsx)의 이름 아래 장르, 종류 줄. 이름표와 값이 같은 세로선에서 시작한다 */
 export const FigureCardInfo: Story = {
-  name: '상품 목록 > 카드 > 장르, 형태',
+  name: '상품 목록 > 카드 > 장르, 종류',
   render: () => (
     <LabelValueGrid>
       <LabelText>장르</LabelText>
       <ValueText>보컬로이드 › 하츠네 미쿠</ValueText>
-      <LabelText>형태</LabelText>
+      <LabelText>종류</LabelText>
       <ValueText>스케일 › 1/7</ValueText>
     </LabelValueGrid>
   ),

@@ -9,7 +9,7 @@ import { WELCOME_INTRO_FIGURE_SOURCES } from '@/app/welcome-intro/constant/welco
 
 /**
 * 소개 화면 데모에 쓰는 분류 목데이터 (서버가 주는 모양 그대로).
-* 형태, 판매처, 시리즈는 원본 상품(welcomeIntroFigureSource)에 맞춰 정해 둔 것이고, 장르·캐릭터와 제조사는 원본에서 뽑는다.
+* 종류, 판매처, 시리즈는 원본 상품(welcomeIntroFigureSource)에 맞춰 정해 둔 것이고, 장르·캐릭터와 제조사는 원본에서 뽑는다.
 * 상품 목데이터(welcomeIntroFigures)가 이 분류를 가리키므로 id 를 같이 쓴다.
 * */
 
@@ -19,7 +19,7 @@ const group = (id: number, name: string, children: ReturnType<typeof item>[]) =>
 
 const unique = (values: string[]): string[] => [...new Set(values)];
 
-/** 형태 (원본의 형태가 스케일이면 이름에 1/7 이 있는지로 나눈다) */
+/** 종류 (원본의 종류가 스케일이면 이름에 1/7 이 있는지로 나눈다) */
 export const WELCOME_INTRO_FIGURE_TYPE_GROUPS: FigureTypeGroup[] = [
   group(1, '스케일', [item(11, '1/7 스케일', 1), item(14, '기타 스케일', 1)]),
   group(2, '넨도로이드', [item(21, '기본형', 2)]),

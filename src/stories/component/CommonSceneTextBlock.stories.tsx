@@ -38,7 +38,7 @@ export const IntroCategoryText: Story = {
     ),
     children: (
       <>
-        <SceneDesc>판매처, 형태, 시리즈, 장르, 캐릭터, 제조사를 상위, 하위 분류로 내 맘대로 만들어요.</SceneDesc>
+        <SceneDesc>판매처, 종류, 시리즈, 장르, 캐릭터, 제조사를 상위, 하위 분류로 내 맘대로 만들어요.</SceneDesc>
         <SceneDesc>피규어든 아크릴이든, 내 컬렉션에 맞는 분류 체계를 스스로 만들어 관리할 수 있어요.</SceneDesc>
       </>
     ),

@@ -65,7 +65,7 @@ export default meta
 
 type Story = StoryObj<typeof CategoryChildPanel>
 
-/** 카테고리 화면(판매처, 형태, 시리즈, 장르·캐릭터) 오른쪽 단. 맨 아래 점선 칸에 일괄 삭제 버튼 (누르면 선택 모드가 된다) */
+/** 카테고리 화면(판매처, 종류, 시리즈, 장르·캐릭터) 오른쪽 단. 맨 아래 점선 칸에 일괄 삭제 버튼 (누르면 선택 모드가 된다) */
 export const CategoryRightPanel: Story = {
   name: '카테고리 > 우측 > 하위 목록 단',
 }

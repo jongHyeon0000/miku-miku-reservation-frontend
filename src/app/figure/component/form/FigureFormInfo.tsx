@@ -30,7 +30,7 @@ const pickChips = (all: FigurePickItem[], ids: (number | null)[]): FigurePickIte
 };
 
 /**
- * 상품 정보 입력. 상품명(등록이면 상태 포함), 분류(장르·캐릭터, 형태, 판매처, 제조사, 시리즈), 구매 링크.
+ * 상품 정보 입력. 상품명(등록이면 상태 포함), 분류(장르·캐릭터, 종류, 판매처, 제조사, 시리즈), 구매 링크.
  * 장르(상위)를 먼저 골라야 그 장르의 캐릭터(하위)를 고를 수 있다.
  */
 const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
@@ -142,8 +142,8 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
           rules={{ validate: validateFigureSelection }}
           render={({ field, fieldState }) => (
             <FigurePickField
-              label="형태"
-              dialogTitle="형태 추가"
+              label="종류"
+              dialogTitle="종류 추가"
               chips={pickChips(types, [field.value])}
               pool={types}
               multiple={false}

@@ -9,7 +9,7 @@ export interface FigureFormOptions {
   /** 판매처 채널 > 스토어 */
   shops: ShopGroup[];
 
-  /** 형태 > 하위 형태 */
+  /** 종류 > 하위 종류 */
   types: FigureTypeGroup[];
 
   /** 시리즈 그룹 > 시리즈 */

@@ -259,7 +259,7 @@ export const validateFigureQuantity = (value: string): string | undefined => {
 /**
  * [상품 폼]
  *
- * 한 개 고르는 분류(장르, 형태, 판매처, 제조사): 비어 있으면 안 된다
+ * 한 개 고르는 분류(장르, 종류, 판매처, 제조사): 비어 있으면 안 된다
  */
 export const validateFigureSelection = (value: number | null): string | undefined => {
   if (value === null) {

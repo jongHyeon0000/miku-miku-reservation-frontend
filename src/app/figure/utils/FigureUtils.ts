@@ -279,7 +279,7 @@ export const getFilterValueText = (key: FigureFilterKey, value: FigureFilterValu
   return `${group.groupName} > ${group.items.find((item) => item.id === value.itemId)!.name}`;
 };
 
-/** 하위가 있는 4개 축(판매처, 형태, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
+/** 하위가 있는 4개 축(판매처, 종류, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
 type PickGroup = ShopGroup | FigureTypeGroup | SeriesGroup | GenreCharacterGroup;
 
 /** 하위 분류 한 건의 썸네일 주소. 상품이 쓰는 분류는 선택지에 반드시 있고, 이미지가 없으면 undefined */

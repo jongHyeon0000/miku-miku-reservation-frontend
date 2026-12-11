@@ -43,7 +43,7 @@ export const IntroTwoColumnScene: Story = {
           <SceneTitle variant="h3" component="h2">
             분류를 <Highlight>내 방식대로</Highlight> 정리해요
           </SceneTitle>
-          <SceneDesc>판매처, 형태, 시리즈를 따로 관리할 수 있어요.</SceneDesc>
+          <SceneDesc>판매처, 종류, 시리즈를 따로 관리할 수 있어요.</SceneDesc>
           <SceneDesc>
             <Highlight>자주 쓰는 템플릿</Highlight>으로 한 번에 등록해요.
           </SceneDesc>

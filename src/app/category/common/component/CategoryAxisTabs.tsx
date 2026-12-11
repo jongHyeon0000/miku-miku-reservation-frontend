@@ -15,7 +15,7 @@ interface CategoryAxisTabsProps {
 }
 
 /**
- * 분류 축 탭 (판매처, 형태, 시리즈, 장르·캐릭터, 제조사)와 오른쪽 끝의 템플릿 가져오기 탭
+ * 분류 축 탭 (판매처, 종류, 시리즈, 장르·캐릭터, 제조사)와 오른쪽 끝의 템플릿 가져오기 탭
  */
 const CategoryAxisTabs = ({ axis, onChange, onTemplate }: CategoryAxisTabsProps) => {
   const handleAxisChange = (_event: SyntheticEvent, value: string) => {

@@ -20,7 +20,7 @@ export interface FigureSaveRequestBody {
   /** 수량 (1 이상) */
   quantity: number;
 
-  /** 형태 하위 id */
+  /** 종류 하위 id */
   figureTypeId: number;
 
   /** 판매처 하위 id */

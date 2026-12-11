@@ -15,7 +15,7 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
 /**
- * 형태 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
+ * 종류 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
  * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */

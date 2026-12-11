@@ -57,7 +57,7 @@ const FigureFilterBar = ({
     <SpreadRow>
       <Row>
         <FigureCategoryFilter
-          label="형태"
+          label="종류"
           groups={options.figureType}
           value={filters.figureType}
           onChange={(value) => onFilterChange('figureType', value)}

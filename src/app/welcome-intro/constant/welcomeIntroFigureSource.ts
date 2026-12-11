@@ -12,7 +12,7 @@ export interface WelcomeIntroFigureSource {
   /** 캐릭터. 여럿이면 ", "로 이어 쓴다 */
   character: string;
 
-  /** 형태 (스케일, 넨도로이드) */
+  /** 종류 (스케일, 넨도로이드) */
   style: string;
 
   /** 제조사 */
