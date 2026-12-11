@@ -67,32 +67,6 @@ export const CategoryTwoPanelTree: Story = {
 }
 
 /**
- * 카테고리 화면의 제조사 목록(src/app/category/maker/component/MakerCategoryTree.tsx).
- * 상위가 없는 축이라 패널 한 칸이고, 맨 아래 점선 칸에는 일괄 삭제만 있다
- */
-export const CategorySinglePanel: Story = {
-  name: '카테고리 > 제조사 > 목록 한 칸',
-  render: () => (
-    <Panel>
-      <PanelTop>
-        <PanelHeader>
-          <Typography variant="h6">제조사 목록</Typography>
-        </PanelHeader>
-      </PanelTop>
-      <Box>
-        <CategoryRow name="샘플 제조사 하나" description="분류 설명 한 줄입니다" />
-        <CategoryRow name="샘플 제조사 둘" />
-      </Box>
-      <AddRow>
-        <BulkDeleteButton variant="outlined" size="small" color="error">
-          일괄 삭제
-        </BulkDeleteButton>
-      </AddRow>
-    </Panel>
-  ),
-}
-
-/**
  * 템플릿 가져오기 확인 창(src/app/category/template/component/TemplateImportConfirmDialog.tsx)의 제외 항목 묶음.
  * 상위 그룹 이름이 패널 맨 위 칸에 오고 그 아래에 줄이 이어진다
  */

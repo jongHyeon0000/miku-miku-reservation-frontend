@@ -9,7 +9,7 @@ interface MakerUsage {
 }
 
 /**
- * 제조사 상위 삭제 전 영향 상품 수 조회 훅 (GET /api/maker/{id}/usage)
+ * 제조사 하위 삭제 전 영향 상품 수 조회 훅 (GET /api/maker/{id}/usage)
  * 결과를 화면에 담아 두지 않고, 삭제 확인창을 띄우는 핸들러가 바로 쓰도록 반환한다.
  */
 const useReadMakerUsage = () => {

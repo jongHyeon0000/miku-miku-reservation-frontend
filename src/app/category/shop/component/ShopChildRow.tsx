@@ -6,7 +6,7 @@ import type { ShopItem } from '@/app/category/shop/interface/ShopItem';
 import { SelectCheck } from '@/app/common/style/CommonList.style';
 
 interface ShopChildRowProps {
-  /** 보여 줄 분류 (하위, 또는 하위가 없는 축의 상위) */
+  /** 보여 줄 하위 분류 */
   item: ShopItem;
 
   /** 선택 모드 여부. 켜지면 줄 앞에 체크칸이 생기고 삭제 버튼은 숨는다 */

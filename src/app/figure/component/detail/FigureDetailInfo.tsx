@@ -84,7 +84,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
           <InfoChips>
             <FigureCategoryChip
               name={figure.maker.name}
-              thumbnailUrl={options.makers.find((maker) => maker.id === figure.maker.id)!.thumbnailUrl}
+              thumbnailUrl={findItemThumbnail(options.makers, figure.maker.id)}
             />
           </InfoChips>
         </InfoRow>

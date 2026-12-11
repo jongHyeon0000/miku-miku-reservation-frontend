@@ -8,7 +8,7 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 제조사 상위 삭제 훅 (DELETE /api/maker/{id})
+ * 제조사 하위 삭제 훅 (DELETE /api/maker/{id})
  * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 제조사 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteMaker = () => {
@@ -21,6 +21,7 @@ const useDeleteMaker = () => {
       const res = await api.delete<ApiResponse<null>>(`/api/maker/${id}`);
 
       if (res.data.code === API_CODE.OK) {
+        await queryClient.invalidateQueries({ queryKey: makerKeys.groupAll() });
         await queryClient.invalidateQueries({ queryKey: makerKeys.pageAll() });
         await queryClient.invalidateQueries({ queryKey: figureKeys.all });
       }

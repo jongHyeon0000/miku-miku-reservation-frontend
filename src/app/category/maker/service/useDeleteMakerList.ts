@@ -21,6 +21,7 @@ const useDeleteMakerList = () => {
       const res = await api.delete<ApiResponse<null>>('/api/maker', { data: { makerIds: makerIds } });
 
       if (res.data.code === API_CODE.OK) {
+        await queryClient.invalidateQueries({ queryKey: makerKeys.groupAll() });
         await queryClient.invalidateQueries({ queryKey: makerKeys.pageAll() });
         await queryClient.invalidateQueries({ queryKey: figureKeys.all });
       }

@@ -18,7 +18,7 @@ export const templateKeys = {
 export const TEMPLATE_IMPORT_QUERY_KEYS: Record<TemplateType, QueryKey[]> = {
   GENRE_CHARACTER: [genreCharacterKeys.groupAll(), genreCharacterKeys.pageAll(), figureKeys.formOptions()],
   SERIES: [seriesKeys.groupAll(), seriesKeys.pageAll(), figureKeys.formOptions()],
-  MAKER: [makerKeys.pageAll(), figureKeys.formOptions()],
+  MAKER: [makerKeys.groupAll(), makerKeys.pageAll(), figureKeys.formOptions()],
   SHOP: [shopKeys.groupAll(), shopKeys.pageAll(), figureKeys.formOptions()],
   FIGURE_TYPE: [figureTypeKeys.groupAll(), figureTypeKeys.pageAll(), figureKeys.formOptions()],
 };

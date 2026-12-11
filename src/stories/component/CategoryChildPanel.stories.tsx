@@ -79,15 +79,6 @@ export const CategoryRightPanelPaged: Story = {
   },
 }
 
-/** 제조사 화면. 상위 그룹이 없어서 단이 하나이고, 머리에는 제목만 있다. 아래 점선 칸은 다른 축과 같다 */
-export const CategoryMakerPanel: Story = {
-  name: '카테고리 > 제조사 > 목록 한 단',
-  args: {
-    title: '제조사 목록',
-    description: undefined,
-  },
-}
-
 /** 서버가 막아 둔 '기타' 상위. 아래 점선 칸(일괄 삭제)이 없고, 머리 오른쪽 칸도 비어 있다 */
 export const CategoryProtectedGroupPanel: Story = {
   name: '카테고리 > 우측 > 기본 항목 상위',

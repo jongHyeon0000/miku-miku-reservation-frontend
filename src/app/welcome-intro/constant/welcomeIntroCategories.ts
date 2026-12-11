@@ -1,15 +1,15 @@
 import type { FigureTypeGroup } from '@/app/category/figure-type/interface/FigureTypeGroup';
 import type { GenreCharacterGroup } from '@/app/category/genre-character/interface/GenreCharacterGroup';
-import type { MakerItem } from '@/app/category/maker/interface/MakerItem';
+import type { MakerGroup } from '@/app/category/maker/interface/MakerGroup';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
 import type { FigurePickItem } from '@/app/figure/interface/form/FigurePickItem';
-import { toGroupPickItems, toPickItems } from '@/app/figure/utils/FigureUtils';
+import { toPickItems } from '@/app/figure/utils/FigureUtils';
 import { WELCOME_INTRO_FIGURE_SOURCES } from '@/app/welcome-intro/constant/welcomeIntroFigureSource';
 
 /**
 * 소개 화면 데모에 쓰는 분류 목데이터 (서버가 주는 모양 그대로).
-* 종류, 판매처, 시리즈는 원본 상품(welcomeIntroFigureSource)에 맞춰 정해 둔 것이고, 장르·캐릭터와 제조사는 원본에서 뽑는다.
+* 종류, 판매처, 시리즈, 제조사는 원본 상품(welcomeIntroFigureSource)에 맞춰 정해 둔 것이고, 제조사도 원본에 맞춰 정해 두고, 장르·캐릭터는 원본에서 뽑는다.
 * 상품 목데이터(welcomeIntroFigures)가 이 분류를 가리키므로 id 를 같이 쓴다.
 * */
 
@@ -47,16 +47,16 @@ export const WELCOME_INTRO_CHARACTER_GROUPS: GenreCharacterGroup[] = unique(WELC
   },
 );
 
-/** 제조사 (상위가 없다) */
-export const WELCOME_INTRO_MAKERS: MakerItem[] = unique(WELCOME_INTRO_FIGURE_SOURCES.map((source) => source.maker)).map((name, index) => ({
-  id: index + 1,
-  name,
-}));
+/** 제조사 (상위는 백엔드 기본 데이터의 묶음을 따른다) */
+export const WELCOME_INTRO_MAKER_GROUPS: MakerGroup[] = [
+  group(3, '경품', [item(31, '후류', 3)]),
+  group(5, '피규어', [item(51, '굿스마일', 5), item(52, '노벨 스텔라', 5), item(53, 'Lucrea', 5)]),
+];
 
 /** 등록 데모의 분류 선택 칸이 쓰는 선택지 */
 export const WELCOME_INTRO_PICK_POOLS: Record<'figureType' | 'shop' | 'series' | 'maker', FigurePickItem[]> = {
   figureType: toPickItems(WELCOME_INTRO_FIGURE_TYPE_GROUPS),
   shop: toPickItems(WELCOME_INTRO_SHOP_GROUPS),
   series: toPickItems(WELCOME_INTRO_SERIES_GROUPS),
-  maker: toGroupPickItems(WELCOME_INTRO_MAKERS),
+  maker: toPickItems(WELCOME_INTRO_MAKER_GROUPS),
 };

@@ -21,8 +21,8 @@ export interface TemplateImportPreview {
 
 /** 추가되거나 제외될 항목의 상위 그룹 */
 export interface TemplateImportGroup {
-  /** 상위 그룹 이름. 제조사 템플릿은 상위가 없어 필드가 빠져 있다 */
-  groupName?: string;
+  /** 상위 그룹 이름 */
+  groupName: string;
 
   /** 그룹에 속한 항목 */
   items: TemplateImportItem[];

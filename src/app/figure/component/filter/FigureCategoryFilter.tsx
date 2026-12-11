@@ -3,18 +3,15 @@ import { Box, List, ListItemText } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { FilterButton, FilterColumn, FilterDot, FilterItem, FilterPopover, FilterSubColumn, FilterSubWrap } from '@/app/common/style/CommonFilter.style';
-import type { FigureFilterOptionGroup, FigureFilterOptionItem, FigureFilterValue } from '@/app/figure/interface/FigureFilter';
+import type { FigureFilterOptionGroup, FigureFilterValue } from '@/app/figure/interface/FigureFilter';
 import { styled } from '@mui/material/styles';
 
 interface FigureCategoryFilterProps {
   /** 칸 이름 (예: "판매처") */
   label: string;
 
-  /** 상위와 하위가 있는 분류의 선택지. 제조사처럼 하위가 없으면 비워 두고 items 를 쓴다 */
-  groups?: FigureFilterOptionGroup[];
-
-  /** 하위가 없는 분류의 선택지 */
-  items?: FigureFilterOptionItem[];
+  /** 상위와 하위로 묶인 선택지 */
+  groups: FigureFilterOptionGroup[];
 
   /** 지금 고른 값. 고르지 않았으면 null */
   value: FigureFilterValue | null;
@@ -25,16 +22,15 @@ interface FigureCategoryFilterProps {
 
 /**
  * 분류 필터 칸. 누르면 목록이 뜬다. 값을 골랐으면 금색 점이 붙고, 고른 값은 필터 줄 아래의 칩(FigureFilterChips)에 보인다.
- * 하위가 있는 분류는 상위에 마우스를 올리는 동안만, 그 행과 같은 높이의 오른쪽에 하위 목록 카드가 따로 뜨고 마우스가 벗어나면 접힌다.
+ * 상위에 마우스를 올리는 동안만, 그 행과 같은 높이의 오른쪽에 하위 목록 카드가 따로 뜨고 마우스가 벗어나면 접힌다.
  * 상위를 누르면 그 상위의 하위 전부, 하위를 누르면 그 하위 하나로 거른다.
  */
-const FigureCategoryFilter = ({ label, groups = [], items = [], value, onChange }: FigureCategoryFilterProps) => {
+const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategoryFilterProps) => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [hoverGroupId, setHoverGroupId] = useState<number | null>(null);
   const [hoverTop, setHoverTop] = useState<number>(0);
   const columnsRef = useRef<HTMLDivElement>(null);
 
-  const isFlat = groups.length === 0;
   const hoverGroup = groups.find((group) => group.groupId === hoverGroupId);
 
   const handleFilterOpen = (e: MouseEvent<HTMLElement>) => {
@@ -78,17 +74,6 @@ const FigureCategoryFilter = ({ label, groups = [], items = [], value, onChange 
               <FilterItem selected={value === null} onMouseEnter={() => setHoverGroupId(null)} onClick={() => handleFilterSelect(null)}>
                 <ListItemText primary={`${label} 전체`} />
               </FilterItem>
-
-              {isFlat &&
-                items.map((item) => (
-                  <FilterItem
-                    key={item.id}
-                    selected={value?.itemId === item.id}
-                    onClick={() => handleFilterSelect({ groupId: null, itemId: item.id })}
-                  >
-                    <ListItemText primary={item.name} />
-                  </FilterItem>
-                ))}
 
               {groups.map((group) => (
                 <FilterItem

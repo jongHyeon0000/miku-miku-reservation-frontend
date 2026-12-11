@@ -25,8 +25,8 @@ interface ImportRow {
 
 /** 상위 그룹 하나와 그 안에 보여 줄 항목들 (추가 항목과 제외 항목이 한 묶음에 섞인다) */
 interface ImportRowGroup {
-  /** 상위 그룹 이름. 제조사 템플릿은 없다 */
-  groupName?: string;
+  /** 상위 그룹 이름 */
+  groupName: string;
 
   /** 그룹 안의 항목 */
   rows: ImportRow[];
@@ -79,7 +79,7 @@ interface TemplateImportConfirmDialogProps {
 
 /**
  * 템플릿 가져오기 확인 창. 전체, 추가 항목, 제외 항목 개수를 카드 세 칸으로 보여 주고, 카드를 누르면 아래 목록이 그 항목만 걸러진다.
- * 개수가 0인 칸은 막힌다. 항목이 많아도 창 안에서 스크롤된다. 제조사처럼 상위 그룹이 없는 템플릿은 그룹 머리말 없이 줄만 보인다.
+ * 개수가 0인 칸은 막힌다. 항목이 많아도 창 안에서 스크롤된다.
  */
 const TemplateImportConfirmDialog = ({ template, preview, loading, onConfirm, onCancel }: TemplateImportConfirmDialogProps) => {
   const [view, setView] = useState<ImportView>('all');
@@ -128,17 +128,15 @@ interface ImportGroupPanelProps {
   rowGroup: ImportRowGroup;
 }
 
-/** 상위 그룹 하나를 패널 하나로, 항목 줄을 그린다. 그룹 이름이 없으면 머리말 없이 줄만 그린다 */
+/** 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다 */
 const ImportGroupPanel = ({ rowGroup }: ImportGroupPanelProps) => {
   return (
     <Panel>
-      {rowGroup.groupName && (
-        <PanelTop>
-          <PanelHeader>
-            <Typography variant="h6">{rowGroup.groupName}</Typography>
-          </PanelHeader>
-        </PanelTop>
-      )}
+      <PanelTop>
+        <PanelHeader>
+          <Typography variant="h6">{rowGroup.groupName}</Typography>
+        </PanelHeader>
+      </PanelTop>
       {rowGroup.rows.map((row) => (
         <CategoryRow
           key={row.item.name}

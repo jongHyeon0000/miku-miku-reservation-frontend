@@ -48,7 +48,7 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
   const allCharacters = toPickItems(options.genres);
   const types = toPickItems(options.types);
   const shops = toPickItems(options.shops);
-  const makers = toGroupPickItems(options.makers);
+  const makers = toPickItems(options.makers);
   const series = toPickItems(options.series);
 
   return (

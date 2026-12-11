@@ -5,7 +5,7 @@ export interface FigureFilterOptionGroup {
   items: FigureFilterOptionItem[];
 }
 
-/** 필터 목록의 하위(또는 제조사) 한 건 */
+/** 필터 목록의 하위 한 건 */
 export interface FigureFilterOptionItem {
   id: number;
   name: string;
@@ -17,7 +17,7 @@ export interface FigureFilterOptions {
   shop: FigureFilterOptionGroup[];
   series: FigureFilterOptionGroup[];
   character: FigureFilterOptionGroup[];
-  maker: FigureFilterOptionItem[];
+  maker: FigureFilterOptionGroup[];
 
   /** 배송예정월 ("YYYY-MM", 오름차순) */
   months: string[];
@@ -26,10 +26,9 @@ export interface FigureFilterOptions {
 /**
  * 분류 필터에서 고른 값.
  * 상위만 골랐으면 itemId 가 null (그 상위의 하위 전부), 하위를 골랐으면 itemId 가 그 하위.
- * 제조사처럼 상위가 없는 분류는 groupId 가 null 이다.
  */
 export interface FigureFilterValue {
-  groupId: number | null;
+  groupId: number;
   itemId: number | null;
 }
 

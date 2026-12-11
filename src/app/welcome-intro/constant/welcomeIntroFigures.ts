@@ -1,12 +1,11 @@
 import dayjs from 'dayjs';
 import type { FigureStatus, PaymentType } from '@/app/figure/constant/figureStatus';
 import type { FigureCategoryRef } from '@/app/figure/interface/common/FigureCategoryRef';
-import type { FigureMakerRef } from '@/app/figure/interface/common/FigureMakerRef';
 import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary';
 import {
   WELCOME_INTRO_CHARACTER_GROUPS,
   WELCOME_INTRO_FIGURE_TYPE_GROUPS,
-  WELCOME_INTRO_MAKERS,
+  WELCOME_INTRO_MAKER_GROUPS,
   WELCOME_INTRO_SERIES_GROUPS,
   WELCOME_INTRO_SHOP_GROUPS,
 } from '@/app/welcome-intro/constant/welcomeIntroCategories';
@@ -39,11 +38,6 @@ const refById = (groups: DemoGroup[], itemId: number): FigureCategoryRef => {
 const refByName = (groups: DemoGroup[], name: string): FigureCategoryRef => {
   const child = groups.flatMap((candidate) => candidate.children).find((candidate) => candidate.name === name)!;
   return refById(groups, child.id);
-};
-
-const makerByName = (name: string): FigureMakerRef => {
-  const found = WELCOME_INTRO_MAKERS.find((maker) => maker.name === name)!;
-  return { id: found.id, name: found.name };
 };
 
 /** 종류: 넨도로이드는 기본형, 스케일은 이름에 1/7 이 있으면 1/7 스케일 */
@@ -101,7 +95,7 @@ const toFigure = (source: WelcomeIntroFigureSource, index: number): FigureSummar
     purchaseLink: '',
     figureType: figureTypeOf(source),
     shop: refByName(WELCOME_INTRO_SHOP_GROUPS, source.shop),
-    maker: makerByName(source.maker),
+    maker: refByName(WELCOME_INTRO_MAKER_GROUPS, source.maker),
     series: [seriesOf(source)],
     characters: source.character.split(', ').map((name) => refByName(WELCOME_INTRO_CHARACTER_GROUPS, name)),
   };

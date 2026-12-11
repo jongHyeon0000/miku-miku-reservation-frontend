@@ -70,7 +70,7 @@ const FigureFilterBar = ({
         />
         <FigureCategoryFilter
           label="제조사"
-          items={options.maker}
+          groups={options.maker}
           value={filters.maker}
           onChange={(value) => onFilterChange('maker', value)}
         />

@@ -1,6 +1,6 @@
 import type { FigureTypeGroup } from '@/app/category/figure-type/interface/FigureTypeGroup';
 import type { GenreCharacterGroup } from '@/app/category/genre-character/interface/GenreCharacterGroup';
-import type { MakerItem } from '@/app/category/maker/interface/MakerItem';
+import type { MakerGroup } from '@/app/category/maker/interface/MakerGroup';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
 
@@ -18,6 +18,6 @@ export interface FigureFormOptions {
   /** 장르 > 캐릭터 */
   genres: GenreCharacterGroup[];
 
-  /** 제조사 (상하위 없이 평면) */
-  makers: MakerItem[];
+  /** 제조사 상위 > 제조사 */
+  makers: MakerGroup[];
 }

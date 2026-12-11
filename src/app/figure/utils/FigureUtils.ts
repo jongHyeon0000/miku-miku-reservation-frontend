@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import type { FigureTypeGroup } from '@/app/category/figure-type/interface/FigureTypeGroup';
 import type { GenreCharacterGroup } from '@/app/category/genre-character/interface/GenreCharacterGroup';
+import type { MakerGroup } from '@/app/category/maker/interface/MakerGroup';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
 import type { FigureSortKey } from '@/app/figure/constant/figureSortOptions';
@@ -8,11 +9,10 @@ import type { FigureTabKey } from '@/app/figure/constant/figureStatus';
 import { FIGURE_TABS } from '@/app/figure/constant/figureStatus';
 import type { FigureDetail } from '@/app/figure/interface/common/FigureDetail';
 import type { FigureCategoryRef } from '@/app/figure/interface/common/FigureCategoryRef';
-import type { FigureFilterOptionGroup, FigureFilterOptionItem, FigureFilterOptions, FigureFilterValue, FigureFilterKey, FigureFilters } from '@/app/figure/interface/FigureFilter';
+import type { FigureFilterOptionGroup, FigureFilterOptions, FigureFilterValue, FigureFilterKey, FigureFilters } from '@/app/figure/interface/FigureFilter';
 import type { FigureFormValues } from '@/app/figure/interface/form/FigureFormValues';
 import type { FigurePickItem } from '@/app/figure/interface/form/FigurePickItem';
 import type { FigureSaveRequestBody } from '@/app/figure/interface/form/FigureSaveRequestBody';
-import type { FigureMakerRef } from '@/app/figure/interface/common/FigureMakerRef';
 import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary';
 
 /**
@@ -71,17 +71,6 @@ const collectGroups = (refs: FigureCategoryRef[]): FigureFilterOptionGroup[] => 
   return groupList.sort((a, b) => a.groupName.localeCompare(b.groupName, 'ko'));
 };
 
-/** 제조사처럼 상위가 없는 분류를 중복 없이 모아 이름순으로 만든다 */
-const collectItems = (refs: FigureMakerRef[]): FigureFilterOptionItem[] => {
-  const items = new Map<number, FigureFilterOptionItem>();
-
-  refs.forEach((ref) => {
-    items.set(ref.id, { id: ref.id, name: ref.name });
-  });
-
-  return [...items.values()].sort(sortByName);
-};
-
 /** 상품들의 배송예정월을 "YYYY-MM"으로 바꿔 중복 없이, 오름차순으로 */
 const collectMonths = (figures: FigureSummary[]): string[] => {
   const monthKeys = figures.map((figure) => toMonthKey(figure.deliveryMonth));
@@ -97,7 +86,7 @@ export const buildFilterOptions = (figures: FigureSummary[]): FigureFilterOption
     shop: collectGroups(figures.map((figure) => figure.shop)),
     series: collectGroups(figures.flatMap((figure) => figure.series)),
     character: collectGroups(figures.flatMap((figure) => figure.characters)),
-    maker: collectItems(figures.map((figure) => figure.maker)),
+    maker: collectGroups(figures.map((figure) => figure.maker)),
     months: collectMonths(figures),
   };
 };
@@ -109,11 +98,6 @@ const isGroupValueValid = (value: FigureFilterValue, groups: FigureFilterOptionG
   }
 
   return groups.some((group) => group.groupId === value.groupId);
-};
-
-/** 고른 제조사가 지금 선택지에 있는지 */
-const isItemValueValid = (value: FigureFilterValue, items: FigureFilterOptionItem[]): boolean => {
-  return items.some((item) => item.id === value.itemId);
 };
 
 /** 선택지에 없어진 값을 걸러 낸 결과 */
@@ -143,7 +127,7 @@ export const pruneFilters = (filters: FigureFilters, month: string | null, optio
       shop: keepIfValid(filters.shop, (value) => isGroupValueValid(value, options.shop)),
       series: keepIfValid(filters.series, (value) => isGroupValueValid(value, options.series)),
       character: keepIfValid(filters.character, (value) => isGroupValueValid(value, options.character)),
-      maker: keepIfValid(filters.maker, (value) => isItemValueValid(value, options.maker)),
+      maker: keepIfValid(filters.maker, (value) => isGroupValueValid(value, options.maker)),
     },
     month: keptMonth,
   };
@@ -165,7 +149,7 @@ export const applyFilters = (figures: FigureSummary[], filters: FigureFilters, m
       return false;
     }
 
-    if (filters.maker !== null && figure.maker.id !== filters.maker.itemId) {
+    if (filters.maker !== null && !matchesRef(figure.maker, filters.maker)) {
       return false;
     }
 
@@ -263,13 +247,9 @@ export const isDeadlineUnder = (figure: FigureSummary, today: string, months: nu
 
 /**
  * 고른 분류 필터 값을 칩에 보여 줄 글자로 바꾼다.
- * 하위를 골랐으면 "상위 > 하위", 상위만 골랐으면 "상위 전체", 제조사는 이름만.
+ * 하위를 골랐으면 "상위 > 하위", 상위만 골랐으면 "상위 전체".
  */
 export const getFilterValueText = (key: FigureFilterKey, value: FigureFilterValue, options: FigureFilterOptions): string => {
-  if (key === 'maker') {
-    return options.maker.find((item) => item.id === value.itemId)!.name;
-  }
-
   const group = options[key].find((candidate) => candidate.groupId === value.groupId)!;
 
   if (value.itemId === null) {
@@ -279,8 +259,8 @@ export const getFilterValueText = (key: FigureFilterKey, value: FigureFilterValu
   return `${group.groupName} > ${group.items.find((item) => item.id === value.itemId)!.name}`;
 };
 
-/** 하위가 있는 4개 축(판매처, 종류, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
-type PickGroup = ShopGroup | FigureTypeGroup | SeriesGroup | GenreCharacterGroup;
+/** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
+type PickGroup = ShopGroup | FigureTypeGroup | MakerGroup | SeriesGroup | GenreCharacterGroup;
 
 /** 하위 분류 한 건의 썸네일 주소. 상품이 쓰는 분류는 선택지에 반드시 있고, 이미지가 없으면 undefined */
 export const findItemThumbnail = (groups: PickGroup[], itemId: number): string | undefined => {

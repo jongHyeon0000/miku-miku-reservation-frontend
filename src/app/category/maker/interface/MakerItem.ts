@@ -11,4 +11,7 @@ export interface MakerItem {
 
   /** 썸네일 주소 ('/uploads/...' 상대 경로). 없으면 필드가 빠져 있다 */
   thumbnailUrl?: string;
+
+  /** 상위 분류 id. 하위에만 있다 */
+  groupId?: number;
 }
