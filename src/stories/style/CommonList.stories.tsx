@@ -19,7 +19,7 @@ export default meta
 
 type Story = StoryObj
 
-/** 분류 화면 오른쪽 하위 목록(category/{축}/component/{축}CategoryTree.tsx). 패널 안에 줄들(줄무늬), 쪽 번호 칸, 아래 일괄 삭제 칸이 차례로 붙는다. 줄들은 줄만 담는 상자 안에 둔다 */
+/** 분류 화면 오른쪽 하위 목록(category/common/component/CategoryChildPanel.tsx). 패널 안에 줄들(줄무늬), 쪽 번호 칸, 아래 일괄 삭제 칸이 차례로 붙는다. 줄들은 줄만 담는 상자 안에 둔다 */
 export const CategoryChildPanel: Story = {
   name: '카테고리 > 우측 > 하위 목록 패널',
   render: () => (
@@ -47,7 +47,7 @@ export const CategoryChildPanel: Story = {
   ),
 }
 
-/** 분류 화면 하위 목록의 일괄 삭제 선택 모드(category/{축}/component/{축}ChildRow.tsx). 줄 왼쪽에 체크칸이 생기고, 아래 칸이 선택 도구줄로 바뀐다 */
+/** 분류 화면 하위 목록의 일괄 삭제 선택 모드(category/common/component/CategoryChildRow.tsx). 줄 왼쪽에 체크칸이 생기고, 아래 칸이 선택 도구줄로 바뀐다 */
 export const CategorySelectPanel: Story = {
   name: '카테고리 > 우측 > 선택 모드',
   render: () => (

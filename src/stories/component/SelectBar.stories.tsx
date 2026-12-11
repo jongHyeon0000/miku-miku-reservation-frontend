@@ -32,7 +32,7 @@ export default meta
 
 type Story = StoryObj<typeof SelectBar>
 
-/** 카테고리 화면 오른쪽 하위 목록 맨 아래 칸의 일괄 삭제(src/app/category/{축}/component/{축}CategoryTree.tsx). 경고색 삭제 버튼과 나가기 */
+/** 카테고리 화면 오른쪽 하위 목록 맨 아래 칸의 일괄 삭제(src/app/category/common/component/CategoryChildPanel.tsx). 경고색 삭제 버튼과 나가기 */
 export const CategorySelectBar: Story = {
   name: '카테고리 > 우측 하단 > 일괄 삭제',
   args: {

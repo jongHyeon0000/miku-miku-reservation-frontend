@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
-import SeriesCategoryTree from '@/app/category/series/component/SeriesCategoryTree';
+import CategoryTree from '@/app/category/common/component/CategoryTree';
 import type { SeriesItem } from '@/app/category/series/interface/SeriesItem';
 import useDeleteSeriesGroup from '@/app/category/series/service/useDeleteSeriesGroup';
+import useDeleteSeriesList from '@/app/category/series/service/useDeleteSeriesList';
 import useDeleteSeries from '@/app/category/series/service/useDeleteSeries';
 import useReadSeriesList from '@/app/category/series/service/useReadSeriesList';
 import useReadSeriesChildList from '@/app/category/series/service/useReadSeriesChildList';
@@ -16,7 +17,7 @@ import { useUiStore } from '@/store/uiStore';
 
 /**
  * 시리즈 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
- * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const SeriesCategoryContent = () => {
@@ -27,6 +28,7 @@ const SeriesCategoryContent = () => {
   const { seriesGroupUsageLoading, fetchReadSeriesGroupUsage } = useReadSeriesGroupUsage();
   const { deleteSeriesLoading, fetchDeleteSeries } = useDeleteSeries();
   const { seriesUsageLoading, fetchReadSeriesUsage } = useReadSeriesUsage();
+  const { deleteSeriesListLoading, fetchDeleteSeriesList } = useDeleteSeriesList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
@@ -104,12 +106,14 @@ const SeriesCategoryContent = () => {
     <>
       {seriesList && seriesList.code !== API_CODE.OK && <ErrorView message={seriesList.message} onRetry={fetchReadSeriesList} />}
       {seriesList?.code === API_CODE.OK && hasGroup && (
-        <SeriesCategoryTree
+        <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
+          deleteListLoading={deleteSeriesListLoading}
+          fetchDeleteList={fetchDeleteSeriesList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}

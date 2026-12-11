@@ -34,7 +34,7 @@ export default meta
 
 type Story = StoryObj<typeof PageNumbers>
 
-/** 카테고리 화면 오른쪽 하위 목록 아래(src/app/category/{축}/component/{축}CategoryTree.tsx)와 커뮤니티 목록 표 아래(src/app/community/component/list/PostListTable.tsx). 서버가 쪽 단위로 나눠 준다 */
+/** 카테고리 화면 오른쪽 하위 목록 아래(src/app/category/common/component/CategoryChildPanel.tsx)와 커뮤니티 목록 표 아래(src/app/community/component/list/PostListTable.tsx). 서버가 쪽 단위로 나눠 준다 */
 export const ListBottom: Story = {
   name: '카테고리, 커뮤니티 목록 > 하단 > 페이지 번호',
 }

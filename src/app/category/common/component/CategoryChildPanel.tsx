@@ -1,5 +1,6 @@
 import { Box, Tooltip } from '@mui/material';
-import { Fragment, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import CategoryChildRow from '@/app/category/common/component/CategoryChildRow';
 import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import PageNumbers from '@/app/common/component/PageNumbers';
@@ -21,24 +22,21 @@ const BULK_DELETE_ALERT = {
 };
 
 /** 패널이 그릴 수 있는 분류의 최소 모양. 5개 축의 항목이 모두 이 필드를 가진다 */
-interface CategoryPanelItem {
+export interface CategoryPanelItem {
+  /** 분류 id */
   id: number;
+
+  /** 이름 */
   name: string;
+
+  /** 설명. 없으면 필드가 빠져 있다 */
+  description?: string;
+
+  /** 썸네일 주소 ('/uploads/...' 상대 경로). 없으면 필드가 빠져 있다 */
+  thumbnailUrl?: string;
 }
 
-/** 하위 한 줄에 넘기는 선택 모드 값 (줄 앞 체크칸을 그릴 때 쓴다) */
-export interface CategoryRowSelect {
-  /** 선택 모드 여부 */
-  selectMode: boolean;
-
-  /** 이 줄이 체크돼 있는지 */
-  checked: boolean;
-
-  /** 체크칸을 눌렀을 때 */
-  onToggle: () => void;
-}
-
-interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
+interface CategoryChildPanelProps {
   /** 머리의 제목 (고른 상위 이름) */
   title: string;
 
@@ -52,16 +50,13 @@ interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
   locked?: boolean;
 
   /** 이번 페이지 하위 항목 */
-  childItems: Item[];
+  childItems: CategoryPanelItem[];
 
   /** 지금 보는 하위 목록 페이지 (1부터) */
   page: number;
 
   /** 하위 목록의 전체 페이지 수 */
   totalPages: number;
-
-  /** 하위 한 줄을 그리는 함수. 줄 모양은 축마다 다르므로 축이 정한다 */
-  renderRow: (item: Item, select: CategoryRowSelect) => ReactNode;
 
   /** 일괄 삭제 요청 중인지 (축의 useDeleteXxxList 값) */
   deleteListLoading: boolean;
@@ -71,14 +66,17 @@ interface CategoryChildPanelProps<Item extends CategoryPanelItem> {
 
   /** 페이지 번호를 눌렀을 때 */
   onChangePage: (page: number) => void;
+
+  /** 하위 한 줄의 삭제 버튼을 눌렀을 때 */
+  onDeleteItem: (item: CategoryPanelItem) => void;
 }
 
 /**
  * 분류 화면의 오른쪽 하위 목록 단(판매처, 종류, 시리즈, 장르·캐릭터, 제조사). 머리, 하위 목록, 쪽 번호, 일괄 삭제를 맡는다.
- * 하위 한 줄의 모양과 머리 오른쪽 칸은 축이 정하고(renderRow, renderHeaderActions), 일괄 삭제의 선택 상태와 확인창은 이 컴포넌트가 들고 있다.
+ * 하위 한 줄은 CategoryChildRow 로 그리고, 머리 오른쪽 칸은 부모가 정한다(renderHeaderActions). 일괄 삭제의 선택 상태와 확인창은 이 컴포넌트가 들고 있다.
  * 상위나 쪽이 바뀌면 부모가 key 를 바꿔 새로 그리므로 선택 모드는 끝난다.
  */
-const CategoryChildPanel = <Item extends CategoryPanelItem>({
+const CategoryChildPanel = ({
   title,
   description,
   renderHeaderActions,
@@ -86,11 +84,11 @@ const CategoryChildPanel = <Item extends CategoryPanelItem>({
   childItems,
   page,
   totalPages,
-  renderRow,
   deleteListLoading,
   fetchDeleteList,
   onChangePage,
-}: CategoryChildPanelProps<Item>) => {
+  onDeleteItem,
+}: CategoryChildPanelProps) => {
   const showResult = useUiStore((state) => state.showResult);
 
   /* 일괄 삭제로 고를 수 있는 하위. 서버가 막아 둔 '기타'는 뺀다 */
@@ -146,13 +144,14 @@ const CategoryChildPanel = <Item extends CategoryPanelItem>({
         </PanelTop>
         <Box>
           {childItems.map((child) => (
-            <Fragment key={child.id}>
-              {renderRow(child, {
-                selectMode: selectMode,
-                checked: selection.checkedIds.includes(child.id),
-                onToggle: () => selection.toggleId(child.id),
-              })}
-            </Fragment>
+            <CategoryChildRow
+              key={child.id}
+              item={child}
+              selectMode={selectMode}
+              checked={selection.checkedIds.includes(child.id)}
+              onToggle={() => selection.toggleId(child.id)}
+              onDelete={() => onDeleteItem(child)}
+            />
           ))}
         </Box>
         {totalPages > 1 && (

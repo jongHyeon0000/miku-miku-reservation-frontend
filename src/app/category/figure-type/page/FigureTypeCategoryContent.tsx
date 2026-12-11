@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
-import FigureTypeCategoryTree from '@/app/category/figure-type/component/FigureTypeCategoryTree';
+import CategoryTree from '@/app/category/common/component/CategoryTree';
 import type { FigureTypeItem } from '@/app/category/figure-type/interface/FigureTypeItem';
 import useDeleteFigureTypeGroup from '@/app/category/figure-type/service/useDeleteFigureTypeGroup';
+import useDeleteFigureTypeList from '@/app/category/figure-type/service/useDeleteFigureTypeList';
 import useDeleteFigureType from '@/app/category/figure-type/service/useDeleteFigureType';
 import useReadFigureTypeList from '@/app/category/figure-type/service/useReadFigureTypeList';
 import useReadFigureTypeChildList from '@/app/category/figure-type/service/useReadFigureTypeChildList';
@@ -16,7 +17,7 @@ import { useUiStore } from '@/store/uiStore';
 
 /**
  * 종류 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
- * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const FigureTypeCategoryContent = () => {
@@ -27,6 +28,7 @@ const FigureTypeCategoryContent = () => {
   const { figureTypeGroupUsageLoading, fetchReadFigureTypeGroupUsage } = useReadFigureTypeGroupUsage();
   const { deleteFigureTypeLoading, fetchDeleteFigureType } = useDeleteFigureType();
   const { figureTypeUsageLoading, fetchReadFigureTypeUsage } = useReadFigureTypeUsage();
+  const { deleteFigureTypeListLoading, fetchDeleteFigureTypeList } = useDeleteFigureTypeList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
@@ -104,12 +106,14 @@ const FigureTypeCategoryContent = () => {
     <>
       {figureTypeList && figureTypeList.code !== API_CODE.OK && <ErrorView message={figureTypeList.message} onRetry={fetchReadFigureTypeList} />}
       {figureTypeList?.code === API_CODE.OK && hasGroup && (
-        <FigureTypeCategoryTree
+        <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
+          deleteListLoading={deleteFigureTypeListLoading}
+          fetchDeleteList={fetchDeleteFigureTypeList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}

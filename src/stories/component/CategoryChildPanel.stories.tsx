@@ -1,9 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Chip, IconButton } from '@mui/material'
-import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
 import CategoryChildPanel from '@/app/category/common/component/CategoryChildPanel'
-import CategoryRow from '@/app/category/common/component/CategoryRow'
-import { SelectCheck } from '@/app/common/style/CommonList.style'
 import { API_CODE } from '@/config/axios/constant/apiCode'
 
 const SAMPLE_CHILDREN = [
@@ -26,10 +22,10 @@ const meta: Meta<typeof CategoryChildPanel> = {
     page: { name: '현재 쪽' },
     totalPages: { name: '전체 쪽 수' },
     /* 함수와 화면 조각은 입력칸으로 바꿀 수 없어서 조작 칸을 끈다 */
-    renderRow: { name: '하위 줄 그리기', control: false },
     deleteListLoading: { name: '일괄 삭제 요청 중' },
     fetchDeleteList: { name: '일괄 삭제 요청', control: false },
     onChangePage: { name: '쪽 바꾸기', control: false },
+    onDeleteItem: { name: '하위 삭제', control: false },
   },
   args: {
     title: '샘플 그룹',
@@ -37,27 +33,10 @@ const meta: Meta<typeof CategoryChildPanel> = {
     childItems: SAMPLE_CHILDREN,
     page: 1,
     totalPages: 1,
-    renderRow: (item, select) => (
-      <CategoryRow
-        name={item.name}
-        description={SAMPLE_CHILDREN.find((child) => child.id === item.id)?.description}
-        leading={select.selectMode && <SelectCheck checked={select.checked} disabled={item.name === '기타'} onChange={select.onToggle} />}
-        actions={
-          item.name === '기타' ? (
-            <Chip label="기본 항목" size="small" variant="outlined" />
-          ) : (
-            select.selectMode || (
-              <IconButton size="small" color="error" aria-label="삭제">
-                <DeleteOutlinedIcon fontSize="small" />
-              </IconButton>
-            )
-          )
-        }
-      />
-    ),
     deleteListLoading: false,
     fetchDeleteList: async () => ({ code: API_CODE.OK, message: '', data: null }),
     onChangePage: () => undefined,
+    onDeleteItem: () => undefined,
   },
 }
 
@@ -65,7 +44,7 @@ export default meta
 
 type Story = StoryObj<typeof CategoryChildPanel>
 
-/** 카테고리 화면(판매처, 종류, 시리즈, 장르·캐릭터) 오른쪽 단. 맨 아래 점선 칸에 일괄 삭제 버튼 (누르면 선택 모드가 된다) */
+/** 카테고리 화면(판매처, 종류, 시리즈, 장르·캐릭터, 제조사) 오른쪽 단. 맨 아래 점선 칸에 일괄 삭제 버튼 (누르면 선택 모드가 된다) */
 export const CategoryRightPanel: Story = {
   name: '카테고리 > 우측 > 하위 목록 단',
 }

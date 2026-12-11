@@ -75,7 +75,7 @@ export const TemplateRowMeta: Story = {
 }
 
 /**
- * 카테고리 화면 왼쪽 상위 목록의 한 줄(src/app/category/shop/component/ShopGroupItem.tsx 등 4개 축).
+ * 카테고리 화면 왼쪽 상위 목록의 한 줄(src/app/category/common/component/CategoryGroupItem.tsx, 5개 축 공통).
  * 고른 상위는 포인트 색 글자와 한 단계 밝은 면으로 보인다
  */
 export const CategoryGroupButton: Story = {

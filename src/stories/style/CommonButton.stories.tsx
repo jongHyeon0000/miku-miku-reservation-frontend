@@ -28,7 +28,7 @@ export const FigureDetailButtons: Story = {
   ),
 }
 
-/** 분류 화면 오른쪽 패널 머리글의 그룹 삭제 버튼(category/{축}/component/{축}CategoryTree.tsx) */
+/** 분류 화면 오른쪽 패널 머리글의 그룹 삭제 버튼(category/common/component/CategoryTree.tsx) */
 export const CategoryGroupDeleteButton: Story = {
   name: '카테고리 > 우측 > 그룹 삭제 버튼',
   render: () => <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>,

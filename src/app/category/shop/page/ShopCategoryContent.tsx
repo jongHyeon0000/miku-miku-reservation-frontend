@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
-import ShopCategoryTree from '@/app/category/shop/component/ShopCategoryTree';
+import CategoryTree from '@/app/category/common/component/CategoryTree';
 import type { ShopItem } from '@/app/category/shop/interface/ShopItem';
 import useDeleteShopGroup from '@/app/category/shop/service/useDeleteShopGroup';
+import useDeleteShopList from '@/app/category/shop/service/useDeleteShopList';
 import useDeleteShop from '@/app/category/shop/service/useDeleteShop';
 import useReadShopList from '@/app/category/shop/service/useReadShopList';
 import useReadShopChildList from '@/app/category/shop/service/useReadShopChildList';
@@ -16,7 +17,7 @@ import { useUiStore } from '@/store/uiStore';
 
 /**
  * 판매처 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
- * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const ShopCategoryContent = () => {
@@ -27,6 +28,7 @@ const ShopCategoryContent = () => {
   const { shopGroupUsageLoading, fetchReadShopGroupUsage } = useReadShopGroupUsage();
   const { deleteShopLoading, fetchDeleteShop } = useDeleteShop();
   const { shopUsageLoading, fetchReadShopUsage } = useReadShopUsage();
+  const { deleteShopListLoading, fetchDeleteShopList } = useDeleteShopList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
@@ -104,12 +106,14 @@ const ShopCategoryContent = () => {
     <>
       {shopList && shopList.code !== API_CODE.OK && <ErrorView message={shopList.message} onRetry={fetchReadShopList} />}
       {shopList?.code === API_CODE.OK && hasGroup && (
-        <ShopCategoryTree
+        <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
+          deleteListLoading={deleteShopListLoading}
+          fetchDeleteList={fetchDeleteShopList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}

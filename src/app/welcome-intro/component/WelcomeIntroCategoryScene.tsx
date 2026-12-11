@@ -16,8 +16,7 @@ export default WelcomeIntroCategoryScene;
 
 /* 이전 데모 코드 (장면 2. 분류를 직접 만드는 모습. 종류, 시리즈 같은 축에서 상위 분류와 그 아래 하위 분류가 차례로 채워진다.) */
 // import CategoryAxisTabs from '@/app/category/common/component/CategoryAxisTabs';
-// import FigureTypeCategoryTree from '@/app/category/figure-type/component/FigureTypeCategoryTree';
-// import SeriesCategoryTree from '@/app/category/series/component/SeriesCategoryTree';
+// import CategoryTree from '@/app/category/common/component/CategoryTree';
 // import { FieldStack } from '@/app/common/style/CommonForm.style';
 // import { Scene, SceneDemo, SceneDesc, SceneInner } from '@/app/common/style/CommonScene.style';
 // import { Highlight } from '@/app/common/style/CommonText.style';
@@ -57,7 +56,7 @@ export default WelcomeIntroCategoryScene;
 //           <FieldStack>
 //             <CategoryAxisTabs axis={axis} onChange={noop} />
 //             {axis === 'figure-type' ? (
-//               <FigureTypeCategoryTree
+//               <CategoryTree
 //                 groups={groups}
 //                 selectedGroupId={selectedGroupId}
 //                 childItems={childItems}
@@ -70,7 +69,7 @@ export default WelcomeIntroCategoryScene;
 //                 onDelete={noop}
 //               />
 //             ) : (
-//               <SeriesCategoryTree
+//               <CategoryTree
 //                 groups={groups}
 //                 selectedGroupId={selectedGroupId}
 //                 childItems={childItems}

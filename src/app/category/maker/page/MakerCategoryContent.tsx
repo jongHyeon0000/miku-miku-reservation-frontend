@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
-import MakerCategoryTree from '@/app/category/maker/component/MakerCategoryTree';
+import CategoryTree from '@/app/category/common/component/CategoryTree';
 import type { MakerItem } from '@/app/category/maker/interface/MakerItem';
 import useDeleteMakerGroup from '@/app/category/maker/service/useDeleteMakerGroup';
+import useDeleteMakerList from '@/app/category/maker/service/useDeleteMakerList';
 import useDeleteMaker from '@/app/category/maker/service/useDeleteMaker';
 import useReadMakerList from '@/app/category/maker/service/useReadMakerList';
 import useReadMakerChildList from '@/app/category/maker/service/useReadMakerChildList';
@@ -16,7 +17,7 @@ import { useUiStore } from '@/store/uiStore';
 
 /**
  * 제조사 분류 목록과 삭제. 상태(조회 결과, 고른 상위)는 이 컴포넌트가 들고 있다.
- * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 하위 일괄 삭제는 CategoryChildPanel 이 맡는다.
+ * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
 const MakerCategoryContent = () => {
@@ -27,6 +28,7 @@ const MakerCategoryContent = () => {
   const { makerGroupUsageLoading, fetchReadMakerGroupUsage } = useReadMakerGroupUsage();
   const { deleteMakerLoading, fetchDeleteMaker } = useDeleteMaker();
   const { makerUsageLoading, fetchReadMakerUsage } = useReadMakerUsage();
+  const { deleteMakerListLoading, fetchDeleteMakerList } = useDeleteMakerList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
@@ -104,12 +106,14 @@ const MakerCategoryContent = () => {
     <>
       {makerList && makerList.code !== API_CODE.OK && <ErrorView message={makerList.message} onRetry={fetchReadMakerList} />}
       {makerList?.code === API_CODE.OK && hasGroup && (
-        <MakerCategoryTree
+        <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
+          deleteListLoading={deleteMakerListLoading}
+          fetchDeleteList={fetchDeleteMakerList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}
