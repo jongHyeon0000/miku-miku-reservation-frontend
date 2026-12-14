@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "미쿠미쿠예약시스템",
+  "version": "0.1.0",
+  "description": "네이버 스마트스토어와 브랜드스토어의 상품 정보를 미쿠미쿠예약시스템(로컬 localhost:5173) 상품 등록으로 보냅니다.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "host_permissions": [
+    "https://*.pstatic.net/*",
+    "http://localhost:5173/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://smartstore.naver.com/*",
+        "https://brand.naver.com/*"
+      ],
+      "js": [
+        "src/page-reader.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://smartstore.naver.com/*",
+        "https://brand.naver.com/*"
+      ],
+      "js": [
+        "src/toast.js",
+        "src/extract.js",
+        "src/button.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost:5173/*"
+      ],
+      "js": [
+        "src/app-bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon-48.png"
+      ],
+      "matches": [
+        "https://smartstore.naver.com/*",
+        "https://brand.naver.com/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage"
+  ]
+}
