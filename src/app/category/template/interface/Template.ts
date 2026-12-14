@@ -2,8 +2,8 @@ import type { TemplateType } from '@/app/category/template/constant/templateType
 
 /** 템플릿 한 건 (목록 항목) */
 export interface Template {
-  /** 템플릿 id */
-  templateId: number;
+  /** 템플릿 id. 그 종류 전체를 가져오는 "전체" 줄(검색 중이 아닐 때 종류마다 맨 앞)은 필드가 빠져 있다 */
+  templateId?: number;
 
   /** 템플릿 종류 */
   templateType: TemplateType;

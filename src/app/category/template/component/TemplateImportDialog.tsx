@@ -28,6 +28,15 @@ import { useUiStore } from '@/store/uiStore';
 /** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
 const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
 
+/** 목록 줄의 key. "전체" 줄은 id가 없어 종류를 쓴다 (한 탭에 하나뿐) */
+const toTemplateRowKey = (template: Template): string => {
+  if (template.templateId === undefined) {
+    return `all-${template.templateType}`;
+  }
+
+  return String(template.templateId);
+};
+
 interface TemplateImportDialogProps {
   /** 닫기 */
   onClose: () => void;
@@ -72,7 +81,7 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
   const handleSearchReset = () => setSearch(INITIAL_TEMPLATE_SEARCH);
 
   const handleImportClick = async (template: Template) => {
-    const res = await fetchReadTemplateImportPreview(template.templateId);
+    const res = await fetchReadTemplateImportPreview(template.templateType, template.templateId);
 
     if (res.code !== API_CODE.OK) {
       showResult(res);
@@ -88,7 +97,7 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
       return;
     }
 
-    const res = await fetchImportTemplate(confirm.template.templateId, confirm.template.templateType);
+    const res = await fetchImportTemplate(confirm.template.templateType, confirm.template.templateId);
 
     if (res.code !== API_CODE.OK) {
       showResult(res);
@@ -129,7 +138,7 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
             <Panel>
               {templates.map((template) => (
                 <CategoryRow
-                  key={template.templateId}
+                  key={toTemplateRowKey(template)}
                   name={template.name}
                   description={template.description}
                   thumbnailUrl={template.thumbnailUrl}

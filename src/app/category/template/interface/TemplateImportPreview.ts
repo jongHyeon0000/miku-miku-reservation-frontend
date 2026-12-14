@@ -1,7 +1,7 @@
 /** 가져오기 미리보기 */
 export interface TemplateImportPreview {
-  /** 템플릿 id */
-  templateId: number;
+  /** 템플릿 id. 종류 전체를 미리 보면 null */
+  templateId: number | null;
 
   /** 템플릿 이름 */
   name: string;
