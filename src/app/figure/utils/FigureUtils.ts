@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
-import type { FigureTypeGroup } from '@/app/category/figure-type/interface/FigureTypeGroup';
-import type { GenreCharacterGroup } from '@/app/category/genre-character/interface/GenreCharacterGroup';
+import type { ProductTypeGroup } from '@/app/category/product-type/interface/ProductTypeGroup';
+import type { CharacterGroup } from '@/app/category/character/interface/CharacterGroup';
 import type { MakerGroup } from '@/app/category/maker/interface/MakerGroup';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
@@ -82,7 +82,7 @@ const collectMonths = (figures: FigureSummary[]): string[] => {
 /** 지금 탭의 상품에 쓰인 분류만 모아 필터 선택지를 만든다 */
 export const buildFilterOptions = (figures: FigureSummary[]): FigureFilterOptions => {
   return {
-    figureType: collectGroups(figures.map((figure) => figure.figureType)),
+    productType: collectGroups(figures.map((figure) => figure.productType)),
     shop: collectGroups(figures.map((figure) => figure.shop)),
     series: collectGroups(figures.flatMap((figure) => figure.series)),
     character: collectGroups(figures.flatMap((figure) => figure.characters)),
@@ -123,7 +123,7 @@ export const pruneFilters = (filters: FigureFilters, month: string | null, optio
 
   return {
     filters: {
-      figureType: keepIfValid(filters.figureType, (value) => isGroupValueValid(value, options.figureType)),
+      productType: keepIfValid(filters.productType, (value) => isGroupValueValid(value, options.productType)),
       shop: keepIfValid(filters.shop, (value) => isGroupValueValid(value, options.shop)),
       series: keepIfValid(filters.series, (value) => isGroupValueValid(value, options.series)),
       character: keepIfValid(filters.character, (value) => isGroupValueValid(value, options.character)),
@@ -141,7 +141,7 @@ const matchesRef = (ref: FigureCategoryRef, value: FigureFilterValue): boolean =
 /** 고른 필터와 배송월에 맞는 상품만 (시리즈와 캐릭터는 하나라도 맞으면 보인다) */
 export const applyFilters = (figures: FigureSummary[], filters: FigureFilters, month: string | null): FigureSummary[] => {
   return figures.filter((figure) => {
-    if (filters.figureType !== null && !matchesRef(figure.figureType, filters.figureType)) {
+    if (filters.productType !== null && !matchesRef(figure.productType, filters.productType)) {
       return false;
     }
 
@@ -265,7 +265,7 @@ export const getFilterValueText = (key: FigureFilterKey, value: FigureFilterValu
 };
 
 /** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
-type PickGroup = ShopGroup | FigureTypeGroup | MakerGroup | SeriesGroup | GenreCharacterGroup;
+type PickGroup = ShopGroup | ProductTypeGroup | MakerGroup | SeriesGroup | CharacterGroup;
 
 /** 하위 분류 한 건의 썸네일 주소. 상품이 쓰는 분류는 선택지에 반드시 있고, 이미지가 없으면 undefined */
 export const findItemThumbnail = (groups: PickGroup[], itemId: number): string | undefined => {
@@ -330,7 +330,7 @@ export const toFormValues = (figure?: FigureDetail): FigureFormValues => {
     quantity: figure ? String(figure.quantity) : '1',
     purchaseLink: figure?.purchaseLink ?? '',
     characterIds: figure?.characters.map((character) => character.id) ?? [],
-    figureTypeId: figure?.figureType.id ?? null,
+    productTypeId: figure?.productType.id ?? null,
     shopId: figure?.shop.id ?? null,
     makerId: figure?.maker.id ?? null,
     seriesIds: figure?.series.map((series) => series.id) ?? [],
@@ -347,7 +347,7 @@ export const toSaveRequestBody = (values: FigureFormValues): FigureSaveRequestBo
     reservationDeadline: values.reservationDeadline?.format('YYYY-MM-DD'),
     price: Number(values.price),
     quantity: Number(values.quantity),
-    figureTypeId: values.figureTypeId!,
+    productTypeId: values.productTypeId!,
     shopId: values.shopId!,
     makerId: values.makerId!,
     purchaseLink: values.purchaseLink.trim() || undefined,

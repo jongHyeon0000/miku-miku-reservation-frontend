@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import CategoryAxisTabs from '@/app/category/common/component/CategoryAxisTabs';
 import { DEFAULT_CATEGORY_AXIS, isCategoryAxisKey, type CategoryAxisKey } from '@/app/category/common/constant/categoryAxes';
-import FigureTypeCategoryContent from '@/app/category/figure-type/page/FigureTypeCategoryContent';
-import GenreCharacterCategoryContent from '@/app/category/genre-character/page/GenreCharacterCategoryContent';
+import ProductTypeCategoryContent from '@/app/category/product-type/page/ProductTypeCategoryContent';
+import CharacterCategoryContent from '@/app/category/character/page/CharacterCategoryContent';
 import MakerCategoryContent from '@/app/category/maker/page/MakerCategoryContent';
 import SeriesCategoryContent from '@/app/category/series/page/SeriesCategoryContent';
 import ShopCategoryContent from '@/app/category/shop/page/ShopCategoryContent';
@@ -36,9 +36,9 @@ const CategoryPage = () => {
       />
 
       {axis === 'shop' && <ShopCategoryContent />}
-      {axis === 'figure-type' && <FigureTypeCategoryContent />}
+      {axis === 'product-type' && <ProductTypeCategoryContent />}
       {axis === 'series' && <SeriesCategoryContent />}
-      {axis === 'genre-character' && <GenreCharacterCategoryContent />}
+      {axis === 'character' && <CharacterCategoryContent />}
       {axis === 'maker' && <MakerCategoryContent />}
 
       {templateOpen && <TemplateImportDialog onClose={() => setTemplateOpen(false)} />}

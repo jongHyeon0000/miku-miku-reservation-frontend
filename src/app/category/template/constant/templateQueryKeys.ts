@@ -1,6 +1,6 @@
 import type { QueryKey } from '@tanstack/react-query';
-import { figureTypeKeys } from '@/app/category/figure-type/constant/figureTypeQueryKeys';
-import { genreCharacterKeys } from '@/app/category/genre-character/constant/genreCharacterQueryKeys';
+import { productTypeKeys } from '@/app/category/product-type/constant/productTypeQueryKeys';
+import { characterKeys } from '@/app/category/character/constant/characterQueryKeys';
 import { makerKeys } from '@/app/category/maker/constant/makerQueryKeys';
 import { seriesKeys } from '@/app/category/series/constant/seriesQueryKeys';
 import { shopKeys } from '@/app/category/shop/constant/shopQueryKeys';
@@ -16,9 +16,9 @@ export const templateKeys = {
 
 /** 가져오기가 성공하면 낡아지는 키. 분류 생성과 같은 규칙이다(해당 축 목록(하위 목록 포함)과 상품 폼의 선택지). 템플릿은 바뀌지 않으므로 템플릿 목록 키는 울리지 않는다 */
 export const TEMPLATE_IMPORT_QUERY_KEYS: Record<TemplateType, QueryKey[]> = {
-  GENRE_CHARACTER: [genreCharacterKeys.groupAll(), genreCharacterKeys.pageAll(), figureKeys.formOptions()],
+  CHARACTER: [characterKeys.groupAll(), characterKeys.pageAll(), figureKeys.formOptions()],
   SERIES: [seriesKeys.groupAll(), seriesKeys.pageAll(), figureKeys.formOptions()],
   MAKER: [makerKeys.groupAll(), makerKeys.pageAll(), figureKeys.formOptions()],
   SHOP: [shopKeys.groupAll(), shopKeys.pageAll(), figureKeys.formOptions()],
-  FIGURE_TYPE: [figureTypeKeys.groupAll(), figureTypeKeys.pageAll(), figureKeys.formOptions()],
+  PRODUCT_TYPE: [productTypeKeys.groupAll(), productTypeKeys.pageAll(), figureKeys.formOptions()],
 };

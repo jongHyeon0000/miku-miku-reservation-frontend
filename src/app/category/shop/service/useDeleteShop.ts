@@ -8,7 +8,7 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 판매처 하위 삭제 훅 (DELETE /api/shop/{id})
+ * 판매처 하위 삭제 훅 (DELETE /api/category/shop/{id})
  * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 판매처 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteShop = () => {
@@ -18,7 +18,7 @@ const useDeleteShop = () => {
   const fetchDeleteShop = async (id: number): Promise<ApiResponse<null>> => {
     setLoading(true);
     try {
-      const res = await api.delete<ApiResponse<null>>(`/api/shop/${id}`);
+      const res = await api.delete<ApiResponse<null>>(`/api/category/shop/${id}`);
 
       if (res.data.code === API_CODE.OK) {
         await queryClient.invalidateQueries({ queryKey: shopKeys.groupAll() });

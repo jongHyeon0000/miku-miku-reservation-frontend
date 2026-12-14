@@ -26,7 +26,7 @@ const meta: Meta<typeof CategoryAxisTabs> = {
     axis: {
       name: '지금 축',
       control: 'select',
-      options: ['shop', 'figure-type', 'series', 'genre-character', 'maker'],
+      options: ['shop', 'product-type', 'series', 'character', 'maker'],
     },
     /* 함수는 입력칸으로 바꿀 수 없어서 조작 칸을 끈다 */
     onChange: { name: '축을 바꿨을 때', control: false },

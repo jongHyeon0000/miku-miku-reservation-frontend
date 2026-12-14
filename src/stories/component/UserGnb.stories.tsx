@@ -24,7 +24,7 @@ const SAMPLE_USER: UserInfo = {
   role: 'USER',
 }
 
-/** 견본에 쓰는 가짜 판매처 목록 (GET /api/shop-group 응답과 같은 모양). 기본 항목(isDefault)은 상단 메뉴가 걸러 낸다 */
+/** 견본에 쓰는 가짜 판매처 목록 (GET /api/category/shop-group 응답과 같은 모양). 기본 항목(isDefault)은 상단 메뉴가 걸러 낸다 */
 const SAMPLE_SHOP_RESPONSE: ApiResponse<ShopGroup[]> = {
   code: API_CODE.OK,
   message: '',

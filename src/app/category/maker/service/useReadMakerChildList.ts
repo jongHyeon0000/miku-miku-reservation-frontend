@@ -8,7 +8,7 @@ import type { MakerItem } from '@/app/category/maker/interface/MakerItem';
 import type { PageData } from '@/app/common/interface/PageData';
 
 /**
- * 제조사 하위 목록 조회 훅 (GET /api/maker)
+ * 제조사 하위 목록 조회 훅 (GET /api/category/maker)
  * 상위(groupId)와 페이지 번호마다 결과가 따로 보관된다.
  * enabled 가 false 면 읽지 않는다(상위가 하나도 없을 때).
  */
@@ -18,7 +18,7 @@ const useReadMakerChildList = (groupId: number, page: number, enabled: boolean =
     enabled: enabled,
     queryFn: async (): Promise<ApiResponse<PageData<MakerItem> | null>> => {
       try {
-        const res = await api.get<ApiResponse<PageData<MakerItem> | null>>('/api/maker', {
+        const res = await api.get<ApiResponse<PageData<MakerItem> | null>>('/api/category/maker', {
           params: { groupId: groupId, page: page, size: CATEGORY_PAGE_SIZE },
         });
         return res.data;

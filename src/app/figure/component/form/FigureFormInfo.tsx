@@ -39,11 +39,11 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
     formState: { errors },
   } = form;
 
-  const characters = toPickItems(options.genres);
-  const types = toPickItems(options.types);
-  const shops = toPickItems(options.shops);
-  const makers = toPickItems(options.makers);
-  const series = toPickItems(options.series);
+  const characters = toPickItems(options.characterGroups);
+  const productTypes = toPickItems(options.productTypeGroups);
+  const shops = toPickItems(options.shopGroups);
+  const makers = toPickItems(options.makerGroups);
+  const series = toPickItems(options.seriesGroups);
 
   return (
     <ColumnCard>
@@ -108,15 +108,15 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
 
         <InfoGroup>
           <Controller
-            name="figureTypeId"
+            name="productTypeId"
             control={control}
             rules={{ validate: validateFigureSelection }}
             render={({ field, fieldState }) => (
               <FigurePickField
                 label="종류"
                 dialogTitle="종류 추가"
-                chips={pickChips(types, [field.value])}
-                pool={types}
+                chips={pickChips(productTypes, [field.value])}
+                pool={productTypes}
                 multiple={false}
                 showGroup
                 errorMessage={fieldState.error?.message}

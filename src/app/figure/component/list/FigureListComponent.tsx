@@ -108,7 +108,7 @@ const FigureListComponent = ({
                     <ValueText>{characterText}</ValueText>
                     <LabelText>종류</LabelText>
                     <ValueText>
-                      {figure.figureType.groupName} › {figure.figureType.name}
+                      {figure.productType.groupName} › {figure.productType.name}
                     </ValueText>
                   </Rows>
                 </Names>

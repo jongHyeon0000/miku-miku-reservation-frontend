@@ -55,7 +55,7 @@ export default WelcomeIntroCategoryScene;
 //         <SceneDemo>
 //           <FieldStack>
 //             <CategoryAxisTabs axis={axis} onChange={noop} />
-//             {axis === 'figure-type' ? (
+//             {axis === 'product-type' ? (
 //               <CategoryTree
 //                 groups={groups}
 //                 selectedGroupId={selectedGroupId}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { CategoryAxisKey } from '@/app/category/common/constant/categoryAxes';
-import { WELCOME_INTRO_FIGURE_TYPE_GROUPS, WELCOME_INTRO_SERIES_GROUPS } from '@/app/welcome-intro/constant/welcomeIntroCategories';
+import { WELCOME_INTRO_PRODUCT_TYPE_GROUPS, WELCOME_INTRO_SERIES_GROUPS } from '@/app/welcome-intro/constant/welcomeIntroCategories';
 import useWelcomeIntroDemoLoop from '@/app/welcome-intro/hook/useWelcomeIntroDemoLoop';
 import { wait } from '@/app/welcome-intro/utils/WelcomeIntroUtils';
 
@@ -27,7 +27,7 @@ const buildSteps = (axis: CategoryAxisKey, groups: DemoGroup[]): CategoryDemoSte
 
 /** 종류 축을 채운 뒤 시리즈 축으로 넘어간다 */
 const STEPS: CategoryDemoStep[] = [
-  ...buildSteps('figure-type', WELCOME_INTRO_FIGURE_TYPE_GROUPS),
+  ...buildSteps('product-type', WELCOME_INTRO_PRODUCT_TYPE_GROUPS),
   ...buildSteps('series', WELCOME_INTRO_SERIES_GROUPS),
 ];
 

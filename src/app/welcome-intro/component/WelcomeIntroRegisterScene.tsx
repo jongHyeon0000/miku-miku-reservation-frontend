@@ -59,8 +59,8 @@ export default WelcomeIntroRegisterScene;
 //               <FigurePickField
 //                 label="종류"
 //                 dialogTitle="종류 추가"
-//                 chips={chosen.figureType}
-//                 pool={WELCOME_INTRO_PICK_POOLS.figureType}
+//                 chips={chosen.productType}
+//                 pool={WELCOME_INTRO_PICK_POOLS.productType}
 //                 multiple={false}
 //                 showGroup
 //                 onChange={noop}

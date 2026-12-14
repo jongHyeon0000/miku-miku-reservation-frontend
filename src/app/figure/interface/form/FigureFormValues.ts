@@ -30,7 +30,7 @@ export interface FigureFormValues {
   characterIds: number[];
 
   /** 종류 하위 id */
-  figureTypeId: number | null;
+  productTypeId: number | null;
 
   /** 판매처 하위 id */
   shopId: number | null;

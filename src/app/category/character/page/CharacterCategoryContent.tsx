@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
 import CategoryTree from '@/app/category/common/component/CategoryTree';
-import type { GenreCharacterItem } from '@/app/category/genre-character/interface/GenreCharacterItem';
-import useDeleteGenreCharacterGroup from '@/app/category/genre-character/service/useDeleteGenreCharacterGroup';
-import useDeleteGenreCharacterList from '@/app/category/genre-character/service/useDeleteGenreCharacterList';
-import useDeleteGenreCharacter from '@/app/category/genre-character/service/useDeleteGenreCharacter';
-import useReadGenreCharacterList from '@/app/category/genre-character/service/useReadGenreCharacterList';
-import useReadGenreCharacterChildList from '@/app/category/genre-character/service/useReadGenreCharacterChildList';
-import useReadGenreCharacterGroupUsage from '@/app/category/genre-character/service/useReadGenreCharacterGroupUsage';
-import useReadGenreCharacterUsage from '@/app/category/genre-character/service/useReadGenreCharacterUsage';
+import type { CharacterItem } from '@/app/category/character/interface/CharacterItem';
+import useDeleteCharacterGroup from '@/app/category/character/service/useDeleteCharacterGroup';
+import useDeleteCharacterList from '@/app/category/character/service/useDeleteCharacterList';
+import useDeleteCharacter from '@/app/category/character/service/useDeleteCharacter';
+import useReadCharacterList from '@/app/category/character/service/useReadCharacterList';
+import useReadCharacterChildList from '@/app/category/character/service/useReadCharacterChildList';
+import useReadCharacterGroupUsage from '@/app/category/character/service/useReadCharacterGroupUsage';
+import useReadCharacterUsage from '@/app/category/character/service/useReadCharacterUsage';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
@@ -20,37 +20,37 @@ import { useUiStore } from '@/store/uiStore';
  * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
-const GenreCharacterCategoryContent = () => {
+const CharacterCategoryContent = () => {
   const showResult = useUiStore((state) => state.showResult);
 
-  const { genreCharacterList, genreCharacterListLoading, fetchReadGenreCharacterList } = useReadGenreCharacterList();
-  const { deleteGenreCharacterGroupLoading, fetchDeleteGenreCharacterGroup } = useDeleteGenreCharacterGroup();
-  const { genreCharacterGroupUsageLoading, fetchReadGenreCharacterGroupUsage } = useReadGenreCharacterGroupUsage();
-  const { deleteGenreCharacterLoading, fetchDeleteGenreCharacter } = useDeleteGenreCharacter();
-  const { genreCharacterUsageLoading, fetchReadGenreCharacterUsage } = useReadGenreCharacterUsage();
-  const { deleteGenreCharacterListLoading, fetchDeleteGenreCharacterList } = useDeleteGenreCharacterList();
+  const { characterList, characterListLoading, fetchReadCharacterList } = useReadCharacterList();
+  const { deleteCharacterGroupLoading, fetchDeleteCharacterGroup } = useDeleteCharacterGroup();
+  const { characterGroupUsageLoading, fetchReadCharacterGroupUsage } = useReadCharacterGroupUsage();
+  const { deleteCharacterLoading, fetchDeleteCharacter } = useDeleteCharacter();
+  const { characterUsageLoading, fetchReadCharacterUsage } = useReadCharacterUsage();
+  const { deleteCharacterListLoading, fetchDeleteCharacterList } = useDeleteCharacterList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
 
-  const groups = genreCharacterList?.data ?? [];
+  const groups = characterList?.data ?? [];
 
   /* 오른쪽에 펼칠 상위. 고른 것이 없으면 첫 번째 상위 (Tree 와 같은 규칙) */
   const hasGroup = groups.length > 0;
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0];
   const childGroupId = hasGroup ? selectedGroup.id : 0;
-  const { genreCharacterChildPage, genreCharacterChildLoading } = useReadGenreCharacterChildList(childGroupId, page, hasGroup);
-  const childPageData = genreCharacterChildPage?.data;
+  const { characterChildPage, characterChildLoading } = useReadCharacterChildList(childGroupId, page, hasGroup);
+  const childPageData = characterChildPage?.data;
   const childItems = childPageData ? childPageData.items : [];
   const totalPages = childPageData ? childPageData.totalPages : 0;
 
   const isBusy =
-    genreCharacterListLoading ||
-    genreCharacterChildLoading ||
-    deleteGenreCharacterGroupLoading ||
-    genreCharacterGroupUsageLoading ||
-    deleteGenreCharacterLoading ||
-    genreCharacterUsageLoading;
+    characterListLoading ||
+    characterChildLoading ||
+    deleteCharacterGroupLoading ||
+    characterGroupUsageLoading ||
+    deleteCharacterLoading ||
+    characterUsageLoading;
 
   /* 상위를 바꾸면 하위 목록은 1쪽부터 다시 본다 */
   const handleSelectGroup = (groupId: number) => {
@@ -58,8 +58,8 @@ const GenreCharacterCategoryContent = () => {
     setPage(1);
   };
 
-  const handleDelete = async (level: CategoryLevel, target: GenreCharacterItem) => {
-    const usageRes = level === 'group' ? await fetchReadGenreCharacterGroupUsage(target.id) : await fetchReadGenreCharacterUsage(target.id);
+  const handleDelete = async (level: CategoryLevel, target: CharacterItem) => {
+    const usageRes = level === 'group' ? await fetchReadCharacterGroupUsage(target.id) : await fetchReadCharacterUsage(target.id);
 
     if (usageRes.code !== API_CODE.OK) {
       showResult(usageRes);
@@ -84,7 +84,7 @@ const GenreCharacterCategoryContent = () => {
       return;
     }
 
-    const res = level === 'group' ? await fetchDeleteGenreCharacterGroup(target.id) : await fetchDeleteGenreCharacter(target.id);
+    const res = level === 'group' ? await fetchDeleteCharacterGroup(target.id) : await fetchDeleteCharacter(target.id);
     showResult(res);
 
     if (res.code !== API_CODE.OK) {
@@ -104,16 +104,16 @@ const GenreCharacterCategoryContent = () => {
 
   return (
     <>
-      {genreCharacterList && genreCharacterList.code !== API_CODE.OK && <ErrorView message={genreCharacterList.message} onRetry={fetchReadGenreCharacterList} />}
-      {genreCharacterList?.code === API_CODE.OK && hasGroup && (
+      {characterList && characterList.code !== API_CODE.OK && <ErrorView message={characterList.message} onRetry={fetchReadCharacterList} />}
+      {characterList?.code === API_CODE.OK && hasGroup && (
         <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
-          deleteListLoading={deleteGenreCharacterListLoading}
-          fetchDeleteList={fetchDeleteGenreCharacterList}
+          deleteListLoading={deleteCharacterListLoading}
+          fetchDeleteList={fetchDeleteCharacterList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}
@@ -125,4 +125,4 @@ const GenreCharacterCategoryContent = () => {
   );
 };
 
-export default GenreCharacterCategoryContent;
+export default CharacterCategoryContent;

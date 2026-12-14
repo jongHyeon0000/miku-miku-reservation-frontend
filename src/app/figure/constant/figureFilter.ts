@@ -2,7 +2,7 @@ import type { FigureFilterKey, FigureFilters } from '@/app/figure/interface/Figu
 
 /** 아무것도 고르지 않은 분류 필터 */
 export const EMPTY_FIGURE_FILTERS: FigureFilters = {
-  figureType: null,
+  productType: null,
   shop: null,
   maker: null,
   series: null,
@@ -10,11 +10,11 @@ export const EMPTY_FIGURE_FILTERS: FigureFilters = {
 };
 
 /** 분류 필터 종류와 보여 주는 순서 (필터 줄의 칸 순서와 같다) */
-export const FIGURE_FILTER_KEYS: readonly FigureFilterKey[] = ['figureType', 'shop', 'maker', 'series', 'character'];
+export const FIGURE_FILTER_KEYS: readonly FigureFilterKey[] = ['productType', 'shop', 'maker', 'series', 'character'];
 
 /** 분류 필터의 이름 */
 export const FIGURE_FILTER_LABELS: Record<FigureFilterKey, string> = {
-  figureType: '종류',
+  productType: '종류',
   shop: '판매처',
   maker: '제조사',
   series: '시리즈',

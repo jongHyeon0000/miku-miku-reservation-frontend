@@ -38,7 +38,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
                   key={character.id}
                   name={character.name}
                   groupName={character.groupName}
-                  thumbnailUrl={findItemThumbnail(options.genres, character.id)}
+                  thumbnailUrl={findItemThumbnail(options.characterGroups, character.id)}
                 />
               ))}
             </InfoChips>
@@ -50,9 +50,9 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
             <LabelText>종류</LabelText>
             <InfoChips>
               <FigureCategoryChip
-                name={figure.figureType.name}
-                groupName={figure.figureType.groupName}
-                thumbnailUrl={findItemThumbnail(options.types, figure.figureType.id)}
+                name={figure.productType.name}
+                groupName={figure.productType.groupName}
+                thumbnailUrl={findItemThumbnail(options.productTypeGroups, figure.productType.id)}
               />
             </InfoChips>
           </InfoRow>
@@ -65,7 +65,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
               <FigureCategoryChip
                 name={figure.shop.name}
                 groupName={figure.shop.groupName}
-                thumbnailUrl={findItemThumbnail(options.shops, figure.shop.id)}
+                thumbnailUrl={findItemThumbnail(options.shopGroups, figure.shop.id)}
               />
             </InfoChips>
           </InfoRow>
@@ -77,7 +77,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
             <InfoChips>
               <FigureCategoryChip
                 name={figure.maker.name}
-                thumbnailUrl={findItemThumbnail(options.makers, figure.maker.id)}
+                thumbnailUrl={findItemThumbnail(options.makerGroups, figure.maker.id)}
               />
             </InfoChips>
           </InfoRow>
@@ -91,7 +91,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
                 <FigureCategoryChip
                   key={series.id}
                   name={series.name}
-                  thumbnailUrl={findItemThumbnail(options.series, series.id)}
+                  thumbnailUrl={findItemThumbnail(options.seriesGroups, series.id)}
                 />
               ))}
             </InfoChips>

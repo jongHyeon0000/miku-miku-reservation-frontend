@@ -58,9 +58,9 @@ const FigureFilterBar = ({
       <Row>
         <FigureCategoryFilter
           label="종류"
-          groups={options.figureType}
-          value={filters.figureType}
-          onChange={(value) => onFilterChange('figureType', value)}
+          groups={options.productType}
+          value={filters.productType}
+          onChange={(value) => onFilterChange('productType', value)}
         />
         <FigureCategoryFilter
           label="판매처"

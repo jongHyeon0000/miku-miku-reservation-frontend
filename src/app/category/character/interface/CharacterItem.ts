@@ -1,5 +1,5 @@
-/** 종류 한 건 (서버가 주는 모양 그대로) */
-export interface FigureTypeItem {
+/** 장르·캐릭터 한 건 (서버가 주는 모양 그대로) */
+export interface CharacterItem {
   /** 분류 id */
   id: number;
 

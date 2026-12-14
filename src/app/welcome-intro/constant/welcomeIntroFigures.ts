@@ -4,7 +4,7 @@ import type { FigureCategoryRef } from '@/app/figure/interface/common/FigureCate
 import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary';
 import {
   WELCOME_INTRO_CHARACTER_GROUPS,
-  WELCOME_INTRO_FIGURE_TYPE_GROUPS,
+  WELCOME_INTRO_PRODUCT_TYPE_GROUPS,
   WELCOME_INTRO_MAKER_GROUPS,
   WELCOME_INTRO_SERIES_GROUPS,
   WELCOME_INTRO_SHOP_GROUPS,
@@ -41,12 +41,12 @@ const refByName = (groups: DemoGroup[], name: string): FigureCategoryRef => {
 };
 
 /** 종류: 넨도로이드는 기본형, 스케일은 이름에 1/7 이 있으면 1/7 스케일 */
-const figureTypeOf = (source: WelcomeIntroFigureSource): FigureCategoryRef => {
+const productTypeOf = (source: WelcomeIntroFigureSource): FigureCategoryRef => {
   if (source.style === '넨도로이드') {
-    return refById(WELCOME_INTRO_FIGURE_TYPE_GROUPS, 21);
+    return refById(WELCOME_INTRO_PRODUCT_TYPE_GROUPS, 21);
   }
 
-  return refById(WELCOME_INTRO_FIGURE_TYPE_GROUPS, source.name.includes('1/7') ? 11 : 14);
+  return refById(WELCOME_INTRO_PRODUCT_TYPE_GROUPS, source.name.includes('1/7') ? 11 : 14);
 };
 
 /** 시리즈: 특전이나 한정이면 특전·한정, 재판이면 재판, 나머지는 일반 예약 */
@@ -93,7 +93,7 @@ const toFigure = (source: WelcomeIntroFigureSource, index: number): FigureSummar
     balanceDueDate: status === 'RESERVED' ? dayAfter(5 + ((index * 7) % 40)) : null,
     thumbnailUrl: WELCOME_INTRO_THUMBNAILS[source.id] ?? null,
     purchaseLink: '',
-    figureType: figureTypeOf(source),
+    productType: productTypeOf(source),
     shop: refByName(WELCOME_INTRO_SHOP_GROUPS, source.shop),
     maker: refByName(WELCOME_INTRO_MAKER_GROUPS, source.maker),
     series: [seriesOf(source)],

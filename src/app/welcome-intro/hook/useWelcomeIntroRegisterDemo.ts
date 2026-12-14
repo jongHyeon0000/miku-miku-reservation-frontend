@@ -10,11 +10,11 @@ type RegisterKey = keyof typeof WELCOME_INTRO_PICK_POOLS;
 
 type RegisterChosen = Record<RegisterKey, FigurePickItem[]>;
 
-const EMPTY_CHOSEN: RegisterChosen = { figureType: [], shop: [], series: [], maker: [] };
+const EMPTY_CHOSEN: RegisterChosen = { productType: [], shop: [], series: [], maker: [] };
 
 /** 고르는 순서와 고르는 분류 (완성되는 상품 WELCOME_INTRO_REGISTER_FIGURE 의 분류와 같다) */
 const PICK_STEPS: { key: RegisterKey; id: number }[] = [
-  { key: 'figureType', id: WELCOME_INTRO_REGISTER_FIGURE.figureType.id },
+  { key: 'productType', id: WELCOME_INTRO_REGISTER_FIGURE.productType.id },
   { key: 'shop', id: WELCOME_INTRO_REGISTER_FIGURE.shop.id },
   { key: 'series', id: WELCOME_INTRO_REGISTER_FIGURE.series[0].id },
   { key: 'maker', id: WELCOME_INTRO_REGISTER_FIGURE.maker.id },

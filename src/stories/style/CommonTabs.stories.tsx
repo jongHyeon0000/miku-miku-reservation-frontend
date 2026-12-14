@@ -45,9 +45,9 @@ export const CategoryAxisTabs: Story = {
   render: () => (
     <UnderlineTabs value="shop">
       <Tab value="shop" label="판매처 이동" />
-      <Tab value="figureType" label="종류" />
+      <Tab value="productType" label="종류" />
       <Tab value="series" label="시리즈" />
-      <Tab value="genreCharacter" label="장르·캐릭터" />
+      <Tab value="character" label="장르·캐릭터" />
       <Tab value="maker" label="제조사" />
       <EndTab value="template" label="템플릿 가져오기" />
     </UnderlineTabs>

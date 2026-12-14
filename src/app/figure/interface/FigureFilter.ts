@@ -13,7 +13,7 @@ export interface FigureFilterOptionItem {
 
 /** 지금 탭의 상품에 쓰인 분류만 모은 필터 선택지 */
 export interface FigureFilterOptions {
-  figureType: FigureFilterOptionGroup[];
+  productType: FigureFilterOptionGroup[];
   shop: FigureFilterOptionGroup[];
   series: FigureFilterOptionGroup[];
   character: FigureFilterOptionGroup[];
@@ -33,7 +33,7 @@ export interface FigureFilterValue {
 }
 
 /** 분류 필터 종류 */
-export type FigureFilterKey = 'figureType' | 'shop' | 'maker' | 'series' | 'character';
+export type FigureFilterKey = 'productType' | 'shop' | 'maker' | 'series' | 'character';
 
 /** 분류 필터마다 고른 값. 고르지 않았으면 null */
 export type FigureFilters = Record<FigureFilterKey, FigureFilterValue | null>;

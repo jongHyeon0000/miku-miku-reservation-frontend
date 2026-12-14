@@ -23,11 +23,11 @@ const STEPS: SearchDemoStep[] = [
   { ...NO_FILTERS },
   {
     ...NO_FILTERS,
-    filters: { ...EMPTY_FIGURE_FILTERS, figureType: { groupId: 1, itemId: null } },
+    filters: { ...EMPTY_FIGURE_FILTERS, productType: { groupId: 1, itemId: null } },
   },
   {
     ...NO_FILTERS,
-    filters: { ...EMPTY_FIGURE_FILTERS, figureType: { groupId: 1, itemId: 11 } },
+    filters: { ...EMPTY_FIGURE_FILTERS, productType: { groupId: 1, itemId: 11 } },
   },
   {
     ...NO_FILTERS,

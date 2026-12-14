@@ -1,5 +1,5 @@
-import type { FigureTypeGroup } from '@/app/category/figure-type/interface/FigureTypeGroup';
-import type { GenreCharacterGroup } from '@/app/category/genre-character/interface/GenreCharacterGroup';
+import type { ProductTypeGroup } from '@/app/category/product-type/interface/ProductTypeGroup';
+import type { CharacterGroup } from '@/app/category/character/interface/CharacterGroup';
 import type { MakerGroup } from '@/app/category/maker/interface/MakerGroup';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
@@ -20,7 +20,7 @@ const group = (id: number, name: string, children: ReturnType<typeof item>[]) =>
 const unique = (values: string[]): string[] => [...new Set(values)];
 
 /** 종류 (원본의 종류가 스케일이면 이름에 1/7 이 있는지로 나눈다) */
-export const WELCOME_INTRO_FIGURE_TYPE_GROUPS: FigureTypeGroup[] = [
+export const WELCOME_INTRO_PRODUCT_TYPE_GROUPS: ProductTypeGroup[] = [
   group(1, '스케일', [item(11, '1/7 스케일', 1), item(14, '기타 스케일', 1)]),
   group(2, '넨도로이드', [item(21, '기본형', 2)]),
 ];
@@ -35,7 +35,7 @@ export const WELCOME_INTRO_SERIES_GROUPS: SeriesGroup[] = [
 ];
 
 /** 장르·캐릭터 (상품 카드의 장르 글자가 상위 이름을 쓴다). id 는 장르 8부터, 캐릭터는 장르마다 10 단위로 시작해 나온 순서대로 */
-export const WELCOME_INTRO_CHARACTER_GROUPS: GenreCharacterGroup[] = unique(WELCOME_INTRO_FIGURE_SOURCES.map((source) => source.genre)).map(
+export const WELCOME_INTRO_CHARACTER_GROUPS: CharacterGroup[] = unique(WELCOME_INTRO_FIGURE_SOURCES.map((source) => source.genre)).map(
   (genre, genreIndex) => {
     const groupId = 8 + genreIndex;
     const names = unique(WELCOME_INTRO_FIGURE_SOURCES.filter((source) => source.genre === genre).flatMap((source) => source.character.split(', ')));
@@ -54,8 +54,8 @@ export const WELCOME_INTRO_MAKER_GROUPS: MakerGroup[] = [
 ];
 
 /** 등록 데모의 분류 선택 칸이 쓰는 선택지 */
-export const WELCOME_INTRO_PICK_POOLS: Record<'figureType' | 'shop' | 'series' | 'maker', FigurePickItem[]> = {
-  figureType: toPickItems(WELCOME_INTRO_FIGURE_TYPE_GROUPS),
+export const WELCOME_INTRO_PICK_POOLS: Record<'productType' | 'shop' | 'series' | 'maker', FigurePickItem[]> = {
+  productType: toPickItems(WELCOME_INTRO_PRODUCT_TYPE_GROUPS),
   shop: toPickItems(WELCOME_INTRO_SHOP_GROUPS),
   series: toPickItems(WELCOME_INTRO_SERIES_GROUPS),
   maker: toPickItems(WELCOME_INTRO_MAKER_GROUPS),

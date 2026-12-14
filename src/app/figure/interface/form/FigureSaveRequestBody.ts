@@ -21,7 +21,7 @@ export interface FigureSaveRequestBody {
   quantity: number;
 
   /** 종류 하위 id */
-  figureTypeId: number;
+  productTypeId: number;
 
   /** 판매처 하위 id */
   shopId: number;

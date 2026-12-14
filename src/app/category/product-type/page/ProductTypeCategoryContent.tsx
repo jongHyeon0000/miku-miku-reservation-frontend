@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
 import CategoryTree from '@/app/category/common/component/CategoryTree';
-import type { FigureTypeItem } from '@/app/category/figure-type/interface/FigureTypeItem';
-import useDeleteFigureTypeGroup from '@/app/category/figure-type/service/useDeleteFigureTypeGroup';
-import useDeleteFigureTypeList from '@/app/category/figure-type/service/useDeleteFigureTypeList';
-import useDeleteFigureType from '@/app/category/figure-type/service/useDeleteFigureType';
-import useReadFigureTypeList from '@/app/category/figure-type/service/useReadFigureTypeList';
-import useReadFigureTypeChildList from '@/app/category/figure-type/service/useReadFigureTypeChildList';
-import useReadFigureTypeGroupUsage from '@/app/category/figure-type/service/useReadFigureTypeGroupUsage';
-import useReadFigureTypeUsage from '@/app/category/figure-type/service/useReadFigureTypeUsage';
+import type { ProductTypeItem } from '@/app/category/product-type/interface/ProductTypeItem';
+import useDeleteProductTypeGroup from '@/app/category/product-type/service/useDeleteProductTypeGroup';
+import useDeleteProductTypeList from '@/app/category/product-type/service/useDeleteProductTypeList';
+import useDeleteProductType from '@/app/category/product-type/service/useDeleteProductType';
+import useReadProductTypeList from '@/app/category/product-type/service/useReadProductTypeList';
+import useReadProductTypeChildList from '@/app/category/product-type/service/useReadProductTypeChildList';
+import useReadProductTypeGroupUsage from '@/app/category/product-type/service/useReadProductTypeGroupUsage';
+import useReadProductTypeUsage from '@/app/category/product-type/service/useReadProductTypeUsage';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
@@ -20,37 +20,37 @@ import { useUiStore } from '@/store/uiStore';
  * 분류는 템플릿 가져오기로만 들어오고 여기서는 지우기만 한다. 화면은 공통 CategoryTree 가 그리고, 하위 일괄 삭제의 선택과 확인창은 CategoryChildPanel 이 맡는다.
  * 삭제 훅이 성공하면 키를 울려서 목록이 새 값으로 다시 그려진다.
  */
-const FigureTypeCategoryContent = () => {
+const ProductTypeCategoryContent = () => {
   const showResult = useUiStore((state) => state.showResult);
 
-  const { figureTypeList, figureTypeListLoading, fetchReadFigureTypeList } = useReadFigureTypeList();
-  const { deleteFigureTypeGroupLoading, fetchDeleteFigureTypeGroup } = useDeleteFigureTypeGroup();
-  const { figureTypeGroupUsageLoading, fetchReadFigureTypeGroupUsage } = useReadFigureTypeGroupUsage();
-  const { deleteFigureTypeLoading, fetchDeleteFigureType } = useDeleteFigureType();
-  const { figureTypeUsageLoading, fetchReadFigureTypeUsage } = useReadFigureTypeUsage();
-  const { deleteFigureTypeListLoading, fetchDeleteFigureTypeList } = useDeleteFigureTypeList();
+  const { productTypeList, productTypeListLoading, fetchReadProductTypeList } = useReadProductTypeList();
+  const { deleteProductTypeGroupLoading, fetchDeleteProductTypeGroup } = useDeleteProductTypeGroup();
+  const { productTypeGroupUsageLoading, fetchReadProductTypeGroupUsage } = useReadProductTypeGroupUsage();
+  const { deleteProductTypeLoading, fetchDeleteProductType } = useDeleteProductType();
+  const { productTypeUsageLoading, fetchReadProductTypeUsage } = useReadProductTypeUsage();
+  const { deleteProductTypeListLoading, fetchDeleteProductTypeList } = useDeleteProductTypeList();
 
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [page, setPage] = useState<number>(1);
 
-  const groups = figureTypeList?.data ?? [];
+  const groups = productTypeList?.data ?? [];
 
   /* 오른쪽에 펼칠 상위. 고른 것이 없으면 첫 번째 상위 (Tree 와 같은 규칙) */
   const hasGroup = groups.length > 0;
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0];
   const childGroupId = hasGroup ? selectedGroup.id : 0;
-  const { figureTypeChildPage, figureTypeChildLoading } = useReadFigureTypeChildList(childGroupId, page, hasGroup);
-  const childPageData = figureTypeChildPage?.data;
+  const { productTypeChildPage, productTypeChildLoading } = useReadProductTypeChildList(childGroupId, page, hasGroup);
+  const childPageData = productTypeChildPage?.data;
   const childItems = childPageData ? childPageData.items : [];
   const totalPages = childPageData ? childPageData.totalPages : 0;
 
   const isBusy =
-    figureTypeListLoading ||
-    figureTypeChildLoading ||
-    deleteFigureTypeGroupLoading ||
-    figureTypeGroupUsageLoading ||
-    deleteFigureTypeLoading ||
-    figureTypeUsageLoading;
+    productTypeListLoading ||
+    productTypeChildLoading ||
+    deleteProductTypeGroupLoading ||
+    productTypeGroupUsageLoading ||
+    deleteProductTypeLoading ||
+    productTypeUsageLoading;
 
   /* 상위를 바꾸면 하위 목록은 1쪽부터 다시 본다 */
   const handleSelectGroup = (groupId: number) => {
@@ -58,8 +58,8 @@ const FigureTypeCategoryContent = () => {
     setPage(1);
   };
 
-  const handleDelete = async (level: CategoryLevel, target: FigureTypeItem) => {
-    const usageRes = level === 'group' ? await fetchReadFigureTypeGroupUsage(target.id) : await fetchReadFigureTypeUsage(target.id);
+  const handleDelete = async (level: CategoryLevel, target: ProductTypeItem) => {
+    const usageRes = level === 'group' ? await fetchReadProductTypeGroupUsage(target.id) : await fetchReadProductTypeUsage(target.id);
 
     if (usageRes.code !== API_CODE.OK) {
       showResult(usageRes);
@@ -84,7 +84,7 @@ const FigureTypeCategoryContent = () => {
       return;
     }
 
-    const res = level === 'group' ? await fetchDeleteFigureTypeGroup(target.id) : await fetchDeleteFigureType(target.id);
+    const res = level === 'group' ? await fetchDeleteProductTypeGroup(target.id) : await fetchDeleteProductType(target.id);
     showResult(res);
 
     if (res.code !== API_CODE.OK) {
@@ -104,16 +104,16 @@ const FigureTypeCategoryContent = () => {
 
   return (
     <>
-      {figureTypeList && figureTypeList.code !== API_CODE.OK && <ErrorView message={figureTypeList.message} onRetry={fetchReadFigureTypeList} />}
-      {figureTypeList?.code === API_CODE.OK && hasGroup && (
+      {productTypeList && productTypeList.code !== API_CODE.OK && <ErrorView message={productTypeList.message} onRetry={fetchReadProductTypeList} />}
+      {productTypeList?.code === API_CODE.OK && hasGroup && (
         <CategoryTree
           groups={groups}
           selectedGroupId={selectedGroupId}
           childItems={childItems}
           page={page}
           totalPages={totalPages}
-          deleteListLoading={deleteFigureTypeListLoading}
-          fetchDeleteList={fetchDeleteFigureTypeList}
+          deleteListLoading={deleteProductTypeListLoading}
+          fetchDeleteList={fetchDeleteProductTypeList}
           onSelectGroup={handleSelectGroup}
           onChangePage={setPage}
           onDelete={handleDelete}
@@ -125,4 +125,4 @@ const FigureTypeCategoryContent = () => {
   );
 };
 
-export default FigureTypeCategoryContent;
+export default ProductTypeCategoryContent;
