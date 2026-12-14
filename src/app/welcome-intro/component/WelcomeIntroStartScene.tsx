@@ -9,15 +9,11 @@ import { StateStack } from '@/app/common/style/CommonState.style';
 import { Highlight } from '@/app/common/style/CommonText.style';
 import useSceneActive from '@/app/common/hook/useSceneActive';
 
-interface WelcomeIntroStartSceneProps {
-  /** 가려던 주소(RequireAuth 가 넘긴 것). 로그인 화면으로 이어서 넘긴다 */
-  from?: Location;
-}
-
 /**
  * 마지막 장면. 로그인, 회원가입으로 가는 길과 아이디 찾기, 비밀번호 재설정 링크.
+ * from: 가려던 주소(RequireAuth 가 넘긴 것). 로그인 화면으로 이어서 넘긴다
  */
-const WelcomeIntroStartScene = ({ from }: WelcomeIntroStartSceneProps) => {
+const WelcomeIntroStartScene = ({ from }: { from?: Location }) => {
   const { sceneRef, active } = useSceneActive();
   const navigate = useNavigate();
   const animate = active ? 'visible' : 'hidden';

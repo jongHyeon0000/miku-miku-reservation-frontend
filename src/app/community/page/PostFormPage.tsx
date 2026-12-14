@@ -15,11 +15,6 @@ import useUpdatePost from '@/app/community/service/useUpdatePost';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
-interface PostFormPageProps {
-  /** insert: 글 쓰기, edit: 글 수정 */
-  mode: 'insert' | 'edit';
-}
-
 interface PostFormContentProps {
   mode: 'insert' | 'edit';
 
@@ -56,8 +51,9 @@ const PostFormContent = ({ mode, post, saving, onSubmit, onCancel }: PostFormCon
 /**
  * 게시글 쓰기, 수정 화면 (/community/new, /community/:postId/edit)
  * 수정은 상세 때 받아 둔 글을 그대로 쓴다(보관된 값이 없을 때만 서버에서 읽는다).
+ * mode: insert: 글 쓰기, edit: 글 수정
  */
-const PostFormPage = ({ mode }: PostFormPageProps) => {
+const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
   const navigate = useNavigate();
   const postId = Number(useParams().postId);
   const showResult = useUiStore((state) => state.showResult);

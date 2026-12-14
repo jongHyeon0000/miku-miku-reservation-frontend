@@ -19,17 +19,13 @@ const DELETE_ALERT = {
   confirmText: '삭제',
 };
 
-interface BudgetAdjustPanelProps {
-  /** 이번 기간 증감 목록 (최근 순) */
-  adjusts: BudgetAdjust[];
-}
-
 /**
  * 증감 내역 패널. 이번 기간의 증감 줄 목록과 맨 아래 "+ 증감 추가" 칸을 보여 준다. 없으면 안내 문구가 한 줄 나온다.
  * 입력 줄은 한 번에 하나만 열린다: [수정]을 누르면 그 줄 바로 아래, "+ 증감 추가"를 누르면 맨 아래 칸 자리에 열린다.
  * [삭제]는 확인창을 거쳐 삭제 훅을 부른다.
+ * adjusts: 이번 기간 증감 목록 (최근 순)
  */
-const BudgetAdjustPanel = ({ adjusts }: BudgetAdjustPanelProps) => {
+const BudgetAdjustPanel = ({ adjusts }: { adjusts: BudgetAdjust[] }) => {
   const showResult = useUiStore((state) => state.showResult);
   const { fetchDeleteBudgetAdjust } = useDeleteBudgetAdjust();
   const [editingId, setEditingId] = useState<number | null>(null);

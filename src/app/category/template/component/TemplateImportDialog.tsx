@@ -29,11 +29,6 @@ import { useUiStore } from '@/store/uiStore';
 /** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
 const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
 
-interface TemplateImportDialogProps {
-  /** 닫기 */
-  onClose: () => void;
-}
-
 /** 확인 창에 띄울 것. 미리보기까지 읽은 템플릿 */
 interface ConfirmState {
   template: Template;
@@ -71,8 +66,9 @@ const ImportButton = ({ highlighted, onClick }: ImportButtonProps) => {
  * 창이 열릴 때 목록을 읽는다. 탭 아래 검색 줄로 템플릿 이름이나 그 안의 항목 이름으로 찾을 수 있고, 검색 결과도 탭으로 나눠 본다.
  * 항목 이름으로 걸린 템플릿은 개수 뒤에 검색된 항목 칩이 붙는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
  * 검색 중이 아니면 서버가 탭마다 맨 앞에 "전체" 줄을 넣어 주고, 이 줄은 포인트 색으로 강조한다.
+ * onClose: 닫기
  */
-const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
+const TemplateImportDialog = ({ onClose }: { onClose: () => void }) => {
   const [search, setSearch] = useState<TemplateSearchValues>(INITIAL_TEMPLATE_SEARCH);
   const { templateList, templateListLoading, fetchReadTemplateList } = useReadTemplateList(search);
   const { templateImportPreviewLoading, fetchReadTemplateImportPreview } = useReadTemplateImportPreview();

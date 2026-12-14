@@ -8,15 +8,11 @@ import { SpreadCard } from '@/app/common/style/CommonCard.style';
 import { PriceColumn, PriceText } from '@/app/common/style/CommonText.style';
 import { styled } from '@mui/material/styles';
 
-interface FigureFormScheduleProps {
-  /** 상품 폼 */
-  form: UseFormReturn<FigureFormValues>;
-}
-
 /**
  * 일정과 금액 입력. 위는 날짜(예약마감일, 배송예정월), 아래는 개당 가격과 수량, 맨 아래는 총액.
+ * form: 상품 폼
  */
-const FigureFormSchedule = ({ form }: FigureFormScheduleProps) => {
+const FigureFormSchedule = ({ form }: { form: UseFormReturn<FigureFormValues> }) => {
   const {
     register,
     control,

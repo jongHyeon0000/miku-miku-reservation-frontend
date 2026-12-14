@@ -9,16 +9,12 @@ import type { Template } from '@/app/category/template/interface/Template';
 /** 목록 카드를 칩 왼쪽 끝보다 조금 더 왼쪽으로 내민다 (popper 의 offset: [가로, 세로]) */
 const CARD_OFFSET = { name: 'offset', options: { offset: [-8, 0] } };
 
-interface TemplateFoundItemsProps {
-  /** 검색 결과의 템플릿 한 건 (이름과 검색된 항목을 쓴다) */
-  template: Template;
-}
-
 /**
  * 템플릿 목록 줄 이름 옆(개수 뒤)의 "검색된 항목 n" 칩. 마우스를 올리면 아래로 "○○에서 검색된 항목" 목록이 열린다.
  * 목록은 필터 드롭다운과 같은 면, 선, 행(FilterColumn, FilterItem)이다. 항목 이름으로 걸리지 않은 템플릿은 아무것도 그리지 않는다.
+ * template: 검색 결과의 템플릿 한 건 (이름과 검색된 항목을 쓴다)
  */
-const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
+const TemplateFoundItems = ({ template }: { template: Template }) => {
   if (template.matched === undefined) {
     return null;
   }

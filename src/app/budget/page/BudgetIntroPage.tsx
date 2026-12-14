@@ -7,16 +7,12 @@ import BudgetIntroResumeScene from '@/app/budget/component/BudgetIntroResumeScen
 import BudgetIntroStartScene from '@/app/budget/component/BudgetIntroStartScene';
 import type { BudgetStatus } from '@/app/budget/interface/BudgetStatus';
 
-interface BudgetIntroPageProps {
-  /** 꺼져 있는 예산 현황 (resumable 로 마지막 장면을 고른다) */
-  budget: BudgetStatus;
-}
-
 /**
  * 예산 소개 화면. 소개 장면 4개(예산관리 소개, 기간, 남은 돈, 상품 연동) 뒤에 마지막 장면이 온다.
  * 이번 기간 기록이 남아 있으면 다시 켜기, 없으면 시작하기가 나온다(둘이 함께 나오지 않는다).
+ * budget: 꺼져 있는 예산 현황 (resumable 로 마지막 장면을 고른다)
  */
-const BudgetIntroPage = ({ budget }: BudgetIntroPageProps) => {
+const BudgetIntroPage = ({ budget }: { budget: BudgetStatus }) => {
   const lastName = budget.resumable ? '다시 켜기' : '시작하기';
   const lastScene = budget.resumable ? (
     <BudgetIntroResumeScene startDay={budget.startDay} defaultBudget={budget.defaultBudget} />

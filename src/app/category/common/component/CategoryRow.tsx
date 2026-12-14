@@ -36,13 +36,11 @@ interface CategoryRowProps {
   placeholderIcon?: ReactNode;
 }
 
-interface RowInfoProps {
-  /** 툴팁에 보일 설명. 없으면 빈 칸 */
-  description?: string;
-}
-
-/** 줄 오른쪽 맨 앞의 설명 (i) 버튼. 툴팁은 버튼 왼쪽으로 열린다. 설명이 없으면 같은 크기의 빈 칸만 둔다 */
-const RowInfo = ({ description }: RowInfoProps) => {
+/**
+ * 줄 오른쪽 맨 앞의 설명 (i) 버튼. 툴팁은 버튼 왼쪽으로 열린다. 설명이 없으면 같은 크기의 빈 칸만 둔다
+ * description: 툴팁에 보일 설명. 없으면 빈 칸
+ */
+const RowInfo = ({ description }: { description?: string }) => {
   if (!description) {
     return (
       <InfoButtonSlot size="small" disabled aria-hidden>

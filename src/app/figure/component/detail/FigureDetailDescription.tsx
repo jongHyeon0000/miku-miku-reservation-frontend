@@ -5,15 +5,11 @@ import type { FigureDetail } from '@/app/figure/interface/common/FigureDetail';
 import { formatDeadline } from '@/app/figure/utils/FigureUtils';
 import { styled } from '@mui/material/styles';
 
-interface FigureDetailDescriptionProps {
-  /** 보여 줄 상품 */
-  figure: FigureDetail;
-}
-
 /**
  * 설명 구역. 어두운 상자 안에 에디터로 쓴 설명(HTML)이 나오고, 아래에 등록, 수정 일자가 있다(표시 전용).
+ * figure: 보여 줄 상품
  */
-const FigureDetailDescription = ({ figure }: FigureDetailDescriptionProps) => {
+const FigureDetailDescription = ({ figure }: { figure: FigureDetail }) => {
   return (
     <ColumnCard>
       <SectionTitle variant="h6" component="h3">

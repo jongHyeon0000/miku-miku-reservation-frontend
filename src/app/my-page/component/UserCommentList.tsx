@@ -9,16 +9,12 @@ import { formatPostDate } from '@/app/community/utils/PostUtils';
 import ActivityList from '@/app/my-page/component/ActivityList';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
-interface UserCommentListProps {
-  /** 댓글을 보여 줄 사용자 id */
-  userId: number;
-}
-
 /**
  * 마이페이지와 타인 프로필의 최근 댓글 탭. 탭이 열릴 때 읽고, 줄을 누르면 댓글이 달린 글로 간다.
  * 줄마다 댓글 내용(두 줄까지)과 "RE: 글 제목", 날짜를 보여 준다.
+ * userId: 댓글을 보여 줄 사용자 id
  */
-const UserCommentList = ({ userId }: UserCommentListProps) => {
+const UserCommentList = ({ userId }: { userId: number }) => {
   const navigate = useNavigate();
   const { userCommentList, userCommentListLoading, fetchReadUserCommentList } = useReadUserCommentList(userId, true);
 

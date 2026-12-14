@@ -32,11 +32,6 @@ interface ImportRowGroup {
   rows: ImportRow[];
 }
 
-interface ImportGroupPanelProps {
-  /** 그릴 그룹 */
-  rowGroup: ImportRowGroup;
-}
-
 interface TemplateImportConfirmDialogProps {
   /** 가져올 템플릿 */
   template: Template;
@@ -82,8 +77,11 @@ const toRowGroups = (preview: TemplateImportPreview, view: ImportView): ImportRo
   return rowGroups;
 };
 
-/** 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다 */
-const ImportGroupPanel = ({ rowGroup }: ImportGroupPanelProps) => {
+/**
+ * 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다
+ * rowGroup: 그릴 그룹
+ */
+const ImportGroupPanel = ({ rowGroup }: { rowGroup: ImportRowGroup }) => {
   return (
     <Panel>
       <PanelTop>

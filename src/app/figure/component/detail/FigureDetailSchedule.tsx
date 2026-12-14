@@ -7,15 +7,11 @@ import { SpreadCard } from '@/app/common/style/CommonCard.style';
 import { LabelText, LabelValueGrid, LabelValueRow, PriceColumn, PriceText } from '@/app/common/style/CommonText.style';
 import { styled } from '@mui/material/styles';
 
-interface FigureDetailScheduleProps {
-  /** 보여 줄 상품 */
-  figure: FigureDetail;
-}
-
 /**
  * 일정과 금액 구역. 위는 날짜(값이 있는 것만 2열로), 아래는 총액과 내역(표시 전용).
+ * figure: 보여 줄 상품
  */
-const FigureDetailSchedule = ({ figure }: FigureDetailScheduleProps) => {
+const FigureDetailSchedule = ({ figure }: { figure: FigureDetail }) => {
   return (
     <SpreadCard>
       <Dates>

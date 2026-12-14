@@ -26,11 +26,6 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 import { EndRow, SideColumn, SplitLayout } from '@/app/common/style/CommonLayout.style';
 
-interface FigureFormPageProps {
-  /** 등록(/figures/new)인지 수정(/figures/:figureId/edit)인지 */
-  mode: 'insert' | 'edit';
-}
-
 interface FigureFormContentProps {
   mode: 'insert' | 'edit';
 
@@ -81,8 +76,9 @@ const FigureFormContent = ({ mode, figure, options, saving, onSubmit, onCancel }
 /**
  * 상품 등록, 수정 화면. 분류 선택지(수정이면 상품도)를 받아 온 뒤에 폼을 그린다(defaultValues 는 처음 한 번만 반영된다).
  * 저장하면 상품을 먼저 저장해 id 를 받고, 그 id 로 썸네일을 올리거나 지운 뒤 상세로 이동한다.
+ * mode: 등록(/figures/new)인지 수정(/figures/:figureId/edit)인지
  */
-const FigureFormPage = ({ mode }: FigureFormPageProps) => {
+const FigureFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
   const navigate = useNavigate();
   const figureId = Number(useParams().figureId);
   const showSnackbar = useUiStore((state) => state.showSnackbar);

@@ -10,16 +10,12 @@ interface SceneItem {
   scene: ReactNode;
 }
 
-interface CommonSceneFrameProps {
-  /** 장면 목록. 적은 순서대로 한 화면씩 쌓이고, 이름은 같은 순서의 진행 점이 된다 */
-  scenes: SceneItem[];
-}
-
 /**
  * 한 화면(장면)씩 넘겨 보는 틀. 스크롤 영역과 오른쪽 진행 점을 그리고, 휠, 키보드, 점으로 장면을 넘긴다.
  * 소개 화면과 예산관리 소개가 같이 쓴다.
+ * scenes: 장면 목록. 적은 순서대로 한 화면씩 쌓이고, 이름은 같은 순서의 진행 점이 된다
  */
-const CommonSceneFrame = ({ scenes }: CommonSceneFrameProps) => {
+const CommonSceneFrame = ({ scenes }: { scenes: SceneItem[] }) => {
   const { scrollerRef, viewHeight, index, goTo } = useSceneScroll(scenes.length);
 
   return (

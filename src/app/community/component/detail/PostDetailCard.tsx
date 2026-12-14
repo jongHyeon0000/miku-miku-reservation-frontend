@@ -14,16 +14,12 @@ import type { PostDetail } from '@/app/community/interface/PostDetail';
 import { Dot } from '@/app/community/style/PostMeta.style';
 import { styled } from '@mui/material/styles';
 
-interface PostDetailCardProps {
-  /** 보여 줄 글 */
-  post: PostDetail;
-}
-
 /**
  * 글 한 장. 제목, 작성자 줄(사진, 닉네임, 날짜, 고친 글이면 수정됨), 본문, 맨 아래 조회와 댓글 수를 보여 준다.
  * 작성자 사진이나 이름을 누르면 그 자리에 작성자 프로필 팝오버가 뜬다.
+ * post: 보여 줄 글
  */
-const PostDetailCard = ({ post }: PostDetailCardProps) => {
+const PostDetailCard = ({ post }: { post: PostDetail }) => {
   const [profileAnchorEl, setProfileAnchorEl] = useState<HTMLElement | null>(null);
 
   const handleOpenProfile = (e: MouseEvent<HTMLElement>) => {

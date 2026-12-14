@@ -7,15 +7,11 @@ import { Box } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 
-interface FigureDetailThumbnailProps {
-  /** 보여 줄 상품 */
-  figure: FigureDetail;
-}
-
 /**
  * 상품 썸네일 구역. 정사각형 이미지 왼쪽 위에 상태와 결제 방식이 겹쳐 있다(표시 전용).
+ * figure: 보여 줄 상품
  */
-const FigureDetailThumbnail = ({ figure }: FigureDetailThumbnailProps) => {
+const FigureDetailThumbnail = ({ figure }: { figure: FigureDetail }) => {
   return (
     <MediaCard>
       <ThumbFrame>

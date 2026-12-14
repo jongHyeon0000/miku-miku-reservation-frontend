@@ -9,16 +9,12 @@ import BudgetSettingCard from '@/app/budget/component/BudgetSettingCard';
 import BudgetSpendingPanel from '@/app/budget/component/BudgetSpendingPanel';
 import type { BudgetStatus } from '@/app/budget/interface/BudgetStatus';
 
-interface BudgetStatusPageProps {
-  /** 켜져 있는 예산 현황 */
-  budget: BudgetStatus;
-}
-
 /**
  * 예산 현황 화면. 왼쪽 넓은 열에 증감 내역과 지출 내역, 오른쪽 좁은 열에 이번 기간과 예산 설정을 둔다.
  * 현황은 BudgetPage 가 읽어서 내려 주고, 각 카드는 받은 값을 그대로 보여 준다.
+ * budget: 켜져 있는 예산 현황
  */
-const BudgetStatusPage = ({ budget }: BudgetStatusPageProps) => {
+const BudgetStatusPage = ({ budget }: { budget: BudgetStatus }) => {
   if (budget.period === null) {
     return (
       <PageContainer>
