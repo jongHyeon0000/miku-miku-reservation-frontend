@@ -19,9 +19,7 @@ interface TemplateFoundItemsProps {
  * 목록은 필터 드롭다운과 같은 면, 선, 행(FilterColumn, FilterItem)이다. 항목 이름으로 걸리지 않은 템플릿은 아무것도 그리지 않는다.
  */
 const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
-  const matched = template.matched;
-
-  if (matched === undefined) {
+  if (template.matched === undefined) {
     return null;
   }
 
@@ -29,10 +27,10 @@ const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
     <FoundCard>
       <FoundHead>
         <FoundTitle>{template.name}에서 검색된 항목</FoundTitle>
-        <FoundCount>{matched.length}개</FoundCount>
+        <FoundCount>{template.matched.length}개</FoundCount>
       </FoundHead>
       <List disablePadding>
-        {matched.map((itemName) => (
+        {template.matched.map((itemName) => (
           <FilterItem key={itemName}>
             <FoundItemIcon />
             <FoundItemText primary={itemName} />
@@ -46,7 +44,7 @@ const TemplateFoundItems = ({ template }: TemplateFoundItemsProps) => {
     <FoundTooltip title={foundList} placement="bottom-start" slotProps={{ popper: { modifiers: [CARD_OFFSET] } }}>
       <FoundChip>
         <SearchIcon />
-        검색된 항목 <b>{matched.length}</b>
+        검색된 항목 <b>{template.matched.length}</b>
       </FoundChip>
     </FoundTooltip>
   );

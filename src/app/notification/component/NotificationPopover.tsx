@@ -45,19 +45,17 @@ const PopoverBody = ({ notificationList, onRetry, onOpen }: PopoverBodyProps) =>
     );
   }
 
-  const notifications = notificationList.data;
-
-  if (notificationList.code !== API_CODE.OK || notifications === null) {
+  if (notificationList.code !== API_CODE.OK || notificationList.data === null) {
     return <ErrorView message={notificationList.message} onRetry={onRetry} />;
   }
 
-  if (notifications.length === 0) {
+  if (notificationList.data.length === 0) {
     return <EmptyView message="아직 받은 알림이 없어요" />;
   }
 
   return (
     <ListBox>
-      {notifications.map((notification) => (
+      {notificationList.data.map((notification) => (
         <NotificationRow key={notification.notificationId} notification={notification} onOpen={onOpen} />
       ))}
     </ListBox>

@@ -19,9 +19,7 @@ interface BudgetStatusPageProps {
  * 현황은 BudgetPage 가 읽어서 내려 주고, 각 카드는 받은 값을 그대로 보여 준다.
  */
 const BudgetStatusPage = ({ budget }: BudgetStatusPageProps) => {
-  const period = budget.period;
-
-  if (period === null) {
+  if (budget.period === null) {
     return (
       <PageContainer>
         <ErrorView message="이번 기간의 예산 정보를 불러오지 못했어요." />
@@ -44,7 +42,7 @@ const BudgetStatusPage = ({ budget }: BudgetStatusPageProps) => {
           <BudgetSpendingPanel spendings={budget.spendings} />
         </FieldStack>
         <FieldStack>
-          <BudgetPeriodCard period={period} adjusts={budget.adjusts} spendings={budget.spendings} />
+          <BudgetPeriodCard period={budget.period} adjusts={budget.adjusts} spendings={budget.spendings} />
           <BudgetSettingCard startDay={budget.startDay} defaultBudget={budget.defaultBudget} />
         </FieldStack>
       </SplitLayout>

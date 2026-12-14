@@ -21,7 +21,6 @@ interface NotificationRowProps {
  */
 const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
   const view = toNotificationView(notification);
-  const read = notification.isRead;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key !== 'Enter' && event.key !== ' ') {
@@ -35,8 +34,8 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
   return (
     <ClickableRow role="button" tabIndex={0} onClick={() => onOpen(notification)} onKeyDown={handleKeyDown}>
       <TextStack>
-        {view.name !== null && <NameText read={read}>{view.name}</NameText>}
-        <MessageText variant="body2" read={read}>
+        {view.name !== null && <NameText read={notification.isRead}>{view.name}</NameText>}
+        <MessageText variant="body2" read={notification.isRead}>
           {view.lines.map((line, lineIndex) => (
             <Line key={lineIndex}>
               {line.map((part, partIndex) => {

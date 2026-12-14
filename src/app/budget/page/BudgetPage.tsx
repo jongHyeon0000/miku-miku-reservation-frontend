@@ -17,9 +17,7 @@ const BudgetPage = () => {
     return <LoadingOverlay open />;
   }
 
-  const status = budget.data;
-
-  if (budget.code !== API_CODE.OK || status === null) {
+  if (budget.code !== API_CODE.OK || budget.data === null) {
     return (
       <PageContainer>
         <ErrorView message={budget.message} onRetry={fetchReadBudget} />
@@ -27,11 +25,11 @@ const BudgetPage = () => {
     );
   }
 
-  if (!status.enabled) {
-    return <BudgetIntroPage budget={status} />;
+  if (!budget.data.enabled) {
+    return <BudgetIntroPage budget={budget.data} />;
   }
 
-  return <BudgetStatusPage budget={status} />;
+  return <BudgetStatusPage budget={budget.data} />;
 };
 
 export default BudgetPage;

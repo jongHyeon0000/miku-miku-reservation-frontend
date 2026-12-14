@@ -85,9 +85,7 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
     return null;
   }
 
-  const comments = postCommentList.data;
-
-  if (postCommentList.code !== API_CODE.OK || comments === null) {
+  if (postCommentList.code !== API_CODE.OK || postCommentList.data === null) {
     return (
       <ColumnCard>
         <ErrorView message={postCommentList.message} onRetry={onRetry} />
@@ -100,14 +98,14 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
       <Typography variant="body2" color="text.secondary" component="div">
         <Row>
           <ChatBubbleOutlineIcon fontSize="small" />
-          댓글 {countComments(comments)}
+          댓글 {countComments(postCommentList.data)}
         </Row>
       </Typography>
 
-      {comments.length === 0 && <EmptyView message="아직 댓글이 없어요" />}
-      {comments.length > 0 && (
+      {postCommentList.data.length === 0 && <EmptyView message="아직 댓글이 없어요" />}
+      {postCommentList.data.length > 0 && (
         <CommentStack>
-          {comments.map((comment) => (
+          {postCommentList.data.map((comment) => (
             <PostCommentThread
               key={comment.postCommentId}
               postId={postId}

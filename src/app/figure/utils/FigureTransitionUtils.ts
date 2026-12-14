@@ -109,11 +109,10 @@ export const getBulkConfirm = (transition: FigureTransition, count: number, date
 /** 개별 변경 확인창. 예약완료는 잔금 기한을 비웠는지에 따라 문구가 다르다 */
 export const getSingleConfirm = (transition: FigureTransition, values: FigureStatusFormValues) => {
   const nextLabel = FIGURE_STATUS_LABELS[transition.next];
-  const date = values.date;
 
   if (transition.next === 'RESERVED') {
     const deposit = formatPrice(Number(values.depositAmount));
-    const paidAt = formatMonthDay(date!);
+    const paidAt = formatMonthDay(values.date!);
 
     if (!values.balanceDueDate?.isValid()) {
       return STATUS_ALERT.reservedNoDue(deposit, paidAt);
@@ -122,7 +121,7 @@ export const getSingleConfirm = (transition: FigureTransition, values: FigureSta
     return STATUS_ALERT.reservedWithDue(deposit, paidAt, formatMonthDay(values.balanceDueDate));
   }
 
-  const detail = date !== null ? `${transition.dateLabel} ${formatMonthDay(date)}로 ${nextLabel} 처리할게요.` : `${nextLabel}로 바꿀게요.`;
+  const detail = values.date !== null ? `${transition.dateLabel} ${formatMonthDay(values.date)}로 ${nextLabel} 처리할게요.` : `${nextLabel}로 바꿀게요.`;
   return STATUS_ALERT.single(nextLabel, detail);
 };
 

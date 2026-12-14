@@ -52,8 +52,6 @@ const UserProfilePage = () => {
     );
   }
 
-  const profile = userProfile.data;
-
   return (
     <PageContainer>
       <PageHeader>
@@ -63,11 +61,11 @@ const UserProfilePage = () => {
       </PageHeader>
 
       <ProfileHeader
-        profile={profile}
+        profile={userProfile.data}
         media={
           <ThumbFrame>
-            {profile.thumbnailUrl ? (
-              <FillImage src={imageUrl(profile.thumbnailUrl)} alt={profile.name} />
+            {userProfile.data.thumbnailUrl ? (
+              <FillImage src={imageUrl(userProfile.data.thumbnailUrl)} alt={userProfile.data.name} />
             ) : (
               <StateIcon size="lg">
                 <ImageOutlinedIcon fontSize="inherit" color="disabled" />
@@ -83,8 +81,8 @@ const UserProfilePage = () => {
         ))}
       </UnderlineTabs>
 
-      {tab === 'POSTS' && <UserPostList user={profile} />}
-      {tab === 'COMMENTS' && <UserCommentList userId={profile.userId} />}
+      {tab === 'POSTS' && <UserPostList user={userProfile.data} />}
+      {tab === 'COMMENTS' && <UserCommentList userId={userProfile.data.userId} />}
     </PageContainer>
   );
 };

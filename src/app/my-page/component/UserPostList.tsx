@@ -35,13 +35,11 @@ const UserPostList = ({ user }: UserPostListProps) => {
     return <ErrorView message={message} onRetry={fetchReadUserPostList} />;
   }
 
-  const posts = userPostList.data;
-
-  if (posts.length === 0) {
+  if (userPostList.data.length === 0) {
     return <EmptyView message="작성한 글이 없어요" />;
   }
 
-  const items = posts.map((post) => ({
+  const items = userPostList.data.map((post) => ({
     id: post.postId,
     main: <Typography noWrap>{post.title}</Typography>,
     meta: (

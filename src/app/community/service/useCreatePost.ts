@@ -22,10 +22,8 @@ const useCreatePost = () => {
       const res = await api.post<ApiResponse<PostDetail | null>>('/api/post', body);
 
       if (res.data.code === API_CODE.OK) {
-        const created = res.data.data;
-
-        if (created !== null) {
-          queryClient.setQueryData(postKeys.detail(created.postId), res.data);
+        if (res.data.data !== null) {
+          queryClient.setQueryData(postKeys.detail(res.data.data.postId), res.data);
         }
 
         await queryClient.invalidateQueries({ queryKey: postKeys.pageAll() });

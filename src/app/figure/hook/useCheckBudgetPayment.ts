@@ -59,13 +59,11 @@ const useCheckBudgetPayment = () => {
       return { proceed: false, warning: null };
     }
 
-    const check = res.data;
-
-    if (check === null || !check.exceeded) {
+    if (res.data === null || !res.data.exceeded) {
       return { proceed: true, warning: null };
     }
 
-    const { payAmount, remaining, remainingAfter } = check;
+    const { payAmount, remaining, remainingAfter } = res.data;
 
     if (payAmount === null || remaining === null || remainingAfter === null) {
       return { proceed: true, warning: null };
