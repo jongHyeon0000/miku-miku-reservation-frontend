@@ -37,6 +37,23 @@ interface ImportGroupPanelProps {
   rowGroup: ImportRowGroup;
 }
 
+interface TemplateImportConfirmDialogProps {
+  /** 가져올 템플릿 */
+  template: Template;
+
+  /** 미리보기 결과 (추가될 항목과 제외될 항목) */
+  preview: TemplateImportPreview;
+
+  /** 가져오기 요청 중이면 버튼을 막는다 */
+  loading: boolean;
+
+  /** 가져오기를 눌렀을 때 */
+  onConfirm: () => void;
+
+  /** 취소 */
+  onCancel: () => void;
+}
+
 /** 보기에 맞춰 추가 항목과 제외 항목을 상위 그룹 이름별로 한 묶음에 합친다 */
 const toRowGroups = (preview: TemplateImportPreview, view: ImportView): ImportRowGroup[] => {
   const rowGroups: ImportRowGroup[] = [];
@@ -64,23 +81,6 @@ const toRowGroups = (preview: TemplateImportPreview, view: ImportView): ImportRo
 
   return rowGroups;
 };
-
-interface TemplateImportConfirmDialogProps {
-  /** 가져올 템플릿 */
-  template: Template;
-
-  /** 미리보기 결과 (추가될 항목과 제외될 항목) */
-  preview: TemplateImportPreview;
-
-  /** 가져오기 요청 중이면 버튼을 막는다 */
-  loading: boolean;
-
-  /** 가져오기를 눌렀을 때 */
-  onConfirm: () => void;
-
-  /** 취소 */
-  onCancel: () => void;
-}
 
 /** 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다 */
 const ImportGroupPanel = ({ rowGroup }: ImportGroupPanelProps) => {

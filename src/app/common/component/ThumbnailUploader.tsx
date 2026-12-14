@@ -27,6 +27,20 @@ interface CropView {
   cy: number;
 }
 
+interface ThumbnailUploaderProps {
+  /** 서버에 이미 올라가 있는 썸네일 주소 ('/uploads/...'). 없으면 null */
+  currentUrl?: string | null;
+
+  /** 지금 고른 변경 사항 */
+  value: ThumbnailChange;
+
+  /** 변경 사항이 바뀌었을 때 (서버에는 폼의 저장 버튼에서 보낸다) */
+  onChange: (change: ThumbnailChange) => void;
+
+  /** 저장 요청 중이면 막는다 */
+  disabled?: boolean;
+}
+
 const CENTER_VIEW: CropView = { zoom: 1, cx: 0.5, cy: 0.5 };
 const ZOOM_STEP = 0.5;
 
@@ -45,20 +59,6 @@ const clampView = (image: HTMLImageElement, view: CropView): CropView => {
     cy: Math.min(1 - halfY, Math.max(halfY, view.cy)),
   };
 };
-
-interface ThumbnailUploaderProps {
-  /** 서버에 이미 올라가 있는 썸네일 주소 ('/uploads/...'). 없으면 null */
-  currentUrl?: string | null;
-
-  /** 지금 고른 변경 사항 */
-  value: ThumbnailChange;
-
-  /** 변경 사항이 바뀌었을 때 (서버에는 폼의 저장 버튼에서 보낸다) */
-  onChange: (change: ThumbnailChange) => void;
-
-  /** 저장 요청 중이면 막는다 */
-  disabled?: boolean;
-}
 
 /**
  * 썸네일 칸. 눌러서 파일을 고르거나, 파일을 끌어다 놓아서 고른다.

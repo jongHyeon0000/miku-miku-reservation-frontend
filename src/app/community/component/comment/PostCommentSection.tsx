@@ -19,29 +19,11 @@ import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
-/** 삭제 확인창 글자 */
-const DELETE_ALERT = {
-  title: '해당 댓글을 삭제할까요?',
-  text: '삭제하면 되돌릴 수 없어요. 이 댓글에 달린 답글은 그대로 남아요.',
-  confirmText: '삭제',
-};
-
 /** 알림을 눌러 글 상세로 올 때 함께 넘어오는 값 (navigate 의 state) */
 interface CommentLocationState {
   /** 이동해서 깜빡일 답글 id */
   commentId?: number;
 }
-
-/** 넘어온 state 에서 답글 id 를 꺼낸다. 없으면 null */
-const toFlashCommentId = (state: unknown): number | null => {
-  const locationState = state as CommentLocationState | null;
-
-  if (locationState === null || locationState.commentId === undefined) {
-    return null;
-  }
-
-  return locationState.commentId;
-};
 
 interface PostCommentSectionProps {
   /** 댓글을 쓰는 글 */
@@ -53,6 +35,24 @@ interface PostCommentSectionProps {
   /** 읽기에 실패했을 때 다시 시도를 눌렀을 때 */
   onRetry: () => void;
 }
+
+/** 삭제 확인창 글자 */
+const DELETE_ALERT = {
+  title: '해당 댓글을 삭제할까요?',
+  text: '삭제하면 되돌릴 수 없어요. 이 댓글에 달린 답글은 그대로 남아요.',
+  confirmText: '삭제',
+};
+
+/** 넘어온 state 에서 답글 id 를 꺼낸다. 없으면 null */
+const toFlashCommentId = (state: unknown): number | null => {
+  const locationState = state as CommentLocationState | null;
+
+  if (locationState === null || locationState.commentId === undefined) {
+    return null;
+  }
+
+  return locationState.commentId;
+};
 
 /**
  * 글 아래의 댓글 카드. 머리에 댓글 수, 아래에 최상위 댓글 묶음들을 오래된 것부터 보여 주고, 맨 아래에 새 댓글 상자를 둔다.

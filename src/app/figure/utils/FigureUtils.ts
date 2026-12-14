@@ -19,6 +19,15 @@ import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary'
  * 상품 목록 계산 모음 (탭, 필터, 정렬, 합계). 서버는 전체를 한 번에 주므로 모두 화면에서 한다.
  */
 
+/** 선택지에 없어진 값을 걸러 낸 결과 */
+interface PrunedFilters {
+  filters: FigureFilters;
+  month: string | null;
+}
+
+/** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
+type PickGroup = ShopGroup | ProductTypeGroup | MakerGroup | SeriesGroup | CharacterGroup;
+
 /** 탭마다 상품 수 (전체 포함) */
 export const countByTab = (figures: FigureSummary[]): Record<FigureTabKey, number> => {
   const counts = Object.fromEntries(FIGURE_TABS.map((tab) => [tab.key, 0])) as Record<FigureTabKey, number>;
@@ -99,12 +108,6 @@ const isGroupValueValid = (value: FigureFilterValue, groups: FigureFilterOptionG
 
   return groups.some((group) => group.groupId === value.groupId);
 };
-
-/** 선택지에 없어진 값을 걸러 낸 결과 */
-interface PrunedFilters {
-  filters: FigureFilters;
-  month: string | null;
-}
 
 /** 값이 없거나 선택지에 없으면 null, 있으면 그대로 */
 const keepIfValid = (value: FigureFilterValue | null, isValid: (value: FigureFilterValue) => boolean): FigureFilterValue | null => {
@@ -263,9 +266,6 @@ export const getFilterValueText = (key: FigureFilterKey, value: FigureFilterValu
 
   return `${group.groupName} > ${group.items.find((item) => item.id === value.itemId)!.name}`;
 };
-
-/** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
-type PickGroup = ShopGroup | ProductTypeGroup | MakerGroup | SeriesGroup | CharacterGroup;
 
 /** 하위 분류 한 건의 썸네일 주소. 상품이 쓰는 분류는 선택지에 반드시 있고, 이미지가 없으면 undefined */
 export const findItemThumbnail = (groups: PickGroup[], itemId: number): string | undefined => {
