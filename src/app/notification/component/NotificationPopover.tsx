@@ -24,6 +24,46 @@ interface NotificationPopoverProps {
   onClose: () => void;
 }
 
+interface PopoverBodyProps {
+  /** 알림 목록 조회 결과 (읽는 중이면 없다) */
+  notificationList: ApiResponse<Notification[] | null> | undefined;
+
+  /** 읽기 실패에서 다시 시도를 눌렀을 때 */
+  onRetry: () => void;
+
+  /** 알림 하나를 눌렀을 때 */
+  onOpen: (notification: Notification) => void;
+}
+
+/** 팝오버 머리 아래: 읽는 중, 읽기 실패, 비었음, 목록 */
+const PopoverBody = ({ notificationList, onRetry, onOpen }: PopoverBodyProps) => {
+  if (notificationList === undefined) {
+    return (
+      <StateStack>
+        <CircularProgress color="primary" />
+      </StateStack>
+    );
+  }
+
+  const notifications = notificationList.data;
+
+  if (notificationList.code !== API_CODE.OK || notifications === null) {
+    return <ErrorView message={notificationList.message} onRetry={onRetry} />;
+  }
+
+  if (notifications.length === 0) {
+    return <EmptyView message="아직 받은 알림이 없어요" />;
+  }
+
+  return (
+    <ListBox>
+      {notifications.map((notification) => (
+        <NotificationRow key={notification.notificationId} notification={notification} onOpen={onOpen} />
+      ))}
+    </ListBox>
+  );
+};
+
 /**
  * 알림 팝오버. 종 버튼 아래 오른쪽 끝에 맞춰 프로필 팝오버와 같은 보라색 카드가 뜬다.
  * 머리에 제목과 [모두 읽음 처리], 아래에 최신 99개 목록(넘치면 목록만 스크롤). 열려 있을 때만 목록을 읽고, 열 때마다 새로 읽는다.
@@ -83,46 +123,6 @@ const NotificationPopover = ({ anchorEl, onClose }: NotificationPopoverProps) =>
         <PopoverBody notificationList={notificationList} onRetry={fetchReadNotificationList} onOpen={handleOpenNotification} />
       </PopoverCard>
     </FilterPopover>
-  );
-};
-
-interface PopoverBodyProps {
-  /** 알림 목록 조회 결과 (읽는 중이면 없다) */
-  notificationList: ApiResponse<Notification[] | null> | undefined;
-
-  /** 읽기 실패에서 다시 시도를 눌렀을 때 */
-  onRetry: () => void;
-
-  /** 알림 하나를 눌렀을 때 */
-  onOpen: (notification: Notification) => void;
-}
-
-/** 팝오버 머리 아래: 읽는 중, 읽기 실패, 비었음, 목록 */
-const PopoverBody = ({ notificationList, onRetry, onOpen }: PopoverBodyProps) => {
-  if (notificationList === undefined) {
-    return (
-      <StateStack>
-        <CircularProgress color="primary" />
-      </StateStack>
-    );
-  }
-
-  const notifications = notificationList.data;
-
-  if (notificationList.code !== API_CODE.OK || notifications === null) {
-    return <ErrorView message={notificationList.message} onRetry={onRetry} />;
-  }
-
-  if (notifications.length === 0) {
-    return <EmptyView message="아직 받은 알림이 없어요" />;
-  }
-
-  return (
-    <ListBox>
-      {notifications.map((notification) => (
-        <NotificationRow key={notification.notificationId} notification={notification} onOpen={onOpen} />
-      ))}
-    </ListBox>
   );
 };
 

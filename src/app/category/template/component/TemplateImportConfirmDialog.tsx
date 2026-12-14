@@ -32,6 +32,11 @@ interface ImportRowGroup {
   rows: ImportRow[];
 }
 
+interface ImportGroupPanelProps {
+  /** 그릴 그룹 */
+  rowGroup: ImportRowGroup;
+}
+
 /** 보기에 맞춰 추가 항목과 제외 항목을 상위 그룹 이름별로 한 묶음에 합친다 */
 const toRowGroups = (preview: TemplateImportPreview, view: ImportView): ImportRowGroup[] => {
   const rowGroups: ImportRowGroup[] = [];
@@ -77,6 +82,28 @@ interface TemplateImportConfirmDialogProps {
   onCancel: () => void;
 }
 
+/** 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다 */
+const ImportGroupPanel = ({ rowGroup }: ImportGroupPanelProps) => {
+  return (
+    <Panel>
+      <PanelTop>
+        <PanelHeader>
+          <Typography variant="h6">{rowGroup.groupName}</Typography>
+        </PanelHeader>
+      </PanelTop>
+      {rowGroup.rows.map((row) => (
+        <CategoryRow
+          key={row.item.name}
+          name={row.item.name}
+          description={row.item.description}
+          thumbnailUrl={row.item.thumbnailUrl}
+          struck={row.struck}
+        />
+      ))}
+    </Panel>
+  );
+};
+
 /**
  * 템플릿 가져오기 확인 창. 전체, 추가 항목, 제외 항목 개수를 카드 세 칸으로 보여 주고, 카드를 누르면 아래 목록이 그 항목만 걸러진다.
  * 개수가 0인 칸은 막힌다. 항목이 많아도 창 안에서 스크롤된다.
@@ -120,33 +147,6 @@ const TemplateImportConfirmDialog = ({ template, preview, loading, onConfirm, on
         </Button>
       </FormActions>
     </Dialog>
-  );
-};
-
-interface ImportGroupPanelProps {
-  /** 그릴 그룹 */
-  rowGroup: ImportRowGroup;
-}
-
-/** 상위 그룹 하나를 패널 하나로, 머리말과 항목 줄을 그린다 */
-const ImportGroupPanel = ({ rowGroup }: ImportGroupPanelProps) => {
-  return (
-    <Panel>
-      <PanelTop>
-        <PanelHeader>
-          <Typography variant="h6">{rowGroup.groupName}</Typography>
-        </PanelHeader>
-      </PanelTop>
-      {rowGroup.rows.map((row) => (
-        <CategoryRow
-          key={row.item.name}
-          name={row.item.name}
-          description={row.item.description}
-          thumbnailUrl={row.item.thumbnailUrl}
-          struck={row.struck}
-        />
-      ))}
-    </Panel>
   );
 };
 

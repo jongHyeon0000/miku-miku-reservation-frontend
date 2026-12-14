@@ -36,6 +36,30 @@ interface CategoryRowProps {
   placeholderIcon?: ReactNode;
 }
 
+interface RowInfoProps {
+  /** 툴팁에 보일 설명. 없으면 빈 칸 */
+  description?: string;
+}
+
+/** 줄 오른쪽 맨 앞의 설명 (i) 버튼. 툴팁은 버튼 왼쪽으로 열린다. 설명이 없으면 같은 크기의 빈 칸만 둔다 */
+const RowInfo = ({ description }: RowInfoProps) => {
+  if (!description) {
+    return (
+      <InfoButtonSlot size="small" disabled aria-hidden>
+        <InfoOutlinedIcon fontSize="small" />
+      </InfoButtonSlot>
+    );
+  }
+
+  return (
+    <Tooltip title={<TooltipText>{description}</TooltipText>} placement="left-start">
+      <InfoButton size="small" aria-label="설명">
+        <InfoOutlinedIcon fontSize="small" />
+      </InfoButton>
+    </Tooltip>
+  );
+};
+
 /**
  * 분류 한 줄. 썸네일과 이름 한 줄을 보여 주고(highlighted 면 포인트 색으로 강조), 설명은 오른쪽 (i) 버튼의 툴팁으로만 보여 준다.
  * (i)는 모든 줄에서 같은 세로 줄에 서도록 설명이 없는 줄도 같은 크기의 빈 칸을 둔다. 이름 옆과 오른쪽 칸은 부르는 쪽이 정한다.
@@ -69,30 +93,6 @@ const CategoryRow = ({
         {actions}
       </Row>
     </CategoryRowBox>
-  );
-};
-
-interface RowInfoProps {
-  /** 툴팁에 보일 설명. 없으면 빈 칸 */
-  description?: string;
-}
-
-/** 줄 오른쪽 맨 앞의 설명 (i) 버튼. 툴팁은 버튼 왼쪽으로 열린다. 설명이 없으면 같은 크기의 빈 칸만 둔다 */
-const RowInfo = ({ description }: RowInfoProps) => {
-  if (!description) {
-    return (
-      <InfoButtonSlot size="small" disabled aria-hidden>
-        <InfoOutlinedIcon fontSize="small" />
-      </InfoButtonSlot>
-    );
-  }
-
-  return (
-    <Tooltip title={<TooltipText>{description}</TooltipText>} placement="left-start">
-      <InfoButton size="small" aria-label="설명">
-        <InfoOutlinedIcon fontSize="small" />
-      </InfoButton>
-    </Tooltip>
   );
 };
 

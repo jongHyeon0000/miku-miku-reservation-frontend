@@ -25,56 +25,6 @@ interface BudgetSettingCardProps {
   defaultBudget: number;
 }
 
-/**
- * 예산 설정 카드. 지금 설정(시작일, 기본 예산)을 값으로 보여 주고, [수정]을 누르면 값 자리가 입력으로 바뀐다.
- */
-const BudgetSettingCard = ({ startDay, defaultBudget }: BudgetSettingCardProps) => {
-  const [editing, setEditing] = useState<boolean>(false);
-
-  const handleEdit = () => {
-    setEditing(true);
-  };
-
-  const handleClose = () => {
-    setEditing(false);
-  };
-
-  return (
-    <Panel>
-      <PanelTop>
-        <PanelHeader>
-          <SectionTitle variant="h6" component="h2">
-            예산 설정
-          </SectionTitle>
-          {!editing && (
-            <TonalButton size="small" onClick={handleEdit}>
-              수정
-            </TonalButton>
-          )}
-        </PanelHeader>
-      </PanelTop>
-      <PanelBody>
-        {editing && <BudgetSettingForm startDay={startDay} defaultBudget={defaultBudget} onClose={handleClose} />}
-        {!editing && (
-          <GroupStack>
-            <SpreadRow>
-              <LabelText>기간 시작일</LabelText>
-              <ValueText>매월 {startDay}일</ValueText>
-            </SpreadRow>
-            <SpreadRow>
-              <LabelText>기본 예산</LabelText>
-              <ValueText>{formatPrice(defaultBudget)}</ValueText>
-            </SpreadRow>
-          </GroupStack>
-        )}
-        <LabelText>
-          <Typography variant="caption">바꾼 값은 다음 기간부터 적용돼요. 이번 기간은 그대로예요.</Typography>
-        </LabelText>
-      </PanelBody>
-    </Panel>
-  );
-};
-
 interface BudgetSettingFormProps {
   /** 기간 시작일 설정 (1~28) */
   startDay: number;
@@ -144,6 +94,56 @@ const BudgetSettingForm = ({ startDay, defaultBudget, onClose }: BudgetSettingFo
         </Row>
       </EndRow>
     </FormBody>
+  );
+};
+
+/**
+ * 예산 설정 카드. 지금 설정(시작일, 기본 예산)을 값으로 보여 주고, [수정]을 누르면 값 자리가 입력으로 바뀐다.
+ */
+const BudgetSettingCard = ({ startDay, defaultBudget }: BudgetSettingCardProps) => {
+  const [editing, setEditing] = useState<boolean>(false);
+
+  const handleEdit = () => {
+    setEditing(true);
+  };
+
+  const handleClose = () => {
+    setEditing(false);
+  };
+
+  return (
+    <Panel>
+      <PanelTop>
+        <PanelHeader>
+          <SectionTitle variant="h6" component="h2">
+            예산 설정
+          </SectionTitle>
+          {!editing && (
+            <TonalButton size="small" onClick={handleEdit}>
+              수정
+            </TonalButton>
+          )}
+        </PanelHeader>
+      </PanelTop>
+      <PanelBody>
+        {editing && <BudgetSettingForm startDay={startDay} defaultBudget={defaultBudget} onClose={handleClose} />}
+        {!editing && (
+          <GroupStack>
+            <SpreadRow>
+              <LabelText>기간 시작일</LabelText>
+              <ValueText>매월 {startDay}일</ValueText>
+            </SpreadRow>
+            <SpreadRow>
+              <LabelText>기본 예산</LabelText>
+              <ValueText>{formatPrice(defaultBudget)}</ValueText>
+            </SpreadRow>
+          </GroupStack>
+        )}
+        <LabelText>
+          <Typography variant="caption">바꾼 값은 다음 기간부터 적용돼요. 이번 기간은 그대로예요.</Typography>
+        </LabelText>
+      </PanelBody>
+    </Panel>
   );
 };
 

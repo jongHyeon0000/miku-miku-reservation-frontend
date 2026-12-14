@@ -62,6 +62,31 @@ interface RichTextEditorProps {
   disabled: boolean;
 }
 
+interface ToolButtonProps {
+  /** 마우스를 올렸을 때 보이는 이름 */
+  label: string;
+
+  /** 지금 적용 중인 모양이면 true */
+  active?: boolean;
+
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}
+
+/** 도구줄 버튼 하나. 켜져 있으면 포인트 색 면을 깐다 */
+const ToolButton = ({ label, active = false, disabled = false, onClick, children }: ToolButtonProps) => {
+  return (
+    <Tooltip title={label}>
+      <span>
+        <ToolIconButton size="small" active={active} disabled={disabled} aria-label={label} onClick={onClick}>
+          {children}
+        </ToolIconButton>
+      </span>
+    </Tooltip>
+  );
+};
+
 /**
  * 글 에디터(Tiptap). 위에 도구줄이 붙어 있고, 이미지는 버튼, 끌어다 놓기, 붙여넣기로 넣는다.
  * 이미지는 서버에 올려서 받은 주소로 들어가며 한 장씩 차례로 올린다.
@@ -233,31 +258,6 @@ const RichTextEditor = ({ value, onChange, placeholder, disabled }: RichTextEdit
 };
 
 export default RichTextEditor;
-
-interface ToolButtonProps {
-  /** 마우스를 올렸을 때 보이는 이름 */
-  label: string;
-
-  /** 지금 적용 중인 모양이면 true */
-  active?: boolean;
-
-  disabled?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
-
-/** 도구줄 버튼 하나. 켜져 있으면 포인트 색 면을 깐다 */
-const ToolButton = ({ label, active = false, disabled = false, onClick, children }: ToolButtonProps) => {
-  return (
-    <Tooltip title={label}>
-      <span>
-        <ToolIconButton size="small" active={active} disabled={disabled} aria-label={label} onClick={onClick}>
-          {children}
-        </ToolIconButton>
-      </span>
-    </Tooltip>
-  );
-};
 
 /** ───────── styles ───────── */
 

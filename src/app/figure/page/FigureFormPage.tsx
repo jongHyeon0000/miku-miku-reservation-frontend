@@ -51,6 +51,34 @@ interface FigureFormContentProps {
 }
 
 /**
+ * 폼 본체. 상세 화면과 같은 틀(왼쪽 썸네일·일정·금액, 오른쪽 정보, 아래 설명)에 입력칸을 둔다.
+ */
+const FigureFormContent = ({ mode, figure, options, saving, onSubmit, onCancel }: FigureFormContentProps) => {
+  const form = useForm<FigureFormValues>({ mode: 'onTouched', defaultValues: toFormValues(figure) });
+  const [thumbnail, setThumbnail] = useState<ThumbnailChange>({ type: 'none' });
+
+  const handleValid = (values: FigureFormValues) => onSubmit(values, thumbnail);
+
+  return (
+    <FormBody id={FIGURE_FORM_ID} noValidate onSubmit={form.handleSubmit(handleValid)}>
+      <SplitLayout>
+        <FigureFormInfo form={form} options={options} showStatus={mode === 'insert'} />
+        <SideColumn>
+          <MediaCard>
+            <ThumbnailUploader currentUrl={figure?.thumbnailUrl} value={thumbnail} onChange={setThumbnail} disabled={saving} />
+          </MediaCard>
+          <FigureFormSchedule form={form} />
+        </SideColumn>
+      </SplitLayout>
+      <FigureFormDescription form={form} disabled={saving} />
+      <EndRow>
+        <FigureFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
+      </EndRow>
+    </FormBody>
+  );
+};
+
+/**
  * 상품 등록, 수정 화면. 분류 선택지(수정이면 상품도)를 받아 온 뒤에 폼을 그린다(defaultValues 는 처음 한 번만 반영된다).
  * 저장하면 상품을 먼저 저장해 id 를 받고, 그 id 로 썸네일을 올리거나 지운 뒤 상세로 이동한다.
  */
@@ -139,34 +167,6 @@ const FigureFormPage = ({ mode }: FigureFormPageProps) => {
 
       <LoadingOverlay open={figureLoading || formOptionsLoading || saving} />
     </PageContainer>
-  );
-};
-
-/**
- * 폼 본체. 상세 화면과 같은 틀(왼쪽 썸네일·일정·금액, 오른쪽 정보, 아래 설명)에 입력칸을 둔다.
- */
-const FigureFormContent = ({ mode, figure, options, saving, onSubmit, onCancel }: FigureFormContentProps) => {
-  const form = useForm<FigureFormValues>({ mode: 'onTouched', defaultValues: toFormValues(figure) });
-  const [thumbnail, setThumbnail] = useState<ThumbnailChange>({ type: 'none' });
-
-  const handleValid = (values: FigureFormValues) => onSubmit(values, thumbnail);
-
-  return (
-    <FormBody id={FIGURE_FORM_ID} noValidate onSubmit={form.handleSubmit(handleValid)}>
-      <SplitLayout>
-        <FigureFormInfo form={form} options={options} showStatus={mode === 'insert'} />
-        <SideColumn>
-          <MediaCard>
-            <ThumbnailUploader currentUrl={figure?.thumbnailUrl} value={thumbnail} onChange={setThumbnail} disabled={saving} />
-          </MediaCard>
-          <FigureFormSchedule form={form} />
-        </SideColumn>
-      </SplitLayout>
-      <FigureFormDescription form={form} disabled={saving} />
-      <EndRow>
-        <FigureFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
-      </EndRow>
-    </FormBody>
   );
 };
 

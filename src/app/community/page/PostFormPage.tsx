@@ -32,6 +32,28 @@ interface PostFormContentProps {
 }
 
 /**
+ * 폼 본체. 처음 값(수정이면 받은 글)을 한 번만 받으므로, 글을 받은 뒤에 그린다.
+ */
+const PostFormContent = ({ mode, post, saving, onSubmit, onCancel }: PostFormContentProps) => {
+  const form = useForm<PostSaveRequestBody>({
+    mode: 'onTouched',
+    defaultValues: {
+      title: post !== undefined ? post.title : '',
+      content: post !== undefined ? post.content : '',
+    },
+  });
+
+  return (
+    <FormBody id={POST_FORM_ID} noValidate onSubmit={form.handleSubmit(onSubmit)}>
+      <PostFormFields form={form} disabled={saving} />
+      <EndRow>
+        <PostFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
+      </EndRow>
+    </FormBody>
+  );
+};
+
+/**
  * 게시글 쓰기, 수정 화면 (/community/new, /community/:postId/edit)
  * 수정은 상세 때 받아 둔 글을 그대로 쓴다(보관된 값이 없을 때만 서버에서 읽는다).
  */
@@ -85,28 +107,6 @@ const PostFormPage = ({ mode }: PostFormPageProps) => {
 
       <LoadingOverlay open={postLoading || saving} />
     </PageContainer>
-  );
-};
-
-/**
- * 폼 본체. 처음 값(수정이면 받은 글)을 한 번만 받으므로, 글을 받은 뒤에 그린다.
- */
-const PostFormContent = ({ mode, post, saving, onSubmit, onCancel }: PostFormContentProps) => {
-  const form = useForm<PostSaveRequestBody>({
-    mode: 'onTouched',
-    defaultValues: {
-      title: post !== undefined ? post.title : '',
-      content: post !== undefined ? post.content : '',
-    },
-  });
-
-  return (
-    <FormBody id={POST_FORM_ID} noValidate onSubmit={form.handleSubmit(onSubmit)}>
-      <PostFormFields form={form} disabled={saving} />
-      <EndRow>
-        <PostFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
-      </EndRow>
-    </FormBody>
   );
 };
 

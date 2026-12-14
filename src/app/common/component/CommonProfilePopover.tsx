@@ -27,24 +27,6 @@ interface CommonProfilePopoverProps {
   actions?: ReactNode;
 }
 
-/**
- * 프로필 팝오버 (GNB 내 사진, 커뮤니티 글과 댓글 작성자). 누른 자리 아래에 작은 카드가 뜬다.
- * 카드: 사진과 닉네임, 자기소개 두 줄(없으면 줄째 숨김), 글, 댓글, 가입 세 칸, 맨 아래 버튼 줄. 세 칸은 프로필 머리와 같은 모양을 작게 쓴다.
- */
-const CommonProfilePopover = ({ anchorEl, align, onClose, profile, fallback, actions }: CommonProfilePopoverProps) => {
-  return (
-    <ProfilePopover
-      open={anchorEl !== null}
-      anchorEl={anchorEl}
-      onClose={onClose}
-      anchorOrigin={{ vertical: 'bottom', horizontal: align }}
-      transformOrigin={{ vertical: 'top', horizontal: align }}
-    >
-      <ProfilePopoverCard>{profile === null ? fallback : <ProfileCardBody profile={profile} actions={actions} />}</ProfilePopoverCard>
-    </ProfilePopover>
-  );
-};
-
 interface ProfileCardBodyProps {
   /** 보여 줄 프로필 */
   profile: UserProfile;
@@ -67,6 +49,24 @@ const ProfileCardBody = ({ profile, actions }: ProfileCardBodyProps) => {
       <CommonProfileStats profile={profile} size="md" />
       {actions}
     </>
+  );
+};
+
+/**
+ * 프로필 팝오버 (GNB 내 사진, 커뮤니티 글과 댓글 작성자). 누른 자리 아래에 작은 카드가 뜬다.
+ * 카드: 사진과 닉네임, 자기소개 두 줄(없으면 줄째 숨김), 글, 댓글, 가입 세 칸, 맨 아래 버튼 줄. 세 칸은 프로필 머리와 같은 모양을 작게 쓴다.
+ */
+const CommonProfilePopover = ({ anchorEl, align, onClose, profile, fallback, actions }: CommonProfilePopoverProps) => {
+  return (
+    <ProfilePopover
+      open={anchorEl !== null}
+      anchorEl={anchorEl}
+      onClose={onClose}
+      anchorOrigin={{ vertical: 'bottom', horizontal: align }}
+      transformOrigin={{ vertical: 'top', horizontal: align }}
+    >
+      <ProfilePopoverCard>{profile === null ? fallback : <ProfileCardBody profile={profile} actions={actions} />}</ProfilePopoverCard>
+    </ProfilePopover>
   );
 };
 
