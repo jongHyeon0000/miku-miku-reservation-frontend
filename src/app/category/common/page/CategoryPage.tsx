@@ -12,7 +12,7 @@ import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonP
 
 /**
  * 카테고리 관리 화면 (/categories)
- * 축(판매처, 종류, 시리즈, 장르·캐릭터, 제조사)은 주소의 ?axis= 로 바꾸고, 축마다 독립된 화면을 그린다.
+ * 축(장르·캐릭터, 시리즈, 제조사, 판매처, 종류)은 주소의 ?axis= 로 바꾸고, 축마다 독립된 화면을 그린다.
  */
 const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
