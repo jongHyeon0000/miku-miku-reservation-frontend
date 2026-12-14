@@ -6,7 +6,7 @@ import { formatPrice, imageUrl, todayString } from '@/app/common/utils/CommonUti
 import FigureDeadlineText from '@/app/figure/component/common/FigureDeadlineText';
 import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary';
 import { DEADLINE_BLINK_MONTHS } from '@/app/figure/constant/figureStatus';
-import { formatDeliveryMonth, getTotalPrice, isDeadlinePassed, isDeadlineUnder } from '@/app/figure/utils/FigureUtils';
+import { formatDeliveryMonth, getTotalPrice, isDeadlinePassed, isDeadlineUnder, toCharacterText } from '@/app/figure/utils/FigureUtils';
 import { BoldText, ClampText, LabelText, LabelValueGrid, LabelValueRow, PriceColumn, PriceText, ValueText } from '@/app/common/style/CommonText.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
 import { FillImage, ThumbFrame } from '@/app/common/style/CommonMedia.style';
@@ -74,7 +74,7 @@ const FigureListComponent = ({
         </Row>
       )}
       {figures.map((figure, index) => {
-        const genre = figure.characters[0].groupName;
+        const characterText = toCharacterText(figure.characters);
         const checked = checkedIds.includes(figure.figureId);
 
         return (
@@ -105,7 +105,7 @@ const FigureListComponent = ({
                   </FigureName>
                   <Rows>
                     <LabelText>장르</LabelText>
-                    <ValueText>{genre}</ValueText>
+                    <ValueText>{characterText}</ValueText>
                     <LabelText>종류</LabelText>
                     <ValueText>
                       {figure.figureType.groupName} › {figure.figureType.name}

@@ -259,7 +259,7 @@ export const validateFigureQuantity = (value: string): string | undefined => {
 /**
  * [상품 폼]
  *
- * 한 개 고르는 분류(장르, 종류, 판매처, 제조사): 비어 있으면 안 된다
+ * 한 개 고르는 분류(종류, 판매처, 제조사): 비어 있으면 안 된다
  */
 export const validateFigureSelection = (value: number | null): string | undefined => {
   if (value === null) {
@@ -272,7 +272,7 @@ export const validateFigureSelection = (value: number | null): string | undefine
 /**
  * [상품 폼]
  *
- * 여러 개 고르는 분류(캐릭터, 시리즈): 1개 이상
+ * 여러 개 고르는 분류(장르·캐릭터, 시리즈): 1개 이상
  */
 export const validateFigureMultiSelection = (value: number[]): string | undefined => {
   if (value.length === 0) {

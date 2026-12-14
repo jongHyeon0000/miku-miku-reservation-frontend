@@ -1,14 +1,14 @@
-import { Controller, useWatch, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
 import { Box, FormHelperText, InputBase, TextField, ToggleButton } from '@mui/material';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import { validateFigureMultiSelection, validateFigureName, validateFigureSelection } from '@/app/common/utils/ValidationUtils';
-import { InfoGroup } from '@/app/figure/style/FigureInfo.style';
+import { InfoGroup, InfoGroupStack } from '@/app/figure/style/FigureInfo.style';
 import FigurePickField from '@/app/figure/component/form/FigurePickField';
 import { FIGURE_REGISTER_STATUSES, FIGURE_STATUS_LABELS } from '@/app/figure/constant/figureStatus';
 import type { FigureFormOptions } from '@/app/figure/interface/form/FigureFormOptions';
 import type { FigureFormValues } from '@/app/figure/interface/form/FigureFormValues';
 import type { FigurePickItem } from '@/app/figure/interface/form/FigurePickItem';
-import { toGroupPickItems, toPickItems } from '@/app/figure/utils/FigureUtils';
+import { toPickItems } from '@/app/figure/utils/FigureUtils';
 import { ColumnCard } from '@/app/common/style/CommonCard.style';
 import { EqualToggleGroup } from '@/app/common/style/CommonForm.style';
 import { styled } from '@mui/material/styles';
@@ -31,21 +31,15 @@ const pickChips = (all: FigurePickItem[], ids: (number | null)[]): FigurePickIte
 
 /**
  * 상품 정보 입력. 상품명(등록이면 상태 포함), 분류(장르·캐릭터, 종류, 판매처, 제조사, 시리즈), 구매 링크.
- * 장르(상위)를 먼저 골라야 그 장르의 캐릭터(하위)를 고를 수 있다.
  */
 const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
   const {
     register,
     control,
-    setValue,
     formState: { errors },
   } = form;
 
-  /* 캐릭터를 고르는 범위가 되는 장르 */
-  const genreId = useWatch({ control, name: 'genreId' });
-
-  const genres = toGroupPickItems(options.genres);
-  const allCharacters = toPickItems(options.genres);
+  const characters = toPickItems(options.genres);
   const types = toPickItems(options.types);
   const shops = toPickItems(options.shops);
   const makers = toPickItems(options.makers);
@@ -91,127 +85,105 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
         )}
       </Box>
 
-      <InfoGroup>
-        <Controller
-          name="genreId"
-          control={control}
-          rules={{ validate: validateFigureSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="장르"
-              dialogTitle="장르 추가"
-              chips={pickChips(genres, [field.value])}
-              pool={genres}
-              multiple={false}
-              errorMessage={fieldState.error?.message}
-              onChange={(ids) => {
-                const genreId = ids[0] ?? null;
+      <InfoGroupStack>
+        <InfoGroup>
+          <Controller
+            name="characterIds"
+            control={control}
+            rules={{ validate: validateFigureMultiSelection }}
+            render={({ field, fieldState }) => (
+              <FigurePickField
+                label="장르·캐릭터"
+                dialogTitle="장르·캐릭터 추가"
+                chips={pickChips(characters, field.value)}
+                pool={characters}
+                multiple
+                showGroup
+                errorMessage={fieldState.error?.message}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </InfoGroup>
 
-                if (genreId !== field.value) {
-                  setValue('characterIds', []);
-                }
+        <InfoGroup>
+          <Controller
+            name="figureTypeId"
+            control={control}
+            rules={{ validate: validateFigureSelection }}
+            render={({ field, fieldState }) => (
+              <FigurePickField
+                label="종류"
+                dialogTitle="종류 추가"
+                chips={pickChips(types, [field.value])}
+                pool={types}
+                multiple={false}
+                showGroup
+                errorMessage={fieldState.error?.message}
+                onChange={(ids) => field.onChange(ids[0] ?? null)}
+              />
+            )}
+          />
+        </InfoGroup>
 
-                field.onChange(genreId);
-              }}
-            />
-          )}
-        />
-        <Controller
-          name="characterIds"
-          control={control}
-          rules={{ validate: validateFigureMultiSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="캐릭터"
-              dialogTitle="캐릭터 추가"
-              chips={pickChips(allCharacters, field.value)}
-              pool={allCharacters.filter((character) => character.groupId === genreId)}
-              multiple
-              disabled={genreId === null}
-              errorMessage={fieldState.error?.message}
-              onChange={field.onChange}
-            />
-          )}
-        />
-      </InfoGroup>
+        <InfoGroup>
+          <Controller
+            name="shopId"
+            control={control}
+            rules={{ validate: validateFigureSelection }}
+            render={({ field, fieldState }) => (
+              <FigurePickField
+                label="판매처"
+                dialogTitle="판매처 추가"
+                chips={pickChips(shops, [field.value])}
+                pool={shops}
+                multiple={false}
+                showGroup
+                errorMessage={fieldState.error?.message}
+                onChange={(ids) => field.onChange(ids[0] ?? null)}
+              />
+            )}
+          />
+        </InfoGroup>
 
-      <InfoGroup>
-        <Controller
-          name="figureTypeId"
-          control={control}
-          rules={{ validate: validateFigureSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="종류"
-              dialogTitle="종류 추가"
-              chips={pickChips(types, [field.value])}
-              pool={types}
-              multiple={false}
-              showGroup
-              errorMessage={fieldState.error?.message}
-              onChange={(ids) => field.onChange(ids[0] ?? null)}
-            />
-          )}
-        />
-      </InfoGroup>
+        <InfoGroup>
+          <Controller
+            name="makerId"
+            control={control}
+            rules={{ validate: validateFigureSelection }}
+            render={({ field, fieldState }) => (
+              <FigurePickField
+                label="제조사"
+                dialogTitle="제조사 추가"
+                chips={pickChips(makers, [field.value])}
+                pool={makers}
+                multiple={false}
+                errorMessage={fieldState.error?.message}
+                onChange={(ids) => field.onChange(ids[0] ?? null)}
+              />
+            )}
+          />
+        </InfoGroup>
 
-      <InfoGroup>
-        <Controller
-          name="shopId"
-          control={control}
-          rules={{ validate: validateFigureSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="판매처"
-              dialogTitle="판매처 추가"
-              chips={pickChips(shops, [field.value])}
-              pool={shops}
-              multiple={false}
-              showGroup
-              errorMessage={fieldState.error?.message}
-              onChange={(ids) => field.onChange(ids[0] ?? null)}
-            />
-          )}
-        />
-      </InfoGroup>
-
-      <InfoGroup>
-        <Controller
-          name="makerId"
-          control={control}
-          rules={{ validate: validateFigureSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="제조사"
-              dialogTitle="제조사 추가"
-              chips={pickChips(makers, [field.value])}
-              pool={makers}
-              multiple={false}
-              errorMessage={fieldState.error?.message}
-              onChange={(ids) => field.onChange(ids[0] ?? null)}
-            />
-          )}
-        />
-      </InfoGroup>
-
-      <InfoGroup>
-        <Controller
-          name="seriesIds"
-          control={control}
-          rules={{ validate: validateFigureMultiSelection }}
-          render={({ field, fieldState }) => (
-            <FigurePickField
-              label="시리즈"
-              dialogTitle="시리즈 추가"
-              chips={pickChips(series, field.value)}
-              pool={series}
-              multiple
-              errorMessage={fieldState.error?.message}
-              onChange={field.onChange}
-            />
-          )}
-        />
-      </InfoGroup>
+        <InfoGroup>
+          <Controller
+            name="seriesIds"
+            control={control}
+            rules={{ validate: validateFigureMultiSelection }}
+            render={({ field, fieldState }) => (
+              <FigurePickField
+                label="시리즈"
+                dialogTitle="시리즈 추가"
+                chips={pickChips(series, field.value)}
+                pool={series}
+                multiple
+                errorMessage={fieldState.error?.message}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </InfoGroup>
+      </InfoGroupStack>
 
       <LinkBar>
         <LinkOutlinedIcon fontSize="small" color="disabled" />

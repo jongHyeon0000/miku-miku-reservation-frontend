@@ -2,8 +2,7 @@ import type { Dayjs } from 'dayjs';
 import type { FigureRegisterStatus } from '@/app/figure/constant/figureStatus';
 
 /**
- * 상품 폼에 입력하는 값. 서버 요청과 다른 점: 날짜는 Dayjs, 가격과 수량은 입력 글자,
- * 장르(캐릭터의 상위)는 화면에서만 쓰고 서버에는 보내지 않는다.
+ * 상품 폼에 입력하는 값. 서버 요청과 다른 점: 날짜는 Dayjs, 가격과 수량은 입력 글자.
  */
 export interface FigureFormValues {
   /** 등록 상태 */
@@ -26,9 +25,6 @@ export interface FigureFormValues {
 
   /** 구매 링크 */
   purchaseLink: string;
-
-  /** 장르 id (캐릭터를 고르는 범위를 정한다) */
-  genreId: number | null;
 
   /** 캐릭터 id 목록 */
   characterIds: number[];

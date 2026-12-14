@@ -245,6 +245,11 @@ export const isDeadlineUnder = (figure: FigureSummary, today: string, months: nu
   return dayjs(deadline).diff(dayjs(today), 'day') / 30 < months;
 };
 
+/** 상품 목록 카드의 장르 줄 글자. 캐릭터마다 "장르 › 캐릭터"를 쉼표로 잇는다 */
+export const toCharacterText = (characters: FigureCategoryRef[]): string => {
+  return characters.map((character) => `${character.groupName} › ${character.name}`).join(', ');
+};
+
 /**
  * 고른 분류 필터 값을 칩에 보여 줄 글자로 바꾼다.
  * 하위를 골랐으면 "상위 > 하위", 상위만 골랐으면 "상위 전체".
@@ -278,11 +283,6 @@ export const toPickItems = (groups: PickGroup[]): FigurePickItem[] => {
       thumbnailUrl: item.thumbnailUrl,
     })),
   );
-};
-
-/** 상위 자체를 선택 창 항목으로 (장르 고르기) */
-export const toGroupPickItems = (groups: { id: number; name: string; thumbnailUrl?: string }[]): FigurePickItem[] => {
-  return groups.map((group) => ({ id: group.id, name: group.name, thumbnailUrl: group.thumbnailUrl }));
 };
 
 /** 선택 창 항목에서 상위(탭)를 순서대로 중복 없이 뽑는다. 상위가 없는 항목이면 빈 목록 */
@@ -319,7 +319,6 @@ export const toFormValues = (figure?: FigureDetail): FigureFormValues => {
     price: figure ? String(figure.price) : '',
     quantity: figure ? String(figure.quantity) : '1',
     purchaseLink: figure?.purchaseLink ?? '',
-    genreId: figure ? figure.characters[0].groupId : null,
     characterIds: figure?.characters.map((character) => character.id) ?? [],
     figureTypeId: figure?.figureType.id ?? null,
     shopId: figure?.shop.id ?? null,

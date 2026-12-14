@@ -26,9 +26,6 @@ interface FigurePickFieldProps {
   /** 칩에 "상위 › 이름"으로 상위를 붙일지 */
   showGroup?: boolean;
 
-  /** 추가 버튼을 막는다 (캐릭터는 장르를 먼저 골라야 한다) */
-  disabled?: boolean;
-
   /** 검증 오류 문구 */
   errorMessage?: string;
 
@@ -47,7 +44,6 @@ const FigurePickField = ({
   pool,
   multiple,
   showGroup = false,
-  disabled = false,
   errorMessage,
   onChange,
 }: FigurePickFieldProps) => {
@@ -68,7 +64,7 @@ const FigurePickField = ({
               onDelete={() => onChange(chipIds.filter((id) => id !== chip.id))}
             />
           ))}
-          <Button variant="outlined" color="inherit" size="small" startIcon={<AddIcon />} disabled={disabled} onClick={() => setOpen(true)}>
+          <Button variant="outlined" color="inherit" size="small" startIcon={<AddIcon />} onClick={() => setOpen(true)}>
             추가
           </Button>
         </InfoChips>
