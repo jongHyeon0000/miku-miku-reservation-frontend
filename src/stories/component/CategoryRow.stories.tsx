@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Chip, IconButton } from '@mui/material'
+import { Button, Chip, IconButton } from '@mui/material'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
+import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
 import { RowMetaText } from '@/app/category/common/style/CategoryRow.style'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
@@ -20,6 +21,8 @@ const meta: Meta<typeof CategoryRow> = {
     meta: { name: '이름 옆 칸', control: false },
     actions: { name: '오른쪽 칸', control: false },
     struck: { name: '취소선' },
+    highlighted: { name: '강조' },
+    placeholderIcon: { name: '썸네일 없을 때 아이콘', control: false },
   },
   args: {
     name: '샘플 분류',
@@ -72,6 +75,27 @@ export const TemplateListRow: Story = {
       </RowMetaText>
     ),
     actions: <TonalButton size="small">가져오기</TonalButton>,
+  },
+}
+
+/** 템플릿 가져오기 창 목록 맨 앞의 "전체" 줄. 포인트 색으로 강조하고 썸네일 대신 층 아이콘, 꽉 찬 가져오기 버튼 */
+export const TemplateAllRow: Story = {
+  name: '템플릿 창 > 목록 > 전체 줄',
+  args: {
+    name: '전체 시리즈',
+    description: undefined,
+    highlighted: true,
+    placeholderIcon: <LayersOutlinedIcon />,
+    meta: (
+      <RowMetaText variant="mono">
+        92개
+      </RowMetaText>
+    ),
+    actions: (
+      <Button variant="contained" size="small">
+        가져오기
+      </Button>
+    ),
   },
 }
 

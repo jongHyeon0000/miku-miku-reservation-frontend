@@ -1,5 +1,6 @@
 import { useState, type SyntheticEvent } from 'react';
-import { Dialog, DialogContent, DialogTitle, Tab } from '@mui/material';
+import { Button, Dialog, DialogContent, DialogTitle, Tab } from '@mui/material';
+import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
 import CategoryRow from '@/app/category/common/component/CategoryRow';
 import { RowMetaText } from '@/app/category/common/style/CategoryRow.style';
 import { CATEGORY_AXIS_NAMES } from '@/app/category/common/constant/categoryAxes';
@@ -28,15 +29,6 @@ import { useUiStore } from '@/store/uiStore';
 /** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
 const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
 
-/** 목록 줄의 key. "전체" 줄은 id가 없어 종류를 쓴다 (한 탭에 하나뿐) */
-const toTemplateRowKey = (template: Template): string => {
-  if (template.templateId === undefined) {
-    return `all-${template.templateType}`;
-  }
-
-  return String(template.templateId);
-};
-
 interface TemplateImportDialogProps {
   /** 닫기 */
   onClose: () => void;
@@ -48,11 +40,37 @@ interface ConfirmState {
   preview: TemplateImportPreview;
 }
 
+interface ImportButtonProps {
+  /** true 면 꽉 찬 버튼 ("전체" 줄) */
+  highlighted: boolean;
+
+  /** 누르면 */
+  onClick: () => void;
+}
+
+/** 줄 오른쪽 가져오기 버튼. "전체" 줄은 꽉 찬 버튼, 나머지는 은은한 버튼 */
+const ImportButton = ({ highlighted, onClick }: ImportButtonProps) => {
+  if (highlighted) {
+    return (
+        <Button variant="contained" size="small" onClick={onClick}>
+          가져오기
+        </Button>
+    );
+  }
+
+  return (
+      <TonalButton size="small" onClick={onClick}>
+        가져오기
+      </TonalButton>
+  );
+};
+
 /**
  * 템플릿 목록 창. 종류 탭으로 나눠 보고, 템플릿마다 이름 옆에 개수, 오른쪽에 가져오기 버튼이 있다.
  * 탭 이름은 그 종류가 채우는 분류 축의 이름(판매처, 시리즈 등)을 쓴다.
  * 창이 열릴 때 목록을 읽는다. 탭 아래 검색 줄로 템플릿 이름이나 그 안의 항목 이름으로 찾을 수 있고, 검색 결과도 탭으로 나눠 본다.
  * 항목 이름으로 걸린 템플릿은 개수 뒤에 검색된 항목 칩이 붙는다. 가져오기를 누르면 미리보기를 읽어 확인 창을 띄우고, 확인하면 가져온다.
+ * 검색 중이 아니면 서버가 탭마다 맨 앞에 "전체" 줄을 넣어 주고, 이 줄은 포인트 색으로 강조한다.
  */
 const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
   const [search, setSearch] = useState<TemplateSearchValues>(INITIAL_TEMPLATE_SEARCH);
@@ -136,27 +154,31 @@ const TemplateImportDialog = ({ onClose }: TemplateImportDialogProps) => {
           )}
           {templates.length > 0 && (
             <Panel>
-              {templates.map((template) => (
-                <CategoryRow
-                  key={toTemplateRowKey(template)}
-                  name={template.name}
-                  description={template.description}
-                  thumbnailUrl={template.thumbnailUrl}
-                  meta={
-                    <>
-                      <RowMetaText variant="mono">
-                        {template.itemCount}개
-                      </RowMetaText>
-                      <TemplateFoundItems template={template} />
-                    </>
-                  }
-                  actions={
-                    <TonalButton size="small" onClick={() => handleImportClick(template)}>
-                      가져오기
-                    </TonalButton>
-                  }
-                />
-              ))}
+              {templates.map((template) => {
+                /* 서버가 id 없이 주는 줄이 그 종류 전체를 가져오는 "전체" 줄이다 */
+                const isAll = template.templateId === undefined;
+
+                /* 한 탭(종류) 안에서는 이름이 겹치지 않는다 (서버의 종류+이름 유일 조건) */
+                return (
+                  <CategoryRow
+                    key={template.name}
+                    name={template.name}
+                    description={template.description}
+                    thumbnailUrl={template.thumbnailUrl}
+                    highlighted={isAll}
+                    placeholderIcon={isAll ? <LayersOutlinedIcon /> : undefined}
+                    meta={
+                      <>
+                        <RowMetaText variant="mono">
+                          {template.itemCount}개
+                        </RowMetaText>
+                        <TemplateFoundItems template={template} />
+                      </>
+                    }
+                    actions={<ImportButton highlighted={isAll} onClick={() => handleImportClick(template)} />}
+                  />
+                );
+              })}
             </Panel>
           )}
         </FieldStack>

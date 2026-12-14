@@ -2,9 +2,8 @@ import type { ReactNode } from 'react';
 import { Tooltip } from '@mui/material';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { CategoryRowBox, InfoButton, InfoButtonSlot, RowName, StruckText, TextBox } from '@/app/category/common/style/CategoryRow.style';
+import { CategoryRowBox, InfoButton, InfoButtonSlot, RowName, RowThumb, StruckText, TextBox } from '@/app/category/common/style/CategoryRow.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
-import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 
@@ -29,22 +28,38 @@ interface CategoryRowProps {
 
   /** true 면 이름에 취소선을 긋는다 (가져올 때 제외되는 항목). 기본은 꺼짐 */
   struck?: boolean;
+
+  /** true 면 줄 바탕, 이름, 썸네일을 포인트 색으로 강조한다 (템플릿 목록의 "전체" 줄). 기본은 꺼짐 */
+  highlighted?: boolean;
+
+  /** 썸네일이 없을 때 보일 아이콘. 없으면 이미지 아이콘 */
+  placeholderIcon?: ReactNode;
 }
 
 /**
- * 분류 한 줄. 썸네일과 이름 한 줄을 보여 주고, 설명은 오른쪽 (i) 버튼의 툴팁으로만 보여 준다.
+ * 분류 한 줄. 썸네일과 이름 한 줄을 보여 주고(highlighted 면 포인트 색으로 강조), 설명은 오른쪽 (i) 버튼의 툴팁으로만 보여 준다.
  * (i)는 모든 줄에서 같은 세로 줄에 서도록 설명이 없는 줄도 같은 크기의 빈 칸을 둔다. 이름 옆과 오른쪽 칸은 부르는 쪽이 정한다.
  * 5개 분류 축의 목록 줄과 템플릿 목록, 가져오기 때 제외되는 항목 목록이 같이 쓴다.
  */
-const CategoryRow = ({ name, description, thumbnailUrl, leading, meta, actions, struck = false }: CategoryRowProps) => {
+const CategoryRow = ({
+  name,
+  description,
+  thumbnailUrl,
+  leading,
+  meta,
+  actions,
+  struck = false,
+  highlighted = false,
+  placeholderIcon = <ImageOutlinedIcon />,
+}: CategoryRowProps) => {
   return (
-    <CategoryRowBox>
+    <CategoryRowBox highlighted={highlighted}>
       {leading}
-      <ThumbAvatar size="md" variant="rounded" src={imageUrl(thumbnailUrl)}>
-        <ImageOutlinedIcon />
-      </ThumbAvatar>
+      <RowThumb size="md" variant="rounded" src={imageUrl(thumbnailUrl)} highlighted={highlighted}>
+        {placeholderIcon}
+      </RowThumb>
       <TextBox>
-        <RowName>
+        <RowName highlighted={highlighted}>
           <StruckText struck={struck}>{name}</StruckText>
         </RowName>
         {meta}

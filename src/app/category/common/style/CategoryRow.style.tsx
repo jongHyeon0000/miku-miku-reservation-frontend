@@ -1,6 +1,7 @@
 import { Box, IconButton, ListItemButton, Typography } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import { RowBox } from '@/app/common/style/CommonList.style';
+import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText } from '@/app/common/style/CommonText.style';
 
 /**
@@ -9,14 +10,47 @@ import { BoldText } from '@/app/common/style/CommonText.style';
  */
 const TRIM_TO_GLYPH = { textBox: 'trim-both cap alphabetic' };
 
+/** 강조 줄(highlighted)을 켜고 끄는 속성. DOM 으로 넘기지 않는다 */
+interface HighlightedProps {
+  /** true 면 포인트 색으로 강조한다 (템플릿 목록의 "전체" 줄) */
+  highlighted?: boolean;
+}
+
+const notHighlighted = (prop: PropertyKey) => prop !== 'highlighted';
+
 /**
  * 분류 한 줄. 설명 줄이 없어 이름 한 줄이므로 위아래 여백만 RowBox 보다 좁다.
- * 좌우 여백, 줄무늬, 위쪽 선, 마우스 올림 색은 RowBox 를 그대로 물려받는다(공통 RowBox 는 바뀌지 않는다)
+ * 좌우 여백, 줄무늬, 위쪽 선, 마우스 올림 색은 RowBox 를 그대로 물려받는다(공통 RowBox 는 바뀌지 않는다).
+ * highlighted 면 줄무늬 대신 포인트 색을 옅게 깔고, 마우스를 올리면 조금 더 진해진다
  */
-export const CategoryRowBox = styled(RowBox)(({ theme }) => ({
-  paddingTop: theme.spacing(1),
-  paddingBottom: theme.spacing(1),
-}));
+export const CategoryRowBox = styled(RowBox, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
+  const padding = {
+    paddingTop: theme.spacing(1),
+    paddingBottom: theme.spacing(1),
+  };
+
+  if (!highlighted) {
+    return padding;
+  }
+
+  return {
+    ...padding,
+    '&:nth-of-type(odd), &:nth-of-type(even)': { backgroundColor: alpha(theme.palette.primary.main, 0.12) },
+    '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.18) },
+  };
+});
+
+/** 분류 줄의 썸네일. highlighted 면 바탕과 아이콘을 포인트 색으로 (공통 ThumbAvatar 는 바뀌지 않는다) */
+export const RowThumb = styled(ThumbAvatar, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
+  if (!highlighted) {
+    return {};
+  }
+
+  return {
+    color: theme.palette.primary.main,
+    backgroundColor: alpha(theme.palette.primary.main, 0.26),
+  };
+});
 
 /** 이름과 그 옆 칸(템플릿 개수, 검색된 항목 칩)을 한 줄에 놓는 글 칸. 남은 폭을 모두 차지하고 각 요소를 세로 가운데로 맞춘다 */
 export const TextBox = styled(Box)(({ theme }) => ({
@@ -27,8 +61,14 @@ export const TextBox = styled(Box)(({ theme }) => ({
   gap: theme.spacing(1),
 }));
 
-/** 분류 이름. 옆 글자와 글자 가운데가 맞게 줄 상자를 글자 높이로 자른다 */
-export const RowName = styled(BoldText)(TRIM_TO_GLYPH) as typeof BoldText;
+/** 분류 이름. 옆 글자와 글자 가운데가 맞게 줄 상자를 글자 높이로 자른다. highlighted 면 포인트 색 */
+export const RowName = styled(BoldText, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
+  if (!highlighted) {
+    return TRIM_TO_GLYPH;
+  }
+
+  return { ...TRIM_TO_GLYPH, color: theme.palette.primary.main };
+});
 
 /**
  * 이름 옆의 작은 회색 글자 (템플릿 목록의 개수). 이름과 글자 가운데가 맞게 줄 상자를 글자 높이로 자른다.
