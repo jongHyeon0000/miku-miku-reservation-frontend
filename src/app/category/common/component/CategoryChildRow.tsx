@@ -2,7 +2,6 @@ import { Chip, IconButton, Tooltip } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import type { CategoryPanelItem } from '@/app/category/common/component/CategoryChildPanel';
 import CategoryRow from '@/app/category/common/component/CategoryRow';
-import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import { SelectCheck } from '@/app/common/style/CommonList.style';
 
 interface CategoryChildRowProps {
@@ -24,14 +23,12 @@ interface CategoryChildRowProps {
 
 /**
  * 분류 화면 오른쪽 단의 하위 한 줄 (5개 축 공통). 줄 모양은 CategoryRow 가 그리고, 이 컴포넌트는 오른쪽의 삭제 버튼과 선택 모드의 체크칸을 정한다.
- * 서버가 막아 둔 '기타'는 버튼 대신 기본 항목 표시를 두고, 선택 모드에서도 체크할 수 없다.
+ * 서버가 막아 둔 기본 항목(기타)은 버튼 대신 기본 항목 표시를 두고, 선택 모드에서도 체크할 수 없다.
  */
 const CategoryChildRow = ({ item, selectMode, checked, onToggle, onDelete }: CategoryChildRowProps) => {
-  const isProtected = item.name === PROTECTED_CATEGORY_NAME;
-
   /* 기본 항목은 늘 표시를 두고, 선택 모드에서는 삭제 버튼을 숨긴다 */
   const renderActions = () => {
-    if (isProtected) {
+    if (item.isDefault) {
       return <Chip label="기본 항목" size="small" variant="outlined" />;
     }
 
@@ -57,7 +54,7 @@ const CategoryChildRow = ({ item, selectMode, checked, onToggle, onDelete }: Cat
         selectMode && (
           <SelectCheck
             checked={checked}
-            disabled={isProtected}
+            disabled={item.isDefault}
             onChange={onToggle}
             slotProps={{ input: { 'aria-label': `${item.name} 선택` } }}
           />

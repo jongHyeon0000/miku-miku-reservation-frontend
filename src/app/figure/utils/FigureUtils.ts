@@ -281,6 +281,7 @@ export const toPickItems = (groups: PickGroup[]): FigurePickItem[] => {
       groupId: group.id,
       groupName: group.name,
       thumbnailUrl: item.thumbnailUrl,
+      isDefault: group.isDefault && item.isDefault,
     })),
   );
 };
@@ -296,12 +297,21 @@ export const collectPickGroups = (items: FigurePickItem[]): { id: number; name: 
   return [...groups].map(([id, name]) => ({ id, name }));
 };
 
-/** 이름 검색과 상위 탭으로 걸러 낸다 */
+/** 이름 검색과 상위 탭으로 걸러 낸다. "전체" 탭이면 기본 항목 '기타 › 기타'를 맨 앞에 둔다 */
 export const searchPickItems = (items: FigurePickItem[], keyword: string, groupId: number | null): FigurePickItem[] => {
   const word = keyword.trim().toLowerCase();
-  return items.filter(
+  const matched = items.filter(
     (item) => (groupId === null || item.groupId === groupId) && item.name.toLowerCase().includes(word),
   );
+
+  if (groupId !== null) {
+    return matched;
+  }
+
+  const defaultItems = matched.filter((item) => item.isDefault);
+  const otherItems = matched.filter((item) => !item.isDefault);
+
+  return [...defaultItems, ...otherItems];
 };
 
 /** 한 쪽 분량 (page 는 1부터) */

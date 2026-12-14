@@ -8,18 +8,20 @@ const SAMPLE_GROUPS: ShopGroup[] = [
   {
     id: 1,
     name: '국내 쇼핑몰',
+    isDefault: false,
     children: [
-      { id: 11, name: '샘플몰 A', url: 'https://example.com/a', groupId: 1 },
-      { id: 12, name: '샘플몰 B', url: 'https://example.com/b', groupId: 1 },
-      { id: 13, name: '주소 없는 샘플몰', groupId: 1 },
+      { id: 11, name: '샘플몰 A', url: 'https://example.com/a', groupId: 1, isDefault: false },
+      { id: 12, name: '샘플몰 B', url: 'https://example.com/b', groupId: 1, isDefault: false },
+      { id: 13, name: '주소 없는 샘플몰', groupId: 1, isDefault: false },
     ],
   },
   {
     id: 2,
     name: '해외 쇼핑몰',
+    isDefault: false,
     children: [
-      { id: 21, name: '해외몰 C', url: 'https://example.com/c', groupId: 2 },
-      { id: 22, name: '잘못된 주소 샘플몰', url: 'ftp://example.com/d', groupId: 2 },
+      { id: 21, name: '해외몰 C', url: 'https://example.com/c', groupId: 2, isDefault: false },
+      { id: 22, name: '잘못된 주소 샘플몰', url: 'ftp://example.com/d', groupId: 2, isDefault: false },
     ],
   },
 ]
@@ -62,7 +64,7 @@ export const GnbShopPanelOpen: Story = {
   name: '상단 메뉴 > 판매처 이동 탭 아래 > 판매처 이동 패널',
 }
 
-/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처 이동' 패널. 보여 줄 판매처가 없을 때('기타'만 있거나 아직 못 읽음) 빈 띠로 열린다 */
+/** 상단 메뉴(src/app/common/component/UserGnb.tsx)의 '판매처 이동' 패널. 보여 줄 판매처가 없을 때(기본 항목 '기타'만 있거나 아직 못 읽음) 빈 띠로 열린다 */
 export const ShopPanelEmpty: Story = {
   name: '상단 메뉴 > 판매처 이동 탭 아래 > 판매처 없음',
   args: {

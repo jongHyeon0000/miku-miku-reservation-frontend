@@ -24,7 +24,7 @@ const SAMPLE_USER: UserInfo = {
   role: 'USER',
 }
 
-/** 견본에 쓰는 가짜 판매처 목록 (GET /api/shop-group 응답과 같은 모양). 기본 분류 '기타'는 상단 메뉴가 걸러 낸다 */
+/** 견본에 쓰는 가짜 판매처 목록 (GET /api/shop-group 응답과 같은 모양). 기본 항목(isDefault)은 상단 메뉴가 걸러 낸다 */
 const SAMPLE_SHOP_RESPONSE: ApiResponse<ShopGroup[]> = {
   code: API_CODE.OK,
   message: '',
@@ -32,16 +32,18 @@ const SAMPLE_SHOP_RESPONSE: ApiResponse<ShopGroup[]> = {
     {
       id: 1,
       name: '국내 쇼핑몰',
+      isDefault: false,
       children: [
-        { id: 11, name: '샘플몰 A', url: 'https://example.com/a', groupId: 1 },
-        { id: 12, name: '샘플몰 B', groupId: 1 },
-        { id: 13, name: '기타', groupId: 1 },
+        { id: 11, name: '샘플몰 A', url: 'https://example.com/a', groupId: 1, isDefault: false },
+        { id: 12, name: '샘플몰 B', groupId: 1, isDefault: false },
+        { id: 13, name: '국내 쇼핑몰 기타', groupId: 1, isDefault: true },
       ],
     },
     {
       id: 2,
       name: '해외 쇼핑몰',
-      children: [{ id: 21, name: '해외몰 C', url: 'https://example.com/c', groupId: 2 }],
+      isDefault: false,
+      children: [{ id: 21, name: '해외몰 C', url: 'https://example.com/c', groupId: 2, isDefault: false }],
     },
   ],
 }

@@ -14,4 +14,7 @@ export interface MakerItem {
 
   /** 상위 분류 id. 하위에만 있다 */
   groupId?: number;
+
+  /** 서버가 삭제를 막아 둔 기본 항목(기타)인지. 상위는 축마다 하나, 하위는 상위마다 하나 */
+  isDefault: boolean;
 }

@@ -3,14 +3,14 @@ import CategoryTree from '@/app/category/common/component/CategoryTree'
 import { API_CODE } from '@/config/axios/constant/apiCode'
 
 const SAMPLE_CHILDREN = [
-  { id: 11, name: '샘플 하위 1', description: '하위 설명 한 줄입니다' },
-  { id: 12, name: '샘플 하위 2' },
-  { id: 13, name: '기타' },
+  { id: 11, name: '샘플 하위 1', description: '하위 설명 한 줄입니다', isDefault: false },
+  { id: 12, name: '샘플 하위 2', isDefault: false },
+  { id: 13, name: '샘플 그룹 기타', isDefault: true },
 ]
 
 const SAMPLE_GROUPS = [
-  { id: 1, name: '샘플 그룹', description: '그룹 설명 한 줄입니다', children: SAMPLE_CHILDREN },
-  { id: 2, name: '기타', children: [{ id: 21, name: '기타' }] },
+  { id: 1, name: '샘플 그룹', description: '그룹 설명 한 줄입니다', isDefault: false, children: SAMPLE_CHILDREN },
+  { id: 2, name: '기타', isDefault: true, children: [{ id: 21, name: '기타', isDefault: true }] },
 ]
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 목록을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -54,11 +54,11 @@ export const CategoryTreeDefault: Story = {
   name: '카테고리 > 목록 > 상위와 하위',
 }
 
-/** 서버가 막아 둔 '기타' 상위를 골랐을 때. 그룹 삭제 버튼과 아래 일괄 삭제 칸이 없다 */
+/** 서버가 막아 둔 기본 상위(기타)를 골랐을 때. 그룹 삭제 버튼과 아래 일괄 삭제 칸이 없다 */
 export const CategoryTreeProtectedGroup: Story = {
   name: '카테고리 > 목록 > 기본 항목 상위',
   args: {
     selectedGroupId: 2,
-    childItems: [{ id: 21, name: '기타' }],
+    childItems: [{ id: 21, name: '기타', isDefault: true }],
   },
 }

@@ -3,7 +3,7 @@ import type { CategoryPanelItem } from '@/app/category/common/component/Category
 import CategoryChildPanel from '@/app/category/common/component/CategoryChildPanel';
 import type { CategoryPanelGroup } from '@/app/category/common/component/CategoryGroupItem';
 import CategoryGroupItem from '@/app/category/common/component/CategoryGroupItem';
-import { PROTECTED_CATEGORY_NAME, type CategoryLevel } from '@/app/category/common/constant/categoryAxes';
+import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
 import { PanelHeader, PanelTop, TreeLayout } from '@/app/category/common/style/CategoryPanel.style';
 import { Panel } from '@/app/common/style/CommonList.style';
 import { TonalDangerButton } from '@/app/common/style/CommonButton.style';
@@ -58,7 +58,6 @@ const CategoryTree = ({
   onDelete,
 }: CategoryTreeProps) => {
   const selectedGroup = groups.find((group) => group.id === selectedGroupId) ?? groups[0];
-  const isGroupProtected = selectedGroup.name === PROTECTED_CATEGORY_NAME;
 
   return (
     <TreeLayout>
@@ -86,14 +85,14 @@ const CategoryTree = ({
         title={selectedGroup.name}
         description={selectedGroup.description}
         renderHeaderActions={(selectMode) =>
-          !isGroupProtected &&
+          !selectedGroup.isDefault &&
           !selectMode && (
             <TonalDangerButton size="small" onClick={() => onDelete('group', selectedGroup)}>
               그룹 삭제
             </TonalDangerButton>
           )
         }
-        locked={isGroupProtected}
+        locked={selectedGroup.isDefault}
         childItems={childItems}
         page={page}
         totalPages={totalPages}

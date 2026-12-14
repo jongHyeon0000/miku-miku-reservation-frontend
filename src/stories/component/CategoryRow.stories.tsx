@@ -51,7 +51,7 @@ export const CategorySelectMode: Story = {
   },
 }
 
-/** 카테고리 화면의 '기타'. 서버가 막아 둔 기본 항목이라 버튼 대신 표시만 둔다 */
+/** 카테고리 화면의 기본 항목(기타). 서버가 막아 둔 항목이라 버튼 대신 표시만 둔다 */
 export const CategoryProtectedRow: Story = {
   name: '카테고리 > 우측 > 기본 항목',
   args: {

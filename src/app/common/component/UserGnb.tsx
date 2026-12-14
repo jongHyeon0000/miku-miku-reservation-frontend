@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Tab } from '@mui/material';
 import useAuth from '@/app/auth/service/useAuth';
-import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
 import useReadShopList from '@/app/category/shop/service/useReadShopList';
 import CommonGnb from '@/app/common/component/CommonGnb';
@@ -16,12 +15,12 @@ import { APP_ROUTES } from '@/config/route/RoutesConfig';
 const USER_GNB_ROUTES = APP_ROUTES.filter((route) => route.type === 'gnb');
 
 /** 판매처 이동 탭은 이동하는 주소가 없어서 라우트 표에 없다. 라우트 탭들 뒤에 붙인다 */
-/** 기본 분류 '기타'와, 빠진 뒤 하위가 하나도 없는 상위를 뺀 판매처 목록 */
+/** 기본 항목(기타)과, 빠진 뒤 하위가 하나도 없는 상위를 뺀 판매처 목록 */
 const toVisibleShopGroups = (groups: ShopGroup[]): ShopGroup[] => {
-  const namedGroups = groups.filter((group) => group.name !== PROTECTED_CATEGORY_NAME);
+  const namedGroups = groups.filter((group) => !group.isDefault);
   const trimmedGroups = namedGroups.map((group) => ({
     ...group,
-    children: group.children.filter((shop) => shop.name !== PROTECTED_CATEGORY_NAME),
+    children: group.children.filter((shop) => !shop.isDefault),
   }));
 
   return trimmedGroups.filter((group) => group.children.length > 0);
@@ -42,7 +41,7 @@ const UserGnb = () => {
 
   useEffect(() => () => window.clearTimeout(shopCloseTimer.current), []);
 
-  /* 기본 분류 '기타'와, 빠진 뒤 하위가 하나도 없는 상위는 패널에 보이지 않는다 */
+  /* 기본 항목(기타)과, 빠진 뒤 하위가 하나도 없는 상위는 패널에 보이지 않는다 */
   const shopGroups = shopList?.code === API_CODE.OK ? toVisibleShopGroups(shopList.data ?? []) : [];
 
   const handleShopEnter = () => {

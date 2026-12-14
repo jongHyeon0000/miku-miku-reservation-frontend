@@ -13,9 +13,9 @@ import { WELCOME_INTRO_FIGURE_SOURCES } from '@/app/welcome-intro/constant/welco
 * 상품 목데이터(welcomeIntroFigures)가 이 분류를 가리키므로 id 를 같이 쓴다.
 * */
 
-const item = (id: number, name: string, groupId: number) => ({ id, name, groupId });
+const item = (id: number, name: string, groupId: number) => ({ id, name, groupId, isDefault: false });
 
-const group = (id: number, name: string, children: ReturnType<typeof item>[]) => ({ id, name, children });
+const group = (id: number, name: string, children: ReturnType<typeof item>[]) => ({ id, name, children, isDefault: false });
 
 const unique = (values: string[]): string[] => [...new Set(values)];
 

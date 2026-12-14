@@ -3,9 +3,9 @@ import CategoryChildPanel from '@/app/category/common/component/CategoryChildPan
 import { API_CODE } from '@/config/axios/constant/apiCode'
 
 const SAMPLE_CHILDREN = [
-  { id: 11, name: '샘플 하위 1', description: '하위 설명 한 줄입니다' },
-  { id: 12, name: '샘플 하위 2', description: '하위 설명 한 줄입니다' },
-  { id: 13, name: '기타', description: undefined },
+  { id: 11, name: '샘플 하위 1', description: '하위 설명 한 줄입니다', isDefault: false },
+  { id: 12, name: '샘플 하위 2', description: '하위 설명 한 줄입니다', isDefault: false },
+  { id: 13, name: '샘플 그룹 기타', description: undefined, isDefault: true },
 ]
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 오른쪽 단을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -58,7 +58,7 @@ export const CategoryRightPanelPaged: Story = {
   },
 }
 
-/** 서버가 막아 둔 '기타' 상위. 아래 점선 칸(일괄 삭제)이 없고, 머리 오른쪽 칸도 비어 있다 */
+/** 서버가 막아 둔 기본 상위(기타). 아래 점선 칸(일괄 삭제)이 없고, 머리 오른쪽 칸도 비어 있다 */
 export const CategoryProtectedGroupPanel: Story = {
   name: '카테고리 > 우측 > 기본 항목 상위',
   args: {

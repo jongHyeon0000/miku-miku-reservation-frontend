@@ -14,4 +14,7 @@ export interface FigurePickItem {
 
   /** 썸네일 주소. 없으면 이미지 아이콘 */
   thumbnailUrl?: string;
+
+  /** 기본 항목 '기타 › 기타'(기본 상위 안의 기본 하위)인지 */
+  isDefault: boolean;
 }

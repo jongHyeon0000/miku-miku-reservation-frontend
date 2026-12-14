@@ -25,10 +25,11 @@ const meta: Meta<typeof CategoryGroupItem> = {
     group: {
       id: 1,
       name: '샘플 그룹',
+      isDefault: false,
       children: [
-        { id: 11, name: '샘플 하위 1' },
-        { id: 12, name: '샘플 하위 2' },
-        { id: 13, name: '기타' },
+        { id: 11, name: '샘플 하위 1', isDefault: false },
+        { id: 12, name: '샘플 하위 2', isDefault: false },
+        { id: 13, name: '샘플 그룹 기타', isDefault: true },
       ],
     },
     selected: false,

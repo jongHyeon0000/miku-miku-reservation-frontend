@@ -15,7 +15,7 @@ const meta: Meta<typeof CategoryChildRow> = {
     onDelete: { name: '삭제 누르기', control: false },
   },
   args: {
-    item: { id: 11, name: '샘플 하위', description: '하위 설명 한 줄입니다' },
+    item: { id: 11, name: '샘플 하위', description: '하위 설명 한 줄입니다', isDefault: false },
     selectMode: false,
     checked: false,
     onToggle: () => undefined,
@@ -41,10 +41,10 @@ export const CategoryChildRowSelectMode: Story = {
   },
 }
 
-/** 서버가 막아 둔 '기타'. 버튼 대신 기본 항목 표시를 두고, 선택 모드에서도 체크할 수 없다 */
+/** 서버가 막아 둔 기본 항목(기타). 버튼 대신 기본 항목 표시를 두고, 선택 모드에서도 체크할 수 없다 */
 export const CategoryChildRowProtected: Story = {
   name: '카테고리 > 우측 > 기본 항목 줄',
   args: {
-    item: { id: 13, name: '기타' },
+    item: { id: 13, name: '샘플 그룹 기타', isDefault: true },
   },
 }

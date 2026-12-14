@@ -1,7 +1,6 @@
 import { Box, Tooltip } from '@mui/material';
 import type { ReactNode } from 'react';
 import CategoryChildRow from '@/app/category/common/component/CategoryChildRow';
-import { PROTECTED_CATEGORY_NAME } from '@/app/category/common/constant/categoryAxes';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import PageNumbers from '@/app/common/component/PageNumbers';
 import SelectBar from '@/app/common/component/SelectBar';
@@ -34,6 +33,9 @@ export interface CategoryPanelItem {
 
   /** 썸네일 주소 ('/uploads/...' 상대 경로). 없으면 필드가 빠져 있다 */
   thumbnailUrl?: string;
+
+  /** 서버가 삭제를 막아 둔 기본 항목(기타)인지 */
+  isDefault: boolean;
 }
 
 interface CategoryChildPanelProps {
@@ -46,7 +48,7 @@ interface CategoryChildPanelProps {
   /** 머리 오른쪽 칸. 선택 모드 여부를 받아 그린다. 없으면 비어 있다 */
   renderHeaderActions?: (selectMode: boolean) => ReactNode;
 
-  /** 아래 점선 칸(일괄 삭제)을 숨길지. 서버가 막아 둔 '기타' 상위일 때 켠다 */
+  /** 아래 점선 칸(일괄 삭제)을 숨길지. 서버가 막아 둔 기본 상위(기타)일 때 켠다 */
   locked?: boolean;
 
   /** 이번 페이지 하위 항목 */
@@ -91,8 +93,8 @@ const CategoryChildPanel = ({
 }: CategoryChildPanelProps) => {
   const showResult = useUiStore((state) => state.showResult);
 
-  /* 일괄 삭제로 고를 수 있는 하위. 서버가 막아 둔 '기타'는 뺀다 */
-  const selectableIds = childItems.filter((item) => item.name !== PROTECTED_CATEGORY_NAME).map((item) => item.id);
+  /* 일괄 삭제로 고를 수 있는 하위. 서버가 막아 둔 기본 항목(기타)은 뺀다 */
+  const selectableIds = childItems.filter((item) => !item.isDefault).map((item) => item.id);
   const selection = useSelection<'DELETE'>(selectableIds);
   const selectMode = selection.mode !== null;
 
