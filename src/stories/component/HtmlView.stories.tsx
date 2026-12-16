@@ -26,3 +26,15 @@ type Story = StoryObj<typeof HtmlView>
 export const DetailContent: Story = {
   name: '상품, 글 상세 > 본문 > 설명 HTML',
 }
+
+/** 빠른등록으로 들어온 설명이 상품 상세(FigureDetailDescription)에 보이는 모양. 글과 굵게, 가운데 이미지, 여러 열 이미지(그리드) */
+export const QuickRegisterContent: Story = {
+  name: '상품 상세 > 본문 > 빠른등록 설명 HTML',
+  args: {
+    html:
+      '<p><strong>* 공식 예약 마감일 : 2027년 1월 19일</strong></p>' +
+      '<p>* 배송 예정일 : 27년 6월 ~ 27년 7월</p>' +
+      '<img src="https://shop-phinf.pstatic.net/20261211_299/1796949832323Gdx27_JPEG/6854476451421518_300735920.jpg">' +
+      '<div data-type="image-strip" data-cols="2" style="grid-template-columns:repeat(2,1fr)"><img src="https://shop-phinf.pstatic.net/20261211_244/1796950607760BdNax_JPEG/101.jpg?type=w848"><img src="https://shop-phinf.pstatic.net/20261211_192/1796950607729rKjYC_JPEG/102.jpg?type=w848"></div>',
+  },
+}

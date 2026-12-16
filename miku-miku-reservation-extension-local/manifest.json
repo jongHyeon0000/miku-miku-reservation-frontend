@@ -14,7 +14,7 @@
     "http://localhost:5173/*"
   ],
   "background": {
-    "service_worker": "src/background.js"
+    "service_worker": "src/common/background.js"
   },
   "content_scripts": [
     {
@@ -23,7 +23,7 @@
         "https://brand.naver.com/*"
       ],
       "js": [
-        "src/page-reader.js"
+        "src/naver/page-reader.js"
       ],
       "world": "MAIN",
       "run_at": "document_idle"
@@ -34,10 +34,10 @@
         "https://brand.naver.com/*"
       ],
       "js": [
-        "src/toast.js",
-        "src/extract.js",
-        "src/button.js",
-        "src/content.js"
+        "src/common/toast.js",
+        "src/naver/extract.js",
+        "src/common/button.js",
+        "src/common/content.js"
       ],
       "run_at": "document_idle"
     },
@@ -46,7 +46,7 @@
         "http://localhost:5173/*"
       ],
       "js": [
-        "src/app-bridge.js"
+        "src/common/app-bridge.js"
       ],
       "run_at": "document_start"
     }
@@ -63,6 +63,8 @@
     }
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "unlimitedStorage",
+    "alarms"
   ]
 }

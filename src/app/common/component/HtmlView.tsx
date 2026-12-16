@@ -18,7 +18,10 @@ export default HtmlView;
 
 /** ───────── styles ───────── */
 
+/** 에디터(RichTextEditor)와 같은 모양: 이미지는 가운데, 여러 열 이미지(data-type="image-strip")는 그리드 */
 const Content = styled(Box)({
   wordBreak: 'break-word',
-  '& img': { display: 'block', maxWidth: '100%', height: 'auto' },
+  '& img': { display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' },
+  '& [data-type="image-strip"]': { display: 'grid' },
+  '& [data-type="image-strip"] img': { width: '100%' },
 });

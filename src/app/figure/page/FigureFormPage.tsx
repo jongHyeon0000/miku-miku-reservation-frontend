@@ -14,6 +14,7 @@ import FigureFormActions, { FIGURE_FORM_ID } from '@/app/figure/component/form/F
 import FigureFormDescription from '@/app/figure/component/form/FigureFormDescription';
 import FigureFormInfo from '@/app/figure/component/form/FigureFormInfo';
 import FigureFormSchedule from '@/app/figure/component/form/FigureFormSchedule';
+import FigureQuickRegister from '@/app/figure/quick/common/component/FigureQuickRegister';
 import type { FigureDetail } from '@/app/figure/interface/common/FigureDetail';
 import type { FigureFormOptions } from '@/app/figure/interface/form/FigureFormOptions';
 import type { FigureFormValues } from '@/app/figure/interface/form/FigureFormValues';
@@ -51,12 +52,16 @@ interface FigureFormContentProps {
 const FigureFormContent = ({ mode, figure, options, saving, onSubmit, onCancel }: FigureFormContentProps) => {
   const form = useForm<FigureFormValues>({ mode: 'onTouched', defaultValues: toFormValues(figure) });
   const [thumbnail, setThumbnail] = useState<ThumbnailChange>({ type: 'none' });
+  /* 입력칸(MUI 글자 칸의 이름표, 에디터)은 처음 값으로 그려지므로, 빠른등록이 값을 채우면 key 를 바꿔 채운 값으로 다시 그린다 */
+  const [quickKey, setQuickKey] = useState<number>(0);
 
   const handleValid = (values: FigureFormValues) => onSubmit(values, thumbnail);
 
+  const redrawFields = () => setQuickKey((prev) => prev + 1);
+
   return (
     <FormBody id={FIGURE_FORM_ID} noValidate onSubmit={form.handleSubmit(handleValid)}>
-      <SplitLayout>
+      <SplitLayout key={`fields-${quickKey}`}>
         <FigureFormInfo form={form} options={options} showStatus={mode === 'insert'} />
         <SideColumn>
           <MediaCard>
@@ -65,7 +70,10 @@ const FigureFormContent = ({ mode, figure, options, saving, onSubmit, onCancel }
           <FigureFormSchedule form={form} />
         </SideColumn>
       </SplitLayout>
-      <FigureFormDescription form={form} disabled={saving} />
+      {mode === 'insert' && (
+        <FigureQuickRegister form={form} options={options} onThumbnailChange={setThumbnail} onFilled={redrawFields} />
+      )}
+      <FigureFormDescription key={`description-${quickKey}`} form={form} disabled={saving} />
       <EndRow>
         <FigureFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
       </EndRow>

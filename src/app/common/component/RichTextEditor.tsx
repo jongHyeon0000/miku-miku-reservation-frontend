@@ -13,7 +13,7 @@ import TitleIcon from '@mui/icons-material/Title';
 import UndoIcon from '@mui/icons-material/Undo';
 import Image from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
-import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+import { EditorContent, mergeAttributes, Node, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { THUMBNAIL_ACCEPT } from '@/app/common/constant/thumbnailFile';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
@@ -45,6 +45,28 @@ const EditorImage = Image.extend({
         },
       };
     };
+  },
+});
+
+/** 여러 열로 나란히 놓인 이미지 묶음 (빠른등록으로 가져온 설명의 이미지 그리드). cols 칸으로 나눠 그린다 */
+const ImageStrip = Node.create({
+  name: 'imageStrip',
+  group: 'block',
+  content: 'image+',
+  addAttributes() {
+    return {
+      cols: {
+        default: 2,
+        parseHTML: (element) => Number(element.getAttribute('data-cols')),
+        renderHTML: (attributes) => ({ 'data-cols': attributes.cols, style: `grid-template-columns:repeat(${attributes.cols},1fr)` }),
+      },
+    };
+  },
+  parseHTML() {
+    return [{ tag: 'div[data-type="image-strip"]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['div', mergeAttributes({ 'data-type': 'image-strip' }, HTMLAttributes), 0];
   },
 });
 
@@ -90,6 +112,7 @@ const ToolButton = ({ label, active = false, disabled = false, onClick, children
 /**
  * 글 에디터(Tiptap). 위에 도구줄이 붙어 있고, 이미지는 버튼, 끌어다 놓기, 붙여넣기로 넣는다.
  * 이미지는 서버에 올려서 받은 주소로 들어가며 한 장씩 차례로 올린다.
+ * 이미지는 가운데에 놓는다. 도구줄에 없는 여러 열 이미지(그리드)는 빠른등록으로 가져온 설명을 담으려고 읽고 저장만 한다.
  */
 const RichTextEditor = ({ value, onChange, placeholder, disabled }: RichTextEditorProps) => {
   const showSnackbar = useUiStore((state) => state.showSnackbar);
@@ -101,6 +124,7 @@ const RichTextEditor = ({ value, onChange, placeholder, disabled }: RichTextEdit
     extensions: [
       StarterKit.configure({ link: false, underline: false }),
       EditorImage,
+      ImageStrip,
       Placeholder.configure({ placeholder: placeholder }),
     ],
     content: value,
@@ -292,7 +316,9 @@ const Content = styled(Box)(({ theme }) => ({
     outline: 'none',
     wordBreak: 'break-word',
   },
-  '& .tiptap img': { display: 'block', maxWidth: '100%', height: 'auto' },
+  '& .tiptap img': { display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' },
+  '& .tiptap [data-type="image-strip"]': { display: 'grid' },
+  '& .tiptap [data-type="image-strip"] img': { width: '100%' },
   '& .tiptap p.is-editor-empty:first-of-type::before': {
     content: 'attr(data-placeholder)',
     float: 'left',

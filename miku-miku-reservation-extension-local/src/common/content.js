@@ -1,25 +1,22 @@
 /**
- * 버튼을 누르면: 값 뽑기 → 이미지 받기(진행 표시) → background 로 보내 앱의 상품 등록 화면 열기 → 결과 알림.
- * 알림 문구는 확정 시안 그대로.
+ * 버튼을 누르면: 값 뽑기(사이트 폴더의 extractProduct) → 이미지 받기(진행 표시) → background 로 보내 앱의 상품 등록 화면 열기 → 결과 알림.
+ * 사이트를 모른다. 사이트 값은 extractProduct 가 돌려준 그대로 보낸다. 알림 문구는 확정 시안 그대로.
  */
+
+/** 실패 로그 머리 */
+const LOG_PREFIX = '[미쿠미쿠예약시스템]';
+
+/** 앱으로 보내는 값의 머리 */
+const PAYLOAD_KIND = 'MIKU_QUICK_REGISTER';
 
 /** 이미지를 동시에 받는 개수 */
 const IMAGE_CONCURRENCY = 4;
-
-/** 한국 시간과 UTC 의 차이(ms) */
-const KST_OFFSET = 9 * 60 * 60 * 1000;
 
 /** 알림이 떠 있는 시간(ms) */
 const TOAST_DONE_MS = 5000;
 const TOAST_FAIL_MS = 4000;
 
 let copying = false;
-
-/** UTC 날짜 글자 → 한국 시간 'YYYY-MM-DD HH:mm' (알림 표시용, JSON 에는 UTC 그대로 넣는다) */
-const toKstText = (utcText) => new Date(new Date(utcText).getTime() + KST_OFFSET).toISOString().slice(0, 16).replace('T', ' ');
-
-/** UTC 날짜 글자 → 한국 시간 'YYYY-MM' */
-const toKstMonth = (utcText) => toKstText(utcText).slice(0, 7);
 
 /** background 에 이미지 하나를 받아 달라고 한다 */
 const fetchImage = async (url) => {
@@ -53,17 +50,6 @@ const fetchImages = async (urls, onDone) => {
 
   await Promise.all(workers);
   return results;
-};
-
-/** 예약마감일, 배송예정월 알림 줄 */
-const toDateLine = (data) => {
-  if (!data.saleEndDate && !data.deliveryEndDate) {
-    return '<em>예약마감일, 배송예정월 없음 (재고 상품이라 비워 둠)</em>';
-  }
-
-  const saleEnd = data.saleEndDate ? '예약마감일 ' + toKstText(data.saleEndDate) : '<em>예약마감일 없음</em>';
-  const deliveryEnd = data.deliveryEndDate ? '배송예정월 ' + toKstMonth(data.deliveryEndDate) : '<em>배송예정월 없음</em>';
-  return saleEnd + ' · ' + deliveryEnd;
 };
 
 /** 이미지 알림 줄 */
@@ -123,8 +109,7 @@ const handleCopy = async () => {
 
     const payload = {
       kind: PAYLOAD_KIND,
-      version: PAYLOAD_VERSION,
-      source: PAYLOAD_SOURCE,
+      source: product.source,
       pageUrl: product.pageUrl,
       data: Object.assign({}, product.data, { thumbnail: images[0], images: images.slice(1) }),
     };
@@ -132,6 +117,7 @@ const handleCopy = async () => {
     const sent = await chrome.runtime.sendMessage({ type: 'SEND_TO_APP', payload: payload });
 
     if (!sent || !sent.ok) {
+      console.error(LOG_PREFIX, '앱으로 보내기 실패', sent ? sent.error : 'background 응답 없음');
       showReloadToast();
       return;
     }
@@ -142,14 +128,14 @@ const handleCopy = async () => {
       title: '미쿠미쿠예약시스템으로 이동했어요',
       lines: [
         '상품명, 가격, 판매처, 제조사, 구매 링크',
-        toDateLine(product.data),
+        product.dateLine,
         toImageLine(images.length, failed),
       ],
       progress: null,
       hideAfter: TOAST_DONE_MS,
     });
   } catch (e) {
-    console.error('[미쿠미쿠예약시스템]', e);
+    console.error(LOG_PREFIX, e);
     showReloadToast();
   } finally {
     copying = false;
