@@ -11,6 +11,7 @@ const meta: Meta<typeof EmptyView> = {
   /* 조작 패널(Controls)에 보이는 칸 이름 */
   argTypes: {
     message: { name: '문구' },
+    description: { name: '설명 줄' },
     /* 화면 조각(JSX)은 입력칸으로 바꿀 수 없어서 조작 칸을 끈다 */
     action: { name: '동작 칸', control: false },
   },
@@ -74,5 +75,15 @@ export const NotificationEmpty: Story = {
   name: '상단 메뉴 > 알림 팝오버 > 알림 없음',
   args: {
     message: '아직 받은 알림이 없어요.',
+  },
+}
+
+/** 빠른등록 후보 팝업(src/app/figure/quick/common/component/FigureQuickCandidateDialog.tsx)에서 그 축의 후보가 하나도 없을 때. 설명 줄과 템플릿 추가 요청 버튼(아직 동작 없음) */
+export const QuickRegisterNoCandidate: Story = {
+  name: '상품 등록 > 빠른등록 후보 팝업 > 후보 없음',
+  args: {
+    message: '현재 미쿠미쿠예약시스템에 등록된 장르·캐릭터가 없어요.',
+    description: '아래 버튼으로 요청하면 검토 후 템플릿에 반영할 수 있어요.',
+    action: <Button variant="outlined">템플릿 추가 요청하기</Button>,
   },
 }

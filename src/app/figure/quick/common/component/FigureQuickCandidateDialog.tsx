@@ -6,6 +6,7 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
+import EmptyView from '@/app/common/component/EmptyView';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { Pill, SelectableCard } from '@/app/common/style/CommonCard.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
@@ -118,7 +119,7 @@ const CandidateLine = ({ candidate, words, checked, onToggle }: CandidateLinePro
 
 /**
  * 빠른등록 후보 팝업. 템플릿 가져오기 확인 창과 같은 짜임(제목, 카드 세 칸, 상위별 패널)에 검색어(후보를 찾은 상품 값)와 체크하는 후보 줄을 둔다.
- * 제목은 고를 축 이름이다. 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
+ * 제목은 고를 축 이름이다. 후보가 없으면 목록 자리에 빈 상태와 템플릿 추가 요청 버튼(아직 동작 없음, 추후 관리자 요청)을 둔다. 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
  * 마지막 팝업이면 선택 버튼 이름이 "완료"다. 축 이름은 모두 받침 없이 끝나 조사를 "를", "는"으로 쓴다.
  */
 const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickCandidateDialogProps) => {
@@ -182,6 +183,14 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
               </Typography>
             </SelectableCard>
           </TripleGrid>
+
+          {candidates.length === 0 && (
+            <EmptyView
+              message={`현재 미쿠미쿠예약시스템에 등록된 ${axis.label}가 없어요.`}
+              description="아래 버튼으로 요청하면 검토 후 템플릿에 반영할 수 있어요."
+              action={<Button variant="outlined">템플릿 추가 요청하기</Button>}
+            />
+          )}
 
           {groups.map((group) => (
             <Panel key={group.groupName}>
