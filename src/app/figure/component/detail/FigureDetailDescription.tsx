@@ -20,7 +20,7 @@ const FigureDetailDescription = ({ figure }: { figure: FigureDetail }) => {
         {figure.description ? (
           <HtmlView html={figure.description} />
         ) : (
-          <Typography color="text.secondary">등록된 설명이 없어요</Typography>
+          <Typography color="text.secondary">등록된 설명이 없어요.</Typography>
         )}
       </Content>
 

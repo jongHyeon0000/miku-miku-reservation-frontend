@@ -43,7 +43,7 @@ const BudgetIntroResumeScene = ({ startDay, defaultBudget }: BudgetIntroResumeSc
         </motion.div>
         <motion.div variants={cardEnterVariants} initial="hidden" animate={animate} custom={1}>
           <SceneTitle variant="h3" component="h2" align="center">
-            예산 기능이 <Highlight>꺼져 있어요</Highlight>
+            예산 기능이 <Highlight>꺼져 있어요</Highlight>.
           </SceneTitle>
         </motion.div>
         <motion.div variants={cardEnterVariants} initial="hidden" animate={animate} custom={2}>

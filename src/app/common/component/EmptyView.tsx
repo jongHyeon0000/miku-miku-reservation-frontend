@@ -5,7 +5,7 @@ import { StateStack } from '@/app/common/style/CommonState.style';
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
 
 interface EmptyViewProps {
-  /** 보여 줄 문구 (예: "등록된 상품이 없어요") */
+  /** 보여 줄 문구 (예: "등록된 상품이 없어요.") */
   message: string;
 
   /** 문구 아래에 둘 동작 (예: 등록 버튼) */

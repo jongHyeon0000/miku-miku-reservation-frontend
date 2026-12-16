@@ -23,7 +23,7 @@ export interface QuickRegisterAxis {
 
 /** 분류 후보 한 건 (분류 선택 창의 한 건에 출처를 더한 것) */
 export interface QuickRegisterCandidate extends FigurePickItem {
-  /** 어디서 온 후보인지 (mine: 내 분류, template: 템플릿에만 있음) */
+  /** 어디서 온 후보인지 (mine: 이미 등록된 내 분류, template: 템플릿에만 있음) */
   source: 'mine' | 'template';
 
   /** 괄호 병기를 뺀 이름 전체가 상품 값에 그대로 들어 있어 미리 체크할지 */

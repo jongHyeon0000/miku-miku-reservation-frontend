@@ -45,7 +45,7 @@ const PostAuthorPopover = ({ userId, anchorEl, onClose }: PostAuthorPopoverProps
 
   const isOk = userProfile !== undefined && userProfile.code === API_CODE.OK;
   const profile = isOk ? userProfile.data : null;
-  const message = userProfile === undefined ? '프로필을 불러오지 못했어요' : userProfile.message;
+  const message = userProfile === undefined ? '프로필을 불러오지 못했어요.' : userProfile.message;
 
   return (
     <CommonProfilePopover

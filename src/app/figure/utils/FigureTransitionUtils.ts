@@ -28,7 +28,7 @@ const STATUS_ALERT = {
     cancelText: '취소',
   }),
   reservedNoDue: (deposit: string, paidAt: string) => ({
-    title: '잔금 기한이 비어 있어요',
+    title: '잔금 기한이 비어 있어요.',
     html:
       `예약금 ${deposit} · 결제일 ${paidAt} 로 예약완료 처리할게요.<br><br>` +
       '잔금 기한을 입력하지 않으면 이 상품은 <b>잔금 마감 알림이 뜨지 않아요.</b> ' +

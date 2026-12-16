@@ -50,7 +50,7 @@ const PopoverBody = ({ notificationList, onRetry, onOpen }: PopoverBodyProps) =>
   }
 
   if (notificationList.data.length === 0) {
-    return <EmptyView message="아직 받은 알림이 없어요" />;
+    return <EmptyView message="아직 받은 알림이 없어요." />;
   }
 
   return (

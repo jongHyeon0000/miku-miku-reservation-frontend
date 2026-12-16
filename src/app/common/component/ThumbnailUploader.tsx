@@ -294,7 +294,7 @@ const ThumbnailUploader = ({ currentUrl, value, onChange, disabled = false }: Th
     onChange(value.type === 'upload' ? { type: 'none' } : { type: 'delete' });
   };
 
-  const placeholderText = value.type === 'delete' ? '저장하면 이미지가 지워져요' : '이미지를 끌어다 놓거나 눌러서 선택';
+  const placeholderText = value.type === 'delete' ? '저장하면 이미지가 지워져요.' : '이미지를 끌어다 놓거나 눌러서 선택';
 
   return (
     <Wrapper>

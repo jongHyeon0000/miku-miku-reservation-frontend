@@ -14,7 +14,7 @@ const meta: Meta<typeof ErrorView> = {
     onRetry: { name: '다시 시도 눌렀을 때', control: false },
   },
   args: {
-    message: '서버에 연결할 수 없어요',
+    message: '서버에 연결할 수 없어요.',
   },
 }
 

@@ -14,7 +14,7 @@ const meta: Meta<typeof RichTextEditor> = {
   args: {
     value: '',
     onChange: () => undefined,
-    placeholder: '내용을 입력해 주세요',
+    placeholder: '내용을 입력해 주세요.',
     disabled: false,
   },
 }
@@ -30,7 +30,7 @@ type Story = StoryObj<typeof RichTextEditor>
 export const FigureFormEditorEmpty: Story = {
   name: '상품 폼 > 설명 구역 > 빈 편집기',
   args: {
-    placeholder: '상품 설명을 입력해 주세요',
+    placeholder: '상품 설명을 입력해 주세요.',
   },
 }
 
@@ -38,7 +38,7 @@ export const FigureFormEditorEmpty: Story = {
 export const FigureFormEditorFilled: Story = {
   name: '상품 폼 > 설명 구역 > 내용 있는 편집기',
   args: {
-    placeholder: '상품 설명을 입력해 주세요',
+    placeholder: '상품 설명을 입력해 주세요.',
     value: '<h2>상품 설명</h2><p>예약 구매한 <strong>샘플 상품</strong>입니다.</p><ul><li>첫째 항목</li><li>둘째 항목</li></ul>',
   },
 }
@@ -47,7 +47,7 @@ export const FigureFormEditorFilled: Story = {
 export const FigureFormEditorDisabled: Story = {
   name: '상품 폼 > 설명 구역 > 저장 중 편집기',
   args: {
-    placeholder: '상품 설명을 입력해 주세요',
+    placeholder: '상품 설명을 입력해 주세요.',
     value: '<p>저장 중에는 고칠 수 없는 내용입니다.</p>',
     disabled: true,
   },
@@ -60,6 +60,6 @@ export const FigureFormEditorDisabled: Story = {
 export const PostFormEditorEmpty: Story = {
   name: '커뮤니티 글 폼 > 내용 칸 > 빈 편집기',
   args: {
-    placeholder: '내용을 입력해 주세요',
+    placeholder: '내용을 입력해 주세요.',
   },
 }

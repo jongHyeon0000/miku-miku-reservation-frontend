@@ -236,7 +236,7 @@ const FigureListPage = () => {
 
           {figures.length === 0 && (
             <EmptyView
-              message="등록한 상품이 없어요"
+              message="등록한 상품이 없어요."
               action={
                 <Button variant="contained" onClick={() => navigate('/figures/new')}>
                   상품 등록
@@ -246,7 +246,7 @@ const FigureListPage = () => {
           )}
           {figures.length > 0 && shownFigures.length === 0 && (
             <EmptyView
-              message="조건에 맞는 상품이 없어요"
+              message="조건에 맞는 상품이 없어요."
               action={<Button onClick={resetFilters}>필터 초기화</Button>}
             />
           )}

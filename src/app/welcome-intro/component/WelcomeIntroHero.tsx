@@ -24,7 +24,7 @@ const WelcomeIntroHero = () => {
           <SceneTitle variant="h2" component="h1" align="center">
             여기저기 흩어진 장바구니,
             <br />
-            <Highlight>이제 한곳에서 관리해요</Highlight>
+            <Highlight>이제 한곳에서 관리해요.</Highlight>
           </SceneTitle>
         </motion.div>
         <motion.div variants={cardEnterVariants} initial="hidden" animate={animate} custom={1}>

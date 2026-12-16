@@ -16,7 +16,7 @@ const meta: Meta<typeof LoadingOverlay> = {
   },
   render: (args) => (
     <>
-      <Typography color="text.secondary">조작 패널에서 표시 여부를 켜면 화면 전체를 덮는 로딩 표시가 나타나요</Typography>
+      <Typography color="text.secondary">조작 패널에서 표시 여부를 켜면 화면 전체를 덮는 로딩 표시가 나타나요.</Typography>
       <LoadingOverlay open={args.open} />
     </>
   ),

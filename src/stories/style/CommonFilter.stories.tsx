@@ -68,7 +68,7 @@ export const FigureFilterColumns: Story = {
 /** 검색 줄(common/component/CommonSearchBar.tsx)의 검색어 칸. 커뮤니티 목록과 템플릿 창이 같이 쓴다. 누르고 있으면 금색 테두리 */
 export const SearchBarSearchInput: Story = {
   name: '커뮤니티 목록, 템플릿 창 > 검색 줄 > 검색어 칸',
-  render: () => <FilterSearchInput placeholder="검색어를 입력하세요" endAdornment={<SearchIcon />} />,
+  render: () => <FilterSearchInput placeholder="검색어를 입력하세요." endAdornment={<SearchIcon />} />,
 }
 
 /** 템플릿 가져오기 창에서 검색된 항목 칩에 마우스를 올리면 뜨는 목록 카드(category/template/component/TemplateFoundItems.tsx). 카드와 항목 줄 바탕만 보인다 */

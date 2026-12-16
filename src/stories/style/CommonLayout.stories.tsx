@@ -209,15 +209,15 @@ export const BudgetIntroKeyPoints: Story = {
     <TripleGrid>
       <ColumnCard>
         <Typography variant="h6" color="primary">내 기간으로</Typography>
-        <Typography variant="body2" color="text.secondary">월급날 같은 시작일부터 한 달 기간이 자동으로 이어져요</Typography>
+        <Typography variant="body2" color="text.secondary">월급날 같은 시작일부터 한 달 기간이 자동으로 이어져요.</Typography>
       </ColumnCard>
       <ColumnCard>
         <Typography variant="h6" color="primary">남은 돈 한눈에</Typography>
-        <Typography variant="body2" color="text.secondary">기본 예산, 보너스와 경조사, 지출을 합쳐 남은 돈을 보여 줘요</Typography>
+        <Typography variant="body2" color="text.secondary">기본 예산, 보너스와 경조사, 지출을 합쳐 남은 돈을 보여 줘요.</Typography>
       </ColumnCard>
       <ColumnCard>
         <Typography variant="h6" color="primary">상품과 자동 연동</Typography>
-        <Typography variant="body2" color="text.secondary">구매완료로 바꾸면 지출에 잡히고, 예산을 넘으면 미리 알려 줘요</Typography>
+        <Typography variant="body2" color="text.secondary">구매완료로 바꾸면 지출에 잡히고, 예산을 넘으면 미리 알려 줘요.</Typography>
       </ColumnCard>
     </TripleGrid>
   ),

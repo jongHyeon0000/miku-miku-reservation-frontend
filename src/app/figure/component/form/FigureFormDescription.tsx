@@ -25,7 +25,7 @@ const FigureFormDescription = ({ form, disabled }: FigureFormDescriptionProps) =
         name="description"
         control={form.control}
         render={({ field }) => (
-          <RichTextEditor value={field.value} onChange={field.onChange} placeholder="상품 설명을 입력해 주세요" disabled={disabled} />
+          <RichTextEditor value={field.value} onChange={field.onChange} placeholder="상품 설명을 입력해 주세요." disabled={disabled} />
         )}
       />
     </ColumnCard>

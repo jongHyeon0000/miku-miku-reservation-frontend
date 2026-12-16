@@ -15,7 +15,7 @@ const meta: Meta<typeof EmptyView> = {
     action: { name: '동작 칸', control: false },
   },
   args: {
-    message: '등록된 항목이 없어요',
+    message: '등록된 항목이 없어요.',
   },
 }
 
@@ -27,7 +27,7 @@ type Story = StoryObj<typeof EmptyView>
 export const FigureListEmpty: Story = {
   name: '상품 목록 > 본문 > 등록한 상품 없음',
   args: {
-    message: '등록한 상품이 없어요',
+    message: '등록한 상품이 없어요.',
     action: (
       <Button variant="contained" onClick={handleNoop}>
         상품 등록
@@ -40,7 +40,7 @@ export const FigureListEmpty: Story = {
 export const FigureListNoMatch: Story = {
   name: '상품 목록 > 본문 > 조건에 맞는 상품 없음',
   args: {
-    message: '조건에 맞는 상품이 없어요',
+    message: '조건에 맞는 상품이 없어요.',
     action: <Button onClick={handleNoop}>필터 초기화</Button>,
   },
 }
@@ -49,7 +49,7 @@ export const FigureListNoMatch: Story = {
 export const CommunityListEmpty: Story = {
   name: '커뮤니티 목록 > 본문 > 글 없음',
   args: {
-    message: '아직 글이 없어요',
+    message: '아직 글이 없어요.',
   },
 }
 
@@ -57,7 +57,7 @@ export const CommunityListEmpty: Story = {
 export const CommunitySearchEmpty: Story = {
   name: '커뮤니티 목록 > 본문 > 검색 결과 없음',
   args: {
-    message: '검색 결과가 없어요',
+    message: '검색 결과가 없어요.',
   },
 }
 
@@ -65,7 +65,7 @@ export const CommunitySearchEmpty: Story = {
 export const MessageOnly: Story = {
   name: '글 상세 > 댓글 > 댓글 없음',
   args: {
-    message: '아직 댓글이 없어요',
+    message: '아직 댓글이 없어요.',
   },
 }
 
@@ -73,6 +73,6 @@ export const MessageOnly: Story = {
 export const NotificationEmpty: Story = {
   name: '상단 메뉴 > 알림 팝오버 > 알림 없음',
   args: {
-    message: '아직 받은 알림이 없어요',
+    message: '아직 받은 알림이 없어요.',
   },
 }

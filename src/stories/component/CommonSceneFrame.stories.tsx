@@ -33,7 +33,7 @@ export const WelcomeIntroPageFrame: Story = {
             <SceneInner wide>
               <SceneEyebrow variant="mono">00 · 시작</SceneEyebrow>
               <SceneTitle variant="h3" component="h2">
-                내 피규어를 <Highlight>한 곳에서</Highlight> 관리해요
+                내 피규어를 <Highlight>한 곳에서</Highlight> 관리해요.
               </SceneTitle>
               <SceneDesc>휠이나 방향키, 오른쪽 점으로 다음 장면을 볼 수 있어요.</SceneDesc>
             </SceneInner>
@@ -47,7 +47,7 @@ export const WelcomeIntroPageFrame: Story = {
             <SceneInner wide>
               <SceneEyebrow variant="mono">01 · 분류</SceneEyebrow>
               <SceneTitle variant="h3" component="h2">
-                <Highlight>카테고리는 직접</Highlight> 만들어요
+                <Highlight>카테고리는 직접</Highlight> 만들어요.
               </SceneTitle>
             </SceneInner>
           </Scene>
@@ -95,7 +95,7 @@ export const BudgetIntroFrame: Story = {
             <SceneInner wide>
               <SceneEyebrow variant="mono">01 · 지출</SceneEyebrow>
               <SceneTitle variant="h3" component="h2">
-                결제한 상품이 <Highlight>자동으로</Highlight> 쌓여요
+                결제한 상품이 <Highlight>자동으로</Highlight> 쌓여요.
               </SceneTitle>
             </SceneInner>
           </Scene>

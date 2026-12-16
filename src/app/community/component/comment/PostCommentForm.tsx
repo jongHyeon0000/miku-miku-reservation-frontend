@@ -194,7 +194,7 @@ const PostCommentForm = ({ postId, replyTarget, editTarget, hasReplies = false, 
                 fullWidth
                 autoFocus={isReply || isEdit}
                 disabled={busy}
-                placeholder={isReply ? '답글을 입력해 주세요' : '댓글을 입력해 주세요'}
+                placeholder={isReply ? '답글을 입력해 주세요.' : '댓글을 입력해 주세요.'}
                 onKeyDown={handleKeyDown}
                 inputRef={register('content', { validate: validatePostComment }).ref}
                 {...register('content', { validate: validatePostComment })}

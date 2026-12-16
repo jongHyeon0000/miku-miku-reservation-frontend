@@ -24,7 +24,7 @@ export const EmptyState: Story = {
       <StateIcon>
         <InboxOutlinedIcon fontSize="inherit" />
       </StateIcon>
-      <Typography color="text.secondary">등록된 상품이 없어요</Typography>
+      <Typography color="text.secondary">등록된 상품이 없어요.</Typography>
     </StateStack>
   ),
 }

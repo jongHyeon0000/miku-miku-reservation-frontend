@@ -27,12 +27,12 @@ const UserPostList = ({ user }: { user: UserProfile }) => {
   }
 
   if (userPostList === undefined || userPostList.code !== API_CODE.OK || userPostList.data === null) {
-    const message = userPostList === undefined ? '글을 불러오지 못했어요' : userPostList.message;
+    const message = userPostList === undefined ? '글을 불러오지 못했어요.' : userPostList.message;
     return <ErrorView message={message} onRetry={fetchReadUserPostList} />;
   }
 
   if (userPostList.data.length === 0) {
-    return <EmptyView message="작성한 글이 없어요" />;
+    return <EmptyView message="작성한 글이 없어요." />;
   }
 
   const items = userPostList.data.map((post) => ({

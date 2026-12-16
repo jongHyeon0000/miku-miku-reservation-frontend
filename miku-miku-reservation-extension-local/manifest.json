@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "미쿠미쿠예약시스템",
-  "version": "0.1.0",
-  "description": "네이버 스마트스토어와 브랜드스토어의 상품 정보를 미쿠미쿠예약시스템(로컬 localhost:5173) 상품 등록으로 보냅니다.",
+  "name": "[LOCAL ONLY] 미쿠미쿠예약시스템",
+  "version": "1.0.0",
+  "description": "네이버 스마트스토어와 브랜드스토어의 상품 정보를 미쿠미쿠예약시스템(localhost:5173) 상품 등록으로 전달합니다.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",

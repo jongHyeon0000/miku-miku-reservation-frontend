@@ -4,7 +4,7 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Chrome Extension](https://img.shields.io/badge/Chrome%20Extension-MV3-4285F4?logo=googlechrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-0.1.0-e8b654)
+![Version](https://img.shields.io/badge/version-1.0.0-e8b654)
 
 - 연동 대상: 로컬 개발 서버 `http://localhost:5173`
 - 운영용 확장 프로그램: [miku-miku-reservation-extension](https://github.com/jongHyeon0000/miku-miku-reservation-extension)
@@ -37,7 +37,7 @@ Chrome 웹 스토어에 등록하지 않은 확장 프로그램이므로 압축�
 2. 우측 상단 **개발자 모드** 활성화
 3. 좌측 상단 **압축해제된 확장 프로그램을 로드합니다** 클릭
 4. `manifest.json`이 있는 폴더(이 폴더) 선택
-5. 확장 프로그램 목록에 **미쿠미쿠예약시스템**이 표시되면 설치 완료
+5. 확장 프로그램 목록에 **[LOCAL ONLY] 미쿠미쿠예약시스템**이 표시되면 설치 완료
 6. (선택) 주소창 우측 확장 프로그램 아이콘에서 고정
 
 ### 설치 확인
@@ -243,14 +243,14 @@ miku-miku-reservation-extension-local
 
 | 변경 내용 | 버전 | 예 |
 |---|---|---|
-| 지원 사이트 추가, 전달 데이터 형식 변경 | Minor | `0.1.0` → `0.2.0` |
-| 버그 수정, 문구 수정 | Patch | `0.1.0` → `0.1.1` |
+| 지원 사이트 추가, 전달 데이터 형식 변경 | Minor | `1.0.0` → `1.1.0` |
+| 버그 수정, 문구 수정 | Patch | `1.0.0` → `1.0.1` |
 
 전달 데이터 형식이 바뀌면 같은 형식을 처리하는 앱을 먼저 배포한다.
 
 ### 릴리스 설치
 
-1. 저장소 **Releases**에서 최신 버전의 `miku-miku-reservation-extension-v{version}.zip` 다운로드
+1. [Releases](https://github.com/jongHyeon0000/miku-miku-reservation-extension/releases/latest)에서 최신 버전의 `miku-miku-reservation-extension-v{version}.zip` 다운로드
 2. 압축 해제 후 [설치 방법](#설치-방법) 4번에서 해당 폴더 선택
 3. 기존 설치가 있으면 [업데이트](#업데이트) 절차 진행
 
@@ -260,13 +260,13 @@ miku-miku-reservation-extension-local
 2. 확장 프로그램 파일만 압축 (`doc`, `README.md` 제외)
 
    ```bash
-   zip -r miku-miku-reservation-extension-v0.1.0.zip manifest.json icons src
+   zip -r miku-miku-reservation-extension-v1.0.0.zip manifest.json icons src
    ```
 
 3. 태그 생성 및 릴리스 등록
 
    ```bash
-   gh release create v0.1.0 miku-miku-reservation-extension-v0.1.0.zip --title "v0.1.0" --notes "변경 내용"
+   gh release create v1.0.0 miku-miku-reservation-extension-v1.0.0.zip --title "v1.0.0" --notes "변경 내용"
    ```
 
 ## 문제 해결

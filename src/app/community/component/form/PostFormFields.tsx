@@ -39,7 +39,7 @@ const PostFormFields = ({ form, disabled }: PostFormFieldsProps) => {
         rules={{ validate: validatePostContent }}
         render={({ field, fieldState }) => (
           <>
-            <RichTextEditor value={field.value} onChange={field.onChange} placeholder="내용을 입력해 주세요" disabled={disabled} />
+            <RichTextEditor value={field.value} onChange={field.onChange} placeholder="내용을 입력해 주세요." disabled={disabled} />
             {fieldState.error && <FormHelperText error>{fieldState.error.message}</FormHelperText>}
           </>
         )}

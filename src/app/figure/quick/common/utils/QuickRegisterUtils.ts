@@ -120,31 +120,20 @@ const toIds = (candidates: QuickRegisterCandidate[] = []): number[] => candidate
 const toFirstId = (candidates: QuickRegisterCandidate[] = []): number | null => (candidates.length > 0 ? candidates[0].id : null);
 
 /**
- * 축마다 후보를 찾아, 바로 정할 축(후보 없음 → 기타, 내 분류 하나뿐 → 그것)과 팝업으로 물을 축을 나눈다.
+ * 축마다 후보를 찾아 축 순서대로 물을 팝업을 만든다 (후보가 없는 축도 묻고, 건너뛰면 기타).
  * templateGroups: 축 순서대로 그 종류의 아직 내 목록에 없는 템플릿 항목
  */
-export const planQuickRegister = (product: QuickRegisterProduct, options: FigureFormOptions, templateGroups: TemplateImportGroup[][]) => {
-  const picks: QuickRegisterPicks = {};
-  const questions: QuickRegisterQuestion[] = [];
-
-  QUICK_REGISTER_AXES.forEach((axis, index) => {
+export const planQuickRegister = (
+  product: QuickRegisterProduct,
+  options: FigureFormOptions,
+  templateGroups: TemplateImportGroup[][],
+): QuickRegisterQuestion[] => {
+  return QUICK_REGISTER_AXES.map((axis, index) => {
     const sourceText = toAxisSourceText(axis.key, product);
     const candidates = findCandidates(sourceText, toPickItems(options[axis.optionsKey]), templateGroups[index]);
 
-    if (candidates.length === 0) {
-      picks[axis.key] = toEtcPicks(options, axis);
-      return;
-    }
-
-    if (candidates.length === 1 && candidates[0].source === 'mine') {
-      picks[axis.key] = candidates;
-      return;
-    }
-
-    questions.push({ axis: axis, candidates: candidates, sourceText: sourceText });
+    return { axis: axis, candidates: candidates, sourceText: sourceText };
   });
-
-  return { picks, questions };
 };
 
 /** 고른 분류 중 템플릿 항목을 import-items 요청 모양으로 (템플릿 항목이 없는 축은 뺀다) */

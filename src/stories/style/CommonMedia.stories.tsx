@@ -86,7 +86,7 @@ export const EmptyState: Story = {
       <StateIcon>
         <InboxOutlinedIcon fontSize="inherit" />
       </StateIcon>
-      <Typography color="text.secondary">등록된 항목이 없어요</Typography>
+      <Typography color="text.secondary">등록된 항목이 없어요.</Typography>
     </StateStack>
   ),
 }
@@ -99,7 +99,7 @@ export const ErrorState: Story = {
       <StateIcon>
         <ErrorOutlinedIcon fontSize="inherit" color="error" />
       </StateIcon>
-      <Typography color="text.secondary">불러오지 못했어요</Typography>
+      <Typography color="text.secondary">불러오지 못했어요.</Typography>
     </StateStack>
   ),
 }

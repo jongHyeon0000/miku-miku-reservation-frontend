@@ -33,7 +33,7 @@ export const IntroCategoryText: Story = {
       <>
         어떤 종류의 상품도 자유롭게,
         <br />
-        <Highlight>카테고리는 직접</Highlight> 만들어요
+        <Highlight>카테고리는 직접</Highlight> 만들어요.
       </>
     ),
     children: (

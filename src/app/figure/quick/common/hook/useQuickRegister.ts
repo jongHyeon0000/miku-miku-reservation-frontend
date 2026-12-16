@@ -47,16 +47,9 @@ const useQuickRegister = ({ options, onFinish }: UseQuickRegisterParams) => {
         console.error('[빠른등록] 템플릿 미리보기 읽기 실패', QUICK_REGISTER_AXES[index].templateType, res.code, res.message);
         return [];
       });
-      const planned = planQuickRegister(received, options, templateGroups);
-
-      if (planned.questions.length === 0) {
-        onFinish(received, planned.picks);
-        return;
-      }
-
       setProduct(received);
-      setPicks(planned.picks);
-      setQuestions(planned.questions);
+      setPicks({});
+      setQuestions(planQuickRegister(received, options, templateGroups));
     };
 
     plan();

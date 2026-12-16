@@ -23,14 +23,14 @@ const UserCommentList = ({ userId }: { userId: number }) => {
   }
 
   if (userCommentList === undefined || userCommentList.code !== API_CODE.OK || userCommentList.data === null) {
-    const message = userCommentList === undefined ? '댓글을 불러오지 못했어요' : userCommentList.message;
+    const message = userCommentList === undefined ? '댓글을 불러오지 못했어요.' : userCommentList.message;
     return <ErrorView message={message} onRetry={fetchReadUserCommentList} />;
   }
 
   const comments = userCommentList.data;
 
   if (comments.length === 0) {
-    return <EmptyView message="작성한 댓글이 없어요" />;
+    return <EmptyView message="작성한 댓글이 없어요." />;
   }
 
   /* 댓글 줄은 글 번호가 아니라 댓글 번호로 가르고, 눌렀을 때 글로 가려고 글 번호를 찾아 쓴다. 이미지만 올린 댓글은 내용이 없어서 안내 글자를 흐리게 보여 준다 */
@@ -38,7 +38,7 @@ const UserCommentList = ({ userId }: { userId: number }) => {
     id: comment.postCommentId,
     main:
       comment.content === undefined ? (
-        <ClampText color="text.secondary">이미지만 있는 댓글이에요</ClampText>
+        <ClampText color="text.secondary">이미지만 있는 댓글이에요.</ClampText>
       ) : (
         <ClampText>{comment.content}</ClampText>
       ),

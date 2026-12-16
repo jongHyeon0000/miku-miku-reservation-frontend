@@ -29,7 +29,7 @@ const BudgetIntroHeroScene = () => {
           <SceneTitle variant="h3" component="h1" align="center">
             취미에 쓸 돈,
             <br />
-            <Highlight>한 달 예산</Highlight>을 정해 보세요
+            <Highlight>한 달 예산</Highlight>을 정해 보세요.
           </SceneTitle>
         </motion.div>
         <motion.div variants={cardEnterVariants} initial="hidden" animate={animate} custom={2}>
@@ -46,7 +46,7 @@ const BudgetIntroHeroScene = () => {
                 마음대로 설정하는 기간
               </SectionTitle>
               <LabelText>
-                <Typography variant="body2">시작일을 기준으로 한 달 기간이 자동으로 이어져요</Typography>
+                <Typography variant="body2">시작일을 기준으로 한 달 기간이 자동으로 이어져요.</Typography>
               </LabelText>
             </ColumnCard>
             <ColumnCard>
@@ -62,7 +62,7 @@ const BudgetIntroHeroScene = () => {
                 예약할 상품과 자동 연동
               </SectionTitle>
               <LabelText>
-                <Typography variant="body2">구매완료로 바꾸면 그 즉시 지출에 잡히고, 과소비 각이 나오면 미리 알려 줘요</Typography>
+                <Typography variant="body2">구매완료로 바꾸면 그 즉시 지출에 잡히고, 과소비 각이 나오면 미리 알려 줘요.</Typography>
               </LabelText>
             </ColumnCard>
           </TripleGrid>

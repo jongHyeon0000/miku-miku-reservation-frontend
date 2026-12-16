@@ -55,12 +55,12 @@ const PostListPage = () => {
   };
 
   /* 글이 하나도 없을 때의 문구. 글 쓰기 버튼은 아래 오른쪽에 따로 있다 */
-  let emptyMessage = '아직 글이 없어요';
+  let emptyMessage = '아직 글이 없어요.';
 
   if (searching) {
-    emptyMessage = '검색 결과가 없어요';
+    emptyMessage = '검색 결과가 없어요.';
   } else if (authorFiltered) {
-    emptyMessage = '작성한 글이 없어요';
+    emptyMessage = '작성한 글이 없어요.';
   }
 
   return (

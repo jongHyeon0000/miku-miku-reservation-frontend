@@ -56,7 +56,7 @@ const toCommentLine = (comment: NotificationComment): NotificationTextPart[] => 
     return [plain(COMMENT_HIDDEN_TEXT[comment.commentStatus])];
   }
 
-  const senderParts = [bold(comment.senderName), plain('님이 답글을 남겼어요')];
+  const senderParts = [bold(comment.senderName), plain('님이 답글을 남겼어요.')];
 
   /* 이미지만 있는 답글은 내용이 없어서 따옴표 부분을 빼고 문장을 끝낸다 */
   if (comment.content === undefined) {

@@ -90,7 +90,7 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
 
           {pageItems.length === 0 ? (
             <EmptyText color="text.secondary">
-              검색 결과가 없어요
+              검색 결과가 없어요.
             </EmptyText>
           ) : (
             <Cards>

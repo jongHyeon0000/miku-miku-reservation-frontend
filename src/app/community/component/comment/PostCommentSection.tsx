@@ -102,7 +102,7 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
         </Row>
       </Typography>
 
-      {postCommentList.data.length === 0 && <EmptyView message="아직 댓글이 없어요" />}
+      {postCommentList.data.length === 0 && <EmptyView message="아직 댓글이 없어요." />}
       {postCommentList.data.length > 0 && (
         <CommentStack>
           {postCommentList.data.map((comment) => (

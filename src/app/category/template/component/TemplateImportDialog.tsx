@@ -146,7 +146,7 @@ const TemplateImportDialog = ({ onClose }: { onClose: () => void }) => {
             <ErrorView message={templateList.message} onRetry={fetchReadTemplateList} />
           )}
           {templateList?.code === API_CODE.OK && templates.length === 0 && (
-            <EmptyView message={searching ? '검색 결과가 없어요' : '가져올 수 있는 템플릿이 없어요'} />
+            <EmptyView message={searching ? '검색 결과가 없어요.' : '가져올 수 있는 템플릿이 없어요.'} />
           )}
           {templates.length > 0 && (
             <Panel>

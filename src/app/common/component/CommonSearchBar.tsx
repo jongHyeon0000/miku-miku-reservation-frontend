@@ -42,7 +42,7 @@ const CommonSearchBar = ({ options, value, onSearch, onReset }: CommonSearchBarP
         render={({ field }) => <CommonFlatFilter options={options} value={field.value} onChange={(next) => field.onChange(next)} />}
       />
       <FilterSearchInput
-        placeholder="검색어를 입력하세요"
+        placeholder="검색어를 입력하세요."
         endAdornment={<SearchIcon />}
         inputRef={register('keyword').ref}
         {...register('keyword')}

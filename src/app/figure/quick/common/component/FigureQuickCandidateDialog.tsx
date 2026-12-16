@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Box, Button, ButtonBase, Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';
 import CheckBoxIcon from '@mui/icons-material/CheckBox';
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
+import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
@@ -42,7 +44,7 @@ interface CandidateLineProps {
   onToggle: () => void;
 }
 
-/** 목록에 보여 줄 후보 (all: 전체, mine: 내 분류, template: 템플릿) */
+/** 목록에 보여 줄 후보 (all: 전체, mine: 등록됨, template: 템플릿) */
 type CandidateView = 'all' | QuickRegisterCandidate['source'];
 
 /** 상위 이름별 후보 묶음 */
@@ -85,7 +87,7 @@ const HighlightedText = ({ text, words }: { text: string; words: string[] }) => 
   );
 };
 
-/** 후보 한 줄. 줄 전체가 체크칸이라 어디를 눌러도 체크되고, 이름 아래에 상위 이름, 오른쪽에 출처 꼬리표 */
+/** 후보 한 줄. 줄 전체가 체크칸이라 어디를 눌러도 체크되고, 이름 아래에 상위 이름, 오른쪽에 출처 꼬리표(등록됨, 템플릿에서 즉시 추가) */
 const CandidateLine = ({ candidate, words, checked, onToggle }: CandidateLineProps) => {
   return (
     <LineButton role="checkbox" aria-checked={checked} aria-label={`${candidate.name} 선택`} onClick={onToggle}>
@@ -99,15 +101,25 @@ const CandidateLine = ({ candidate, words, checked, onToggle }: CandidateLinePro
         </BoldText>
         <LabelText>{candidate.groupName}</LabelText>
       </LineText>
-      <SourceTag source={candidate.source}>{candidate.source === 'mine' ? '내 분류' : '템플릿'}</SourceTag>
+      {candidate.source === 'mine' ? (
+        <SourceTag source="mine">
+          <CheckCircleOutlineIcon fontSize="inherit" />
+          등록됨
+        </SourceTag>
+      ) : (
+        <SourceTag source="template">
+          <AddCircleOutlineIcon fontSize="inherit" />
+          템플릿에서 즉시 추가
+        </SourceTag>
+      )}
     </LineButton>
   );
 };
 
 /**
- * 빠른등록 후보 팝업. 템플릿 가져오기 확인 창과 같은 짜임(제목, 카드 세 칸, 상위별 패널)에, 검색한 상품명과 체크하는 후보 줄을 둔다.
- * 후보가 하나면 제목에 그 이름, 여럿이면 상품 값에서 걸린 낱말을 쓴다. 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
- * 마지막 팝업이면 가져오기 버튼 이름이 "완료"다.
+ * 빠른등록 후보 팝업. 템플릿 가져오기 확인 창과 같은 짜임(제목, 카드 세 칸, 상위별 패널)에 검색어(후보를 찾은 상품 값)와 체크하는 후보 줄을 둔다.
+ * 제목은 고를 축 이름이다. 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
+ * 마지막 팝업이면 선택 버튼 이름이 "완료"다. 축 이름은 모두 받침 없이 끝나 조사를 "를", "는"으로 쓴다.
  */
 const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickCandidateDialogProps) => {
   const { axis, candidates, sourceText } = question;
@@ -120,7 +132,6 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
 
   const mineCount = candidates.filter((candidate) => candidate.source === 'mine').length;
   const templateCount = candidates.length - mineCount;
-  const titleName = candidates.length === 1 ? candidates[0].name : words.join(', ');
   const groups = toCandidateGroups(candidates, view);
 
   const toggle = (id: number) => {
@@ -141,13 +152,13 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
     <Dialog open onClose={() => answer('cancel')} fullWidth maxWidth="md">
       <DialogTitle>
         <Typography variant="h5" component="span">
-          '<TitleName>{titleName}</TitleName>' 을(를) 가져올까요?
+          <TitleName>{axis.label}</TitleName>를 골라 주세요.
         </Typography>
       </DialogTitle>
       <DialogContent>
         <DialogFieldStack>
           <SourceBox>
-            <LabelText>검색한 상품명</LabelText>
+            <LabelText>검색어</LabelText>
             <Typography variant="body2">
               <HighlightedText text={sourceText} words={words} />
             </Typography>
@@ -159,8 +170,10 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
               <Typography variant="h5">{candidates.length}개</Typography>
             </SelectableCard>
             <SelectableCard selected={view === 'mine'} disabled={mineCount === 0} onClick={() => setView('mine')}>
-              <LabelText>내 분류</LabelText>
-              <Typography variant="h5">{mineCount}개</Typography>
+              <LabelText>등록됨</LabelText>
+              <Typography variant="h5" color="success">
+                {mineCount}개
+              </Typography>
             </SelectableCard>
             <SelectableCard selected={view === 'template'} disabled={templateCount === 0} onClick={() => setView('template')}>
               <LabelText>템플릿</LabelText>
@@ -191,14 +204,14 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
         </DialogFieldStack>
       </DialogContent>
       <SpreadActions>
-        <LabelText>건너뛰기를 누르면 {axis.label}은(는) 기타로 넣어요</LabelText>
+        <LabelText>건너뛰면 {axis.label}는 '기타'로 들어가요.</LabelText>
         <Row>
           <TonalButton onClick={() => answer('cancel')}>취소</TonalButton>
           <Button variant="outlined" color="inherit" onClick={() => answer('skip')}>
             건너뛰기
           </Button>
           <Button variant="contained" disabled={checkedIds.length === 0} onClick={() => answer('import')}>
-            {isLast ? '완료' : '가져오기'}
+            {isLast ? '완료' : '선택'}
             {checkedIds.length > 0 && ` (${checkedIds.length})`}
           </Button>
         </Row>
@@ -246,13 +259,14 @@ const LineText = styled(Box)({
   minWidth: 0,
 });
 
-/** 출처 꼬리표 (테두리 없는 옅은 면). 내 분류는 초록, 템플릿은 금색 */
+/** 출처 꼬리표 (테두리 없는 옅은 면, 아이콘 + 글자). 등록됨은 초록, 템플릿에서 즉시 추가는 금색 */
 const SourceTag = styled(Pill, { shouldForwardProp: (prop) => prop !== 'source' })<{ source: QuickRegisterCandidate['source'] }>(
   ({ theme, source }) => {
     const color = source === 'mine' ? theme.palette.success.main : theme.palette.primary.main;
 
     return {
       flexShrink: 0,
+      gap: theme.spacing(0.5),
       padding: theme.spacing(0.25, 1),
       fontSize: '0.75rem',
       color: color,

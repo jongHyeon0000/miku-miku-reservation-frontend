@@ -44,7 +44,7 @@ const UserProfilePage = () => {
   }
 
   if (userProfile === undefined || userProfile.code !== API_CODE.OK || userProfile.data === null) {
-    const message = userProfile === undefined ? '프로필을 불러오지 못했어요' : userProfile.message;
+    const message = userProfile === undefined ? '프로필을 불러오지 못했어요.' : userProfile.message;
     return (
       <PageContainer>
         <ErrorView message={message} onRetry={fetchReadUserProfile} />

@@ -41,7 +41,7 @@ export const IntroTwoColumnScene: Story = {
         <SceneText>
           <SceneEyebrow variant="mono">01 · 분류</SceneEyebrow>
           <SceneTitle variant="h3" component="h2">
-            분류를 <Highlight>내 방식대로</Highlight> 정리해요
+            분류를 <Highlight>내 방식대로</Highlight> 정리해요.
           </SceneTitle>
           <SceneDesc>판매처, 종류, 시리즈를 따로 관리할 수 있어요.</SceneDesc>
           <SceneDesc>
@@ -51,7 +51,7 @@ export const IntroTwoColumnScene: Story = {
         <SceneDemo>
           <FieldStack>
             <Typography variant="h6">샘플 데모 영역</Typography>
-            <TonalButton size="small">눌러 볼 수 없어요</TonalButton>
+            <TonalButton size="small">눌러 볼 수 없어요.</TonalButton>
           </FieldStack>
         </SceneDemo>
       </SceneInner>
@@ -68,7 +68,7 @@ export const IntroWideScene: Story = {
         <SceneText>
           <SceneEyebrow variant="mono">04 · 상태 전이</SceneEyebrow>
           <SceneTitle variant="h3" component="h2">
-            등록한 상품을 <Highlight>자유롭게</Highlight> 관리해요
+            등록한 상품을 <Highlight>자유롭게</Highlight> 관리해요.
           </SceneTitle>
           <SceneDesc>
             <Highlight>장바구니 → 미구매 → 예약완료 → 구매완료 → 배송완료</Highlight>
