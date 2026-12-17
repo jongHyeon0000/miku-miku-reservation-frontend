@@ -8,7 +8,7 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 종류 상위 삭제 훅 (DELETE /api/category/product-type-group/{id})
+ * 종류 상위 삭제 훅 (DELETE /api/template/product-type-group/{id})
  * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 종류 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteProductTypeGroup = () => {
@@ -18,7 +18,7 @@ const useDeleteProductTypeGroup = () => {
   const fetchDeleteProductTypeGroup = async (id: number): Promise<ApiResponse<null>> => {
     setLoading(true);
     try {
-      const res = await api.delete<ApiResponse<null>>(`/api/category/product-type-group/${id}`);
+      const res = await api.delete<ApiResponse<null>>(`/api/template/product-type-group/${id}`);
 
       if (res.data.code === API_CODE.OK) {
         await queryClient.invalidateQueries({ queryKey: productTypeKeys.groupAll() });

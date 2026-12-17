@@ -6,7 +6,7 @@ import { seriesKeys } from '@/app/category/series/constant/seriesQueryKeys';
 import type { SeriesGroup } from '@/app/category/series/interface/SeriesGroup';
 
 /**
- * 시리즈 목록 조회 훅 (GET /api/category/series-group)
+ * 시리즈 목록 조회 훅 (GET /api/template/series-group)
  * 서버 응답을 그대로 담는다. 결과는 키 하나로 보관되어 다시 들어오면 보관된 값이 먼저 보인다.
  */
 const useReadSeriesList = () => {
@@ -14,7 +14,7 @@ const useReadSeriesList = () => {
     queryKey: seriesKeys.groupAll(),
     queryFn: async (): Promise<ApiResponse<SeriesGroup[] | null>> => {
       try {
-        const res = await api.get<ApiResponse<SeriesGroup[] | null>>('/api/category/series-group');
+        const res = await api.get<ApiResponse<SeriesGroup[] | null>>('/api/template/series-group');
         return res.data;
       } catch (err) {
         return toApiResponse<SeriesGroup[]>(err);

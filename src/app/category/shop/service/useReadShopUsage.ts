@@ -9,7 +9,7 @@ interface ShopUsage {
 }
 
 /**
- * 판매처 하위 삭제 전 영향 상품 수 조회 훅 (GET /api/category/shop/{id}/usage)
+ * 판매처 하위 삭제 전 영향 상품 수 조회 훅 (GET /api/template/shop/{id}/usage)
  * 결과를 화면에 담아 두지 않고, 삭제 확인창을 띄우는 핸들러가 바로 쓰도록 반환한다.
  */
 const useReadShopUsage = () => {
@@ -18,7 +18,7 @@ const useReadShopUsage = () => {
   const fetchReadShopUsage = async (id: number): Promise<ApiResponse<ShopUsage | null>> => {
     setLoading(true);
     try {
-      const res = await api.get<ApiResponse<ShopUsage | null>>(`/api/category/shop/${id}/usage`);
+      const res = await api.get<ApiResponse<ShopUsage | null>>(`/api/template/shop/${id}/usage`);
       return res.data;
     } catch (err) {
       return toApiResponse<ShopUsage>(err);

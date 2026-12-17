@@ -8,7 +8,7 @@ import { figureKeys } from '@/app/figure/constant/figureQueryKeys';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
 /**
- * 장르·캐릭터 하위 삭제 훅 (DELETE /api/category/character/{id})
+ * 장르·캐릭터 하위 삭제 훅 (DELETE /api/template/character/{id})
  * 삭제하면 쓰던 상품은 서버가 '기타'로 옮긴다. 성공하면 장르·캐릭터 목록과 상품 쪽을 낡았다고 알린다.
  */
 const useDeleteCharacter = () => {
@@ -18,7 +18,7 @@ const useDeleteCharacter = () => {
   const fetchDeleteCharacter = async (id: number): Promise<ApiResponse<null>> => {
     setLoading(true);
     try {
-      const res = await api.delete<ApiResponse<null>>(`/api/category/character/${id}`);
+      const res = await api.delete<ApiResponse<null>>(`/api/template/character/${id}`);
 
       if (res.data.code === API_CODE.OK) {
         await queryClient.invalidateQueries({ queryKey: characterKeys.groupAll() });

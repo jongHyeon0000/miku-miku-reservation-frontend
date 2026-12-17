@@ -9,7 +9,7 @@ interface SeriesGroupUsage {
 }
 
 /**
- * 시리즈 상위 삭제 전 영향 상품 수 조회 훅 (GET /api/category/series-group/{id}/usage)
+ * 시리즈 상위 삭제 전 영향 상품 수 조회 훅 (GET /api/template/series-group/{id}/usage)
  * 결과를 화면에 담아 두지 않고, 삭제 확인창을 띄우는 핸들러가 바로 쓰도록 반환한다.
  */
 const useReadSeriesGroupUsage = () => {
@@ -18,7 +18,7 @@ const useReadSeriesGroupUsage = () => {
   const fetchReadSeriesGroupUsage = async (id: number): Promise<ApiResponse<SeriesGroupUsage | null>> => {
     setLoading(true);
     try {
-      const res = await api.get<ApiResponse<SeriesGroupUsage | null>>(`/api/category/series-group/${id}/usage`);
+      const res = await api.get<ApiResponse<SeriesGroupUsage | null>>(`/api/template/series-group/${id}/usage`);
       return res.data;
     } catch (err) {
       return toApiResponse<SeriesGroupUsage>(err);

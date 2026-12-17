@@ -6,7 +6,7 @@ import { shopKeys } from '@/app/category/shop/constant/shopQueryKeys';
 import type { ShopGroup } from '@/app/category/shop/interface/ShopGroup';
 
 /**
- * 판매처 목록 조회 훅 (GET /api/category/shop-group)
+ * 판매처 목록 조회 훅 (GET /api/template/shop-group)
  * 결과는 키 하나로 한 곳에 보관되어 이 훅을 쓰는 모든 화면이 같은 값을 본다.
  * 판매처가 바뀌면 값이 새로 채워지면서 쓰는 화면이 자동으로 다시 그려진다.
  * enabled 가 false 면 읽지 않는다(로그인 전의 상단 메뉴).
@@ -17,7 +17,7 @@ const useReadShopList = (enabled: boolean = true) => {
     enabled: enabled,
     queryFn: async (): Promise<ApiResponse<ShopGroup[] | null>> => {
       try {
-        const res = await api.get<ApiResponse<ShopGroup[] | null>>('/api/category/shop-group');
+        const res = await api.get<ApiResponse<ShopGroup[] | null>>('/api/template/shop-group');
         return res.data;
       } catch (err) {
         return toApiResponse<ShopGroup[]>(err);

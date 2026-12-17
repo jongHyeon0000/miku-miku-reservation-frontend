@@ -8,7 +8,7 @@ import type { CharacterItem } from '@/app/category/character/interface/Character
 import type { PageData } from '@/app/common/interface/PageData';
 
 /**
- * 장르·캐릭터 하위 목록 조회 훅 (GET /api/category/character)
+ * 장르·캐릭터 하위 목록 조회 훅 (GET /api/template/character)
  * 상위(groupId)와 페이지 번호마다 결과가 따로 보관된다.
  * enabled 가 false 면 읽지 않는다(상위가 하나도 없을 때).
  */
@@ -18,7 +18,7 @@ const useReadCharacterChildList = (groupId: number, page: number, enabled: boole
     enabled: enabled,
     queryFn: async (): Promise<ApiResponse<PageData<CharacterItem> | null>> => {
       try {
-        const res = await api.get<ApiResponse<PageData<CharacterItem> | null>>('/api/category/character', {
+        const res = await api.get<ApiResponse<PageData<CharacterItem> | null>>('/api/template/character', {
           params: { groupId: groupId, page: page, size: CATEGORY_PAGE_SIZE },
         });
         return res.data;
