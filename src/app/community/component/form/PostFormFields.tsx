@@ -1,38 +1,53 @@
 import { Controller, type UseFormReturn } from 'react-hook-form';
-import { FormHelperText, TextField } from '@mui/material';
+import { Box, FormHelperText, TextField } from '@mui/material';
 import RichTextEditor from '@/app/common/component/RichTextEditor';
 import { ColumnCard } from '@/app/common/style/CommonCard.style';
+import PostTabSelect from '@/app/community/component/form/PostTabSelect';
 import type { PostSaveRequestBody } from '@/app/community/interface/PostSaveRequestBody';
+import type { PostTab } from '@/app/community/interface/PostTab';
 import { validatePostContent, validatePostTitle } from '@/app/community/utils/PostUtils';
+import { styled } from '@mui/material/styles';
 
 interface PostFormFieldsProps {
   /** 글 쓰기 폼 */
   form: UseFormReturn<PostSaveRequestBody>;
+
+  /** 탭 선택에 보여 줄 탭 */
+  postTabList: PostTab[];
 
   /** 저장 요청 중이면 고칠 수 없다 */
   disabled: boolean;
 }
 
 /**
- * 글 쓰기 입력칸. 한 장의 카드 안에 제목 입력칸과 본문 에디터가 있다.
+ * 글 쓰기 입력칸. 한 장의 카드 안에 탭 선택과 제목 입력칸이 한 줄, 그 아래 본문 에디터가 있다.
  * 에디터는 처음 값을 한 번만 받으므로, 수정 화면은 글을 받은 뒤에 이 칸을 그린다.
  */
-const PostFormFields = ({ form, disabled }: PostFormFieldsProps) => {
+const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) => {
   const { register, control, formState } = form;
   const { errors } = formState;
 
   return (
     <ColumnCard>
-      <TextField
-        label="제목"
-        fullWidth
-        autoFocus
-        disabled={disabled}
-        error={!!errors.title}
-        helperText={errors.title?.message}
-        inputRef={register('title', { validate: validatePostTitle }).ref}
-        {...register('title', { validate: validatePostTitle })}
-      />
+      <TabTitleRow>
+        <Controller
+          name="postTabId"
+          control={control}
+          render={({ field }) => (
+            <PostTabSelect postTabList={postTabList} value={field.value} onChange={field.onChange} disabled={disabled} />
+          )}
+        />
+        <TextField
+          label="제목"
+          fullWidth
+          autoFocus
+          disabled={disabled}
+          error={!!errors.title}
+          helperText={errors.title?.message}
+          inputRef={register('title', { validate: validatePostTitle }).ref}
+          {...register('title', { validate: validatePostTitle })}
+        />
+      </TabTitleRow>
       <Controller
         name="content"
         control={control}
@@ -49,3 +64,11 @@ const PostFormFields = ({ form, disabled }: PostFormFieldsProps) => {
 };
 
 export default PostFormFields;
+
+/** 탭 선택(고정 폭)과 제목 칸(남은 폭)의 한 줄. 제목 아래 오류 문구가 생겨도 탭 칸이 내려가지 않게 위로 맞춘다. 칸 사이는 카드 안 간격(ColumnCard gap)과 같다 */
+const TabTitleRow = styled(Box)(({ theme }) => ({
+  display: 'grid',
+  gridTemplateColumns: `${theme.spacing(25)} minmax(0, 1fr)`,
+  alignItems: 'start',
+  gap: theme.spacing(2),
+}));

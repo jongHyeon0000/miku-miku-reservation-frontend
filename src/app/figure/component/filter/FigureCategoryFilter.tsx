@@ -2,7 +2,9 @@ import { useRef, useState, type MouseEvent } from 'react';
 import { Box, List, ListItemText } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import { FilterButton, FilterColumn, FilterDot, FilterItem, FilterPopover, FilterSubColumn, FilterSubWrap } from '@/app/common/style/CommonFilter.style';
+import CommonFilterMenu from '@/app/common/component/CommonFilterMenu';
+import useFilterMenu from '@/app/common/hook/useFilterMenu';
+import { FilterButton, FilterColumn, FilterDot, FilterItem, FilterSubColumn, FilterSubWrap } from '@/app/common/style/CommonFilter.style';
 import type { FigureFilterOptionGroup, FigureFilterValue } from '@/app/figure/interface/FigureFilter';
 import { styled } from '@mui/material/styles';
 
@@ -21,12 +23,12 @@ interface FigureCategoryFilterProps {
 }
 
 /**
- * 분류 필터 칸. 누르면 목록이 뜬다. 값을 골랐으면 금색 점이 붙고, 고른 값은 필터 줄 아래의 칩(FigureFilterChips)에 보인다.
+ * 분류 필터 칸. 누르면 공통 목록 틀(CommonFilterMenu)로 버튼 폭에 맞춘 목록이 뜬다. 값을 골랐으면 금색 점이 붙고, 고른 값은 필터 줄 아래의 칩(FigureFilterChips)에 보인다.
  * 상위에 마우스를 올리는 동안만, 그 행과 같은 높이의 오른쪽에 하위 목록 카드가 따로 뜨고 마우스가 벗어나면 접힌다.
  * 상위를 누르면 그 상위의 하위 전부, 하위를 누르면 그 하위 하나로 거른다.
  */
 const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategoryFilterProps) => {
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const menu = useFilterMenu();
   const [hoverGroupId, setHoverGroupId] = useState<number | null>(null);
   const [hoverTop, setHoverTop] = useState<number>(0);
   const columnsRef = useRef<HTMLDivElement>(null);
@@ -35,7 +37,7 @@ const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategory
 
   const handleFilterOpen = (e: MouseEvent<HTMLElement>) => {
     setHoverGroupId(null);
-    setAnchorEl(e.currentTarget);
+    menu.openMenu(e.currentTarget);
   };
 
   /* 올린 상위 행을 기억하고, 하위 목록 카드가 그 행과 같은 높이에서 시작하도록 위치를 잰다 */
@@ -46,7 +48,7 @@ const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategory
 
   const handleFilterSelect = (next: FigureFilterValue | null) => {
     onChange(next);
-    setAnchorEl(null);
+    menu.closeMenu();
   };
 
   return (
@@ -62,12 +64,7 @@ const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategory
         {value !== null && <FilterDot />}
       </FilterButton>
 
-      <FilterPopover
-        open={anchorEl !== null}
-        anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-      >
+      <CommonFilterMenu menu={menu}>
         <Columns ref={columnsRef} onMouseLeave={() => setHoverGroupId(null)}>
           <FilterColumn>
             <List disablePadding>
@@ -108,7 +105,7 @@ const FigureCategoryFilter = ({ label, groups, value, onChange }: FigureCategory
             </FilterSubWrap>
           )}
         </Columns>
-      </FilterPopover>
+      </CommonFilterMenu>
     </>
   );
 };

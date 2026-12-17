@@ -27,9 +27,8 @@ export const FilterPopover = styled(Popover)(({ theme }) => ({
   },
 }));
 
-/** 눌렀을 때 뜨는 목록 한 장(카드). 화면 배경보다 확실히 밝은 보라색 면이다 */
+/** 눌렀을 때 뜨는 목록 한 장(카드). 화면 배경보다 확실히 밝은 보라색 면이다. 폭은 띄운 틀(CommonFilterMenu)이 버튼 폭에 맞추거나 쓰는 곳이 정한다 */
 export const FilterColumn = styled(Box)(({ theme }) => ({
-  minWidth: theme.spacing(17.5),
   maxHeight: theme.spacing(50),
   overflowY: 'auto',
   backgroundColor: theme.palette.menuSurface,

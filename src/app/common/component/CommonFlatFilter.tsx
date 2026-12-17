@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { List, ListItemText } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import { FilterButton, FilterColumn, FilterItem, FilterPopover } from '@/app/common/style/CommonFilter.style';
+import CommonFilterMenu from '@/app/common/component/CommonFilterMenu';
+import useFilterMenu from '@/app/common/hook/useFilterMenu';
+import { FilterButton, FilterColumn, FilterItem } from '@/app/common/style/CommonFilter.style';
 
 interface CommonFlatFilterOption {
   value: string;
@@ -24,14 +25,14 @@ interface CommonFlatFilterProps {
 
 /**
  * 한 줄 목록에서 하나를 고르는 필터 칸 (상품의 배송월, 정렬, 게시판 검색 대상).
- * 분류 필터(FigureCategoryFilter)와 같은 버튼과 목록 모양을 쓴다.
+ * 분류 필터(FigureCategoryFilter)와 같은 버튼과 목록 모양을 쓰고, 목록은 공통 목록 틀(CommonFilterMenu)로 띄운다.
  */
 const CommonFlatFilter = ({ allLabel, options, value, onChange }: CommonFlatFilterProps) => {
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const menu = useFilterMenu();
 
   const handleFilterSelect = (next: string | null) => {
     onChange(next);
-    setAnchorEl(null);
+    menu.closeMenu();
   };
 
   return (
@@ -41,17 +42,12 @@ const CommonFlatFilter = ({ allLabel, options, value, onChange }: CommonFlatFilt
         color="inherit"
         filled={allLabel !== undefined && value !== null}
         endIcon={<ArrowDropDownIcon />}
-        onClick={(e) => setAnchorEl(e.currentTarget)}
+        onClick={(e) => menu.openMenu(e.currentTarget)}
       >
         {options.find((option) => option.value === value)?.label ?? allLabel}
       </FilterButton>
 
-      <FilterPopover
-        open={anchorEl !== null}
-        anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-      >
+      <CommonFilterMenu menu={menu}>
         <FilterColumn>
           <List disablePadding>
             {allLabel !== undefined && (
@@ -66,7 +62,7 @@ const CommonFlatFilter = ({ allLabel, options, value, onChange }: CommonFlatFilt
             ))}
           </List>
         </FilterColumn>
-      </FilterPopover>
+      </CommonFilterMenu>
     </>
   );
 };

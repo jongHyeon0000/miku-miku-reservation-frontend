@@ -20,6 +20,12 @@ export interface PostListItemNormal {
   /** 정상 */
   status: 'NORMAL';
 
+  /** 글의 탭 id */
+  postTabId: number;
+
+  /** 글의 탭 이름 */
+  postTabName: string;
+
   /** 제목 */
   title: string;
 

@@ -3,6 +3,7 @@ import type { PostComment } from '@/app/community/interface/PostComment';
 import type { PostCommentReplyTarget } from '@/app/community/interface/PostCommentReplyTarget';
 import { DEFAULT_POST_SEARCH_TYPE, POST_SEARCH_TYPE_OPTIONS } from '@/app/community/constant/postSearchTypes';
 import type { PostListQuery } from '@/app/community/interface/PostListQuery';
+import type { PostTab } from '@/app/community/interface/PostTab';
 
 /**
  * 서버가 준 날짜시간('2026-10-26T10:30:00')을 '2026.10.26' 모양으로 바꾼다.
@@ -103,12 +104,15 @@ export const toReplyTarget = (parentPostCommentId: number, target: PostComment):
 };
 
 /**
- * 화면 주소의 쿼리(?page=&searchType=&keyword=&authorId=&authorName=)를 목록 조건으로 바꾼다.
- * 쪽이 1보다 작거나 숫자가 아니면 1쪽, 검색 대상이 4종이 아니면 기본(제목+내용), 작성자 번호가 1 이상의 정수가 아니면 작성자 조건 없음이다.
+ * 화면 주소의 쿼리(?page=&postTabId=&searchType=&keyword=&authorId=&authorName=)를 목록 조건으로 바꾼다.
+ * 쪽이 1보다 작거나 숫자가 아니면 1쪽, 탭 번호가 1 이상의 정수가 아니면 전체 탭, 검색 대상이 4종이 아니면 기본(제목+내용), 작성자 번호가 1 이상의 정수가 아니면 작성자 조건 없음이다.
  */
 export const toPostListQuery = (searchParams: URLSearchParams): PostListQuery => {
   const pageParam = Number(searchParams.get('page'));
   const page = Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
+
+  const postTabIdParam = Number(searchParams.get('postTabId'));
+  const postTabId = Number.isInteger(postTabIdParam) && postTabIdParam >= 1 ? postTabIdParam : null;
 
   const searchTypeParam = searchParams.get('searchType');
   const matchedOption = POST_SEARCH_TYPE_OPTIONS.find((option) => option.value === searchTypeParam);
@@ -123,15 +127,19 @@ export const toPostListQuery = (searchParams: URLSearchParams): PostListQuery =>
   const authorNameParam = searchParams.get('authorName');
   const authorName = authorNameParam !== null ? authorNameParam : '';
 
-  return { page, searchType, keyword, authorId, authorName };
+  return { page, postTabId, searchType, keyword, authorId, authorName };
 };
 
 /**
- * 목록 조건을 화면 주소의 쿼리로 바꾼다. 검색어가 없으면 검색 대상과 검색어는 빼고, 작성자 조건은 검색어와 상관없이 남긴다.
+ * 목록 조건을 화면 주소의 쿼리로 바꾼다. 전체 탭이면 탭을 빼고, 검색어가 없으면 검색 대상과 검색어는 빼고, 작성자 조건은 검색어와 상관없이 남긴다.
  */
 export const toPostListSearchParams = (query: PostListQuery): Record<string, string> => {
   const params: Record<string, string> = { page: String(query.page) };
   const keyword = query.keyword.trim();
+
+  if (query.postTabId !== null) {
+    params.postTabId = String(query.postTabId);
+  }
 
   if (keyword !== '') {
     params.searchType = query.searchType;
@@ -144,4 +152,44 @@ export const toPostListSearchParams = (query: PostListQuery): Record<string, str
   }
 
   return params;
+};
+
+/**
+ * 글 쓰기 탭 선택의 처음 값. 수정이면 글의 탭, 글 쓰기면 일반 탭이다(일반 탭이 없으면 쓸 수 있는 첫 탭, 그것도 없으면 0이라 서버가 저장을 막는다).
+ * postTabId: 수정할 글의 탭 id, 글 쓰기면 null
+ */
+export const toDefaultPostTabId = (postTabList: PostTab[], postTabId: number | null): number => {
+  if (postTabId !== null) {
+    return postTabId;
+  }
+
+  const generalTab = postTabList.find((postTab) => postTab.code === 'GENERAL');
+
+  if (generalTab !== undefined) {
+    return generalTab.postTabId;
+  }
+
+  const writableTab = postTabList.find((postTab) => postTab.writable);
+  return writableTab !== undefined ? writableTab.postTabId : 0;
+};
+
+/**
+ * 글 쓰기 탭 선택에 보여 줄 탭. 쓸 수 있는지, 옮길 수 있는지는 서버가 준 writable, movable 만 본다.
+ * 글 쓰기면 쓸 수 있는 탭, 수정이면 처음 탭이 옮길 수 없는 탭(공지, 템플릿 신청)일 때 그 탭 하나, 아니면 쓸 수 있고 옮길 수 있는 탭이다.
+ * originalPostTabId: 수정할 글의 처음 탭 id, 글 쓰기면 null
+ */
+export const toSelectablePostTabList = (postTabList: PostTab[], originalPostTabId: number | null): PostTab[] => {
+  const writableTabList = postTabList.filter((postTab) => postTab.writable);
+
+  if (originalPostTabId === null) {
+    return writableTabList;
+  }
+
+  const originalTab = postTabList.find((postTab) => postTab.postTabId === originalPostTabId);
+
+  if (originalTab !== undefined && !originalTab.movable) {
+    return [originalTab];
+  }
+
+  return writableTabList.filter((postTab) => postTab.movable);
 };

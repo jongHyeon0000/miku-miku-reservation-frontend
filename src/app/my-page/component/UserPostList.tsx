@@ -45,10 +45,11 @@ const UserPostList = ({ user }: { user: UserProfile }) => {
     ),
   }));
 
-  /* 커뮤니티 목록 주소는 커뮤니티가 쓰는 변환 함수로 만든다(검색 없이 1쪽, 작성자 조건만) */
+  /* 커뮤니티 목록 주소는 커뮤니티가 쓰는 변환 함수로 만든다(검색 없이 전체 탭 1쪽, 작성자 조건만) */
   const handleOpenAll = () => {
     const searchParams = toPostListSearchParams({
       page: 1,
+      postTabId: null,
       searchType: DEFAULT_POST_SEARCH_TYPE,
       keyword: '',
       authorId: user.userId,

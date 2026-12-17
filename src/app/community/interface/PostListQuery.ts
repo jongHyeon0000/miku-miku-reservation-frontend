@@ -14,6 +14,9 @@ export interface PostListQuery extends PostSearchValues {
   /** 보는 쪽 (1부터) */
   page: number;
 
+  /** 이 탭의 글만 본다. 없으면 null(전체 탭) */
+  postTabId: number | null;
+
   /** 이 사용자의 글만 본다(마이페이지의 글 전체 보기). 없으면 null */
   authorId: number | null;
 

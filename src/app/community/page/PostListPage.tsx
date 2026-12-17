@@ -8,6 +8,7 @@ import type { CommonSearchValues } from '@/app/common/interface/CommonSearchValu
 import { EndRow } from '@/app/common/style/CommonLayout.style';
 import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonPage.style';
 import PostListTable from '@/app/community/component/list/PostListTable';
+import PostTabBar from '@/app/community/component/list/PostTabBar';
 import { POST_SEARCH_TYPE_OPTIONS, type PostSearchType } from '@/app/community/constant/postSearchTypes';
 import useReadPostList from '@/app/community/service/useReadPostList';
 import { toPostListQuery, toPostListSearchParams } from '@/app/community/utils/PostUtils';
@@ -16,7 +17,7 @@ import { styled } from '@mui/material/styles';
 
 /**
  * 게시판 목록 화면 (/community)
- * 보는 쪽과 검색, 작성자 조건은 주소의 ?page=&searchType=&keyword=&authorId=&authorName= 에 두어서, 글을 보고 뒤로 가거나 새로고침해도 같은 목록이 보인다.
+ * 보는 쪽과 탭, 검색, 작성자 조건은 주소의 ?page=&postTabId=&searchType=&keyword=&authorId=&authorName= 에 두어서, 글을 보고 뒤로 가거나 새로고침해도 같은 목록이 보인다.
  * 작성자 조건(마이페이지의 글 전체 보기)이 있으면 제목이 "커뮤니티 › ○○○님의 글"이 되고, 검색해도 작성자 조건은 유지된다.
  */
 const PostListPage = () => {
@@ -39,13 +40,18 @@ const PostListPage = () => {
     setSearchParams(toPostListSearchParams({ ...query, page: nextPage }));
   };
 
+  /* 탭마다 쪽 수가 달라서 1쪽부터 본다. 검색과 작성자 조건은 그대로 둔다 */
+  const handleChangeTab = (postTabId: number | null) => {
+    setSearchParams(toPostListSearchParams({ ...query, postTabId: postTabId, page: 1 }));
+  };
+
   /* 검색 결과는 쪽 수가 달라서 1쪽부터 본다. 작성자 조건은 그대로 둔다 */
   const handleSearch = (values: CommonSearchValues) => {
     const searchType = values.searchType as PostSearchType;
     setSearchParams(toPostListSearchParams({ ...query, searchType: searchType, keyword: values.keyword, page: 1 }));
   };
 
-  /* 작성자, 검색 대상, 검색어, 쪽 조건을 모두 떼고 전체 목록 1쪽을 본다 */
+  /* 탭, 작성자, 검색 대상, 검색어, 쪽 조건을 모두 떼고 전체 목록 1쪽을 본다 */
   const handleReset = () => {
     setSearchParams({});
   };
@@ -89,6 +95,8 @@ const PostListPage = () => {
           onReset={handleReset}
         />
       </PageHeader>
+
+      <PostTabBar postTabId={query.postTabId} onChange={handleChangeTab} />
 
       {postListPage && postListPage.code !== API_CODE.OK && <ErrorView message={postListPage.message} onRetry={fetchReadPostList} />}
 

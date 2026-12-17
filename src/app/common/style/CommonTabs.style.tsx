@@ -25,7 +25,7 @@ export const HoverTabs = styled(Tabs)(({ theme }) => ({
 }));
 
 /**
-* 아래에 선이 있는 탭 줄 (분류 축 탭, 마이페이지 탭)
+* 아래에 선이 있는 탭 줄 (분류 축 탭, 마이페이지 탭, 커뮤니티 목록 탭)
 * */
 export const UnderlineTabs = styled(HoverTabs)(({ theme }) => ({
   marginBottom: theme.spacing(3),

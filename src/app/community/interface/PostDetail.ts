@@ -3,6 +3,12 @@ export interface PostDetail {
   /** 게시글 id */
   postId: number;
 
+  /** 글의 탭 id. 수정 화면의 탭 선택 처음 값이다 */
+  postTabId: number;
+
+  /** 글의 탭 이름 */
+  postTabName: string;
+
   /** 제목 */
   title: string;
 

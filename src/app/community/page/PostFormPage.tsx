@@ -9,9 +9,12 @@ import PostFormActions, { POST_FORM_ID } from '@/app/community/component/form/Po
 import PostFormFields from '@/app/community/component/form/PostFormFields';
 import type { PostDetail } from '@/app/community/interface/PostDetail';
 import type { PostSaveRequestBody } from '@/app/community/interface/PostSaveRequestBody';
+import type { PostTab } from '@/app/community/interface/PostTab';
 import useCreatePost from '@/app/community/service/useCreatePost';
 import useReadPost from '@/app/community/service/useReadPost';
+import useReadPostTabList from '@/app/community/service/useReadPostTabList';
 import useUpdatePost from '@/app/community/service/useUpdatePost';
+import { toDefaultPostTabId, toSelectablePostTabList } from '@/app/community/utils/PostUtils';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
@@ -21,26 +24,41 @@ interface PostFormContentProps {
   /** 수정할 글. 글 쓰기면 없다 */
   post?: PostDetail;
 
+  /** 커뮤니티 탭 전체 */
+  postTabList: PostTab[];
+
   saving: boolean;
   onSubmit: (values: PostSaveRequestBody) => void;
   onCancel: () => void;
 }
 
 /**
- * 폼 본체. 처음 값(수정이면 받은 글)을 한 번만 받으므로, 글을 받은 뒤에 그린다.
+ * 폼의 처음 값. 수정이면 받은 글, 글 쓰기면 일반 탭과 빈 칸이다.
  */
-const PostFormContent = ({ mode, post, saving, onSubmit, onCancel }: PostFormContentProps) => {
+const toFormValues = (postTabList: PostTab[], post?: PostDetail): PostSaveRequestBody => {
+  if (post === undefined) {
+    return { postTabId: toDefaultPostTabId(postTabList, null), title: '', content: '' };
+  }
+
+  return { postTabId: post.postTabId, title: post.title, content: post.content };
+};
+
+/**
+ * 폼 본체. 처음 값(수정이면 받은 글, 글 쓰기면 일반 탭)을 한 번만 받으므로, 글과 탭을 받은 뒤에 그린다.
+ */
+const PostFormContent = ({ mode, post, postTabList, saving, onSubmit, onCancel }: PostFormContentProps) => {
   const form = useForm<PostSaveRequestBody>({
     mode: 'onTouched',
-    defaultValues: {
-      title: post !== undefined ? post.title : '',
-      content: post !== undefined ? post.content : '',
-    },
+    defaultValues: toFormValues(postTabList, post),
   });
+
+  /* 수정이면 처음 탭을 기준으로 옮길 수 있는 탭만 보여 준다 */
+  const originalPostTabId = post !== undefined ? post.postTabId : null;
+  const selectablePostTabList = toSelectablePostTabList(postTabList, originalPostTabId);
 
   return (
     <FormBody id={POST_FORM_ID} noValidate onSubmit={form.handleSubmit(onSubmit)}>
-      <PostFormFields form={form} disabled={saving} />
+      <PostFormFields form={form} postTabList={selectablePostTabList} disabled={saving} />
       <EndRow>
         <PostFormActions mode={mode} saving={saving} showSubmit onCancel={onCancel} />
       </EndRow>
@@ -50,7 +68,7 @@ const PostFormContent = ({ mode, post, saving, onSubmit, onCancel }: PostFormCon
 
 /**
  * 게시글 쓰기, 수정 화면 (/community/new, /community/:postId/edit)
- * 수정은 상세 때 받아 둔 글을 그대로 쓴다(보관된 값이 없을 때만 서버에서 읽는다).
+ * 수정은 상세 때 받아 둔 글을 그대로 쓴다(보관된 값이 없을 때만 서버에서 읽는다). 탭 선택에 쓸 탭 목록도 받은 뒤에 폼을 그린다.
  * mode: insert: 글 쓰기, edit: 글 수정
  */
 const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
@@ -62,12 +80,16 @@ const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
   const { post, postLoading, fetchReadPost } = useReadPost(postId, isEdit);
   const { createPostLoading, fetchCreatePost } = useCreatePost();
   const { updatePostLoading, fetchUpdatePost } = useUpdatePost();
+  const { postTabList, postTabListLoading, fetchReadPostTabList } = useReadPostTabList();
 
   const saving = createPostLoading || updatePostLoading;
   const isOk = post !== undefined && post.code === API_CODE.OK;
   const detail = isOk ? post.data : null;
   const failed = isEdit && post !== undefined && post.code !== API_CODE.OK ? post : null;
-  const loaded = !isEdit || detail !== null;
+  const tabOk = postTabList !== undefined && postTabList.code === API_CODE.OK;
+  const tabList = tabOk ? postTabList.data : null;
+  const tabFailed = postTabList !== undefined && postTabList.code !== API_CODE.OK ? postTabList : null;
+  const loaded = tabList !== null && (!isEdit || detail !== null);
 
   const handleCancel = () => navigate(isEdit ? `/community/${postId}` : '/community');
 
@@ -97,11 +119,19 @@ const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
       </PageHeader>
 
       {failed !== null && <ErrorView message={failed.message} onRetry={fetchReadPost} />}
-      {loaded && (
-        <PostFormContent mode={mode} post={detail !== null ? detail : undefined} saving={saving} onSubmit={handleSave} onCancel={handleCancel} />
+      {tabFailed !== null && <ErrorView message={tabFailed.message} onRetry={fetchReadPostTabList} />}
+      {loaded && tabList !== null && (
+        <PostFormContent
+          mode={mode}
+          post={detail !== null ? detail : undefined}
+          postTabList={tabList}
+          saving={saving}
+          onSubmit={handleSave}
+          onCancel={handleCancel}
+        />
       )}
 
-      <LoadingOverlay open={postLoading || saving} />
+      <LoadingOverlay open={postLoading || postTabListLoading || saving} />
     </PageContainer>
   );
 };

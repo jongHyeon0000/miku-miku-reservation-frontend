@@ -75,3 +75,17 @@ export const UserProfileTabs: Story = {
     </UnderlineTabs>
   ),
 }
+
+/** 커뮤니티 목록(community/component/list/PostTabBar.tsx)의 탭 줄. 맨 앞에 전체 탭, 나머지는 서버가 준 탭 */
+export const PostTabBar: Story = {
+  name: '커뮤니티 목록 > 제목 줄 아래 > 탭',
+  render: () => (
+    <UnderlineTabs value={0}>
+      <Tab value={0} label="전체" />
+      <Tab value={7} label="굿즈 후기" />
+      <Tab value={1} label="일반" />
+      <Tab value={2} label="공지" />
+      <Tab value={3} label="템플릿 신청" />
+    </UnderlineTabs>
+  ),
+}
