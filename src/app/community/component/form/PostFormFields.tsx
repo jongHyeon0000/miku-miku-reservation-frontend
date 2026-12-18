@@ -1,8 +1,9 @@
-import { Controller, type UseFormReturn } from 'react-hook-form';
+import { Controller, useWatch, type UseFormReturn } from 'react-hook-form';
 import { Box, FormHelperText, TextField } from '@mui/material';
 import RichTextEditor from '@/app/common/component/RichTextEditor';
 import { ColumnCard } from '@/app/common/style/CommonCard.style';
 import PostTabSelect from '@/app/community/component/form/PostTabSelect';
+import PostTemplateRequestNotice from '@/app/community/component/form/PostTemplateRequestNotice';
 import type { PostSaveRequestBody } from '@/app/community/interface/PostSaveRequestBody';
 import type { PostTab } from '@/app/community/interface/PostTab';
 import { validatePostContent, validatePostTitle } from '@/app/community/utils/PostUtils';
@@ -21,11 +22,17 @@ interface PostFormFieldsProps {
 
 /**
  * 글 쓰기 입력칸. 한 장의 카드 안에 탭 선택과 제목 입력칸이 한 줄, 그 아래 본문 에디터가 있다.
+ * 템플릿 신청 탭을 고르면 그 줄과 에디터 사이에 신청 안내가 뜬다.
  * 에디터는 처음 값을 한 번만 받으므로, 수정 화면은 글을 받은 뒤에 이 칸을 그린다.
  */
 const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) => {
   const { register, control, formState } = form;
   const { errors } = formState;
+
+  /* 고른 탭이 템플릿 신청이면 안내를 보여 준다 */
+  const postTabId = useWatch({ control: control, name: 'postTabId' });
+  const selectedTab = postTabList.find((postTab) => postTab.postTabId === postTabId);
+  const isTemplateRequest = selectedTab !== undefined && selectedTab.code === 'TEMPLATE_REQUEST';
 
   return (
     <ColumnCard>
@@ -48,6 +55,7 @@ const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) =>
           {...register('title', { validate: validatePostTitle })}
         />
       </TabTitleRow>
+      {isTemplateRequest && <PostTemplateRequestNotice />}
       <Controller
         name="content"
         control={control}

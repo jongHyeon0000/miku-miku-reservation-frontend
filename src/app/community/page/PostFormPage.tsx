@@ -1,5 +1,5 @@
 import { useForm } from 'react-hook-form';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { FormBody } from '@/app/common/style/CommonForm.style';
@@ -27,17 +27,20 @@ interface PostFormContentProps {
   /** 커뮤니티 탭 전체 */
   postTabList: PostTab[];
 
+  /** 글 쓰기 처음에 고를 탭 code (주소의 ?tabCode=). 없으면 null */
+  tabCode: string | null;
+
   saving: boolean;
   onSubmit: (values: PostSaveRequestBody) => void;
   onCancel: () => void;
 }
 
 /**
- * 폼의 처음 값. 수정이면 받은 글, 글 쓰기면 일반 탭과 빈 칸이다.
+ * 폼의 처음 값. 수정이면 받은 글, 글 쓰기면 주소로 받은 탭(없으면 일반 탭)과 빈 칸이다.
  */
-const toFormValues = (postTabList: PostTab[], post?: PostDetail): PostSaveRequestBody => {
+const toFormValues = (postTabList: PostTab[], tabCode: string | null, post?: PostDetail): PostSaveRequestBody => {
   if (post === undefined) {
-    return { postTabId: toDefaultPostTabId(postTabList, null), title: '', content: '' };
+    return { postTabId: toDefaultPostTabId(postTabList, tabCode), title: '', content: '' };
   }
 
   return { postTabId: post.postTabId, title: post.title, content: post.content };
@@ -46,10 +49,10 @@ const toFormValues = (postTabList: PostTab[], post?: PostDetail): PostSaveReques
 /**
  * 폼 본체. 처음 값(수정이면 받은 글, 글 쓰기면 일반 탭)을 한 번만 받으므로, 글과 탭을 받은 뒤에 그린다.
  */
-const PostFormContent = ({ mode, post, postTabList, saving, onSubmit, onCancel }: PostFormContentProps) => {
+const PostFormContent = ({ mode, post, postTabList, tabCode, saving, onSubmit, onCancel }: PostFormContentProps) => {
   const form = useForm<PostSaveRequestBody>({
     mode: 'onTouched',
-    defaultValues: toFormValues(postTabList, post),
+    defaultValues: toFormValues(postTabList, tabCode, post),
   });
 
   /* 수정이면 처음 탭을 기준으로 옮길 수 있는 탭만 보여 준다 */
@@ -67,13 +70,15 @@ const PostFormContent = ({ mode, post, postTabList, saving, onSubmit, onCancel }
 };
 
 /**
- * 게시글 쓰기, 수정 화면 (/community/new, /community/:postId/edit)
+ * 게시글 쓰기, 수정 화면 (/community/new, /community/:postId/edit). 글 쓰기는 ?tabCode= 로 처음 탭을 받을 수 있다(빠른등록의 템플릿 추가 요청)
  * 수정은 상세 때 받아 둔 글을 그대로 쓴다(보관된 값이 없을 때만 서버에서 읽는다). 탭 선택에 쓸 탭 목록도 받은 뒤에 폼을 그린다.
  * mode: insert: 글 쓰기, edit: 글 수정
  */
 const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
   const navigate = useNavigate();
   const postId = Number(useParams().postId);
+  const [searchParams] = useSearchParams();
+  const tabCode = searchParams.get('tabCode');
   const showResult = useUiStore((state) => state.showResult);
   const isEdit = mode === 'edit';
 
@@ -125,6 +130,7 @@ const PostFormPage = ({ mode }: { mode: 'insert' | 'edit' }) => {
           mode={mode}
           post={detail !== null ? detail : undefined}
           postTabList={tabList}
+          tabCode={tabCode}
           saving={saving}
           onSubmit={handleSave}
           onCancel={handleCancel}

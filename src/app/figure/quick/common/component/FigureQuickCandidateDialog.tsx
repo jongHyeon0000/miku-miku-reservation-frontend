@@ -15,6 +15,7 @@ import { Panel } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText, Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
+import type { PostTabCode } from '@/app/community/interface/PostTab';
 import type { QuickRegisterAnswer, QuickRegisterCandidate, QuickRegisterQuestion } from '@/app/figure/quick/common/interface/QuickRegisterFlow';
 import { collectHitWords, splitByWords } from '@/app/figure/quick/common/utils/QuickRegisterUtils';
 import { alpha, styled } from '@mui/material/styles';
@@ -56,6 +57,12 @@ interface CandidateGroup {
   /** 그 상위의 후보 */
   candidates: QuickRegisterCandidate[];
 }
+
+/** 커뮤니티 템플릿 신청 탭의 code */
+const TEMPLATE_REQUEST_TAB_CODE: PostTabCode = 'TEMPLATE_REQUEST';
+
+/** 템플릿 추가 요청 버튼이 여는 주소. 커뮤니티 글 쓰기에서 템플릿 신청 탭이 골라진다 */
+const TEMPLATE_REQUEST_PATH = `/community/new?tabCode=${TEMPLATE_REQUEST_TAB_CODE}`;
 
 /** 보기에 맞춰 후보를 상위 이름별로 묶는다 (나온 순서 유지) */
 const toCandidateGroups = (candidates: QuickRegisterCandidate[], view: CandidateView): CandidateGroup[] => {
@@ -119,7 +126,7 @@ const CandidateLine = ({ candidate, words, checked, onToggle }: CandidateLinePro
 
 /**
  * 빠른등록 후보 팝업. 템플릿 가져오기 확인 창과 같은 짜임(제목, 카드 세 칸, 상위별 패널)에 검색어(후보를 찾은 상품 값)와 체크하는 후보 줄을 둔다.
- * 제목은 고를 축 이름이다. 후보가 없으면 목록 자리에 빈 상태와 템플릿 추가 요청 버튼(아직 동작 없음, 추후 관리자 요청)을 둔다. 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
+ * 제목은 고를 축 이름이다. 후보가 없으면 목록 자리에 빈 상태와 템플릿 추가 요청 버튼을 둔다(새 탭에 템플릿 신청 탭이 골라진 커뮤니티 글 쓰기를 연다). 한 개만 고르는 축은 다른 것을 체크하면 앞의 체크가 풀린다.
  * 마지막 팝업이면 선택 버튼 이름이 "완료"다. 축 이름은 모두 받침 없이 끝나 조사를 "를", "는"으로 쓴다.
  */
 const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickCandidateDialogProps) => {
@@ -144,7 +151,12 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
     setCheckedIds(axis.multiple ? [...checkedIds, id] : [id]);
   };
 
-  const answer = (action: QuickRegisterAnswer['action']) => {
+  /* 쓰던 상품 등록을 잃지 않게 새 탭에서 템플릿 신청 글 쓰기를 연다 */
+  const handleTemplateRequest = () => {
+    window.open(TEMPLATE_REQUEST_PATH, '_blank', 'noopener');
+  };
+
+    const answer = (action: QuickRegisterAnswer['action']) => {
     const picked = candidates.filter((candidate) => checkedIds.includes(candidate.id));
     onAnswer({ action: action, picked: picked });
   };
@@ -188,7 +200,11 @@ const FigureQuickCandidateDialog = ({ question, isLast, onAnswer }: FigureQuickC
             <EmptyView
               message={`현재 미쿠미쿠예약시스템에 등록된 ${axis.label}가 없어요.`}
               description="아래 버튼으로 요청하면 검토 후 템플릿에 반영할 수 있어요."
-              action={<Button variant="outlined">템플릿 추가 요청하기</Button>}
+              action={
+                <Button variant="outlined" onClick={handleTemplateRequest}>
+                  템플릿 추가 요청하기
+                </Button>
+              }
             />
           )}
 

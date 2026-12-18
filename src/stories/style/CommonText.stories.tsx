@@ -45,6 +45,18 @@ export const SelectedCount: Story = {
   ),
 }
 
+/** 커뮤니티 목록(community/component/list/PostListTable.tsx)의 제목 칸. 제목 앞 [탭 이름]은 흐린 글자, 공지 글은 [공지]와 제목을 함께 강조 */
+export const PostTitleTabName: Story = {
+  name: '커뮤니티 목록 > 글 줄 > 탭 이름과 공지 강조',
+  render: () => (
+    <Typography component="div">
+      <Highlight>[공지] 12월 서버 점검 안내</Highlight>
+      <br />
+      <LabelText>[일반]</LabelText> 예약금 결제일 다들 어떻게 관리하세요?
+    </Typography>
+  ),
+}
+
 /** 아이디 찾기 결과(auth/component/FindIdResult.tsx). 흐린 이름표 아래 값을 강조 */
 export const FindIdResult: Story = {
   name: '아이디 찾기 > 결과 > 이름표와 강조',

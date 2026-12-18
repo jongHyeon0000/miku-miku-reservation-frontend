@@ -3,7 +3,7 @@ import { Box, Typography } from '@mui/material';
 import PageNumbers from '@/app/common/component/PageNumbers';
 import { PagerRow, Panel, RowBox } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
-import { Highlight } from '@/app/common/style/CommonText.style';
+import { Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 import type { PostListItem } from '@/app/community/interface/PostListItem';
 import { formatPostDate } from '@/app/community/utils/PostUtils';
@@ -12,6 +12,9 @@ import { styled } from '@mui/material/styles';
 interface PostListTableProps {
   /** 이번 쪽의 글 (삭제, 탈퇴한 글 포함) */
   items: PostListItem[];
+
+  /** 공지 탭 id. 이 탭의 글은 탭 이름과 제목을 강조한다. 탭 목록을 읽기 전이면 null */
+  noticeTabId: number | null;
 
   /** 지금 보는 쪽 (1부터) */
   page: number;
@@ -34,9 +37,10 @@ const HIDDEN_TEXT = {
 
 /**
  * 게시판 목록. 작성자 사진, 제목, 닉네임, 조회, 날짜 칸을 모든 줄이 같이 써서 세로로 맞는다.
+ * 제목 앞에 [탭 이름]이 흐린 글자로 붙고, 공지 글은 [공지]와 제목이 금색 굵은 글자다.
  * 삭제, 탈퇴한 글은 문구와 날짜만 보이고 누를 수 없다.
  */
-const PostListTable = ({ items, page, totalPages, onOpen, onChangePage }: PostListTableProps) => {
+const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangePage }: PostListTableProps) => {
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>, postId: number) => {
     if (event.key !== 'Enter' && event.key !== ' ') {
       return;
@@ -61,6 +65,8 @@ const PostListTable = ({ items, page, totalPages, onOpen, onChangePage }: PostLi
             );
           }
 
+          const isNotice = item.postTabId === noticeTabId;
+
           return (
             <PostRow
               key={item.postId}
@@ -71,7 +77,15 @@ const PostListTable = ({ items, page, totalPages, onOpen, onChangePage }: PostLi
             >
               <AuthorAvatar size="sm" src={imageUrl(item.authorThumbnailUrl)} />
               <TitleCell>
-                {item.title}
+                {isNotice ? (
+                  <Highlight>
+                    [{item.postTabName}] {item.title}
+                  </Highlight>
+                ) : (
+                  <>
+                    <LabelText>[{item.postTabName}]</LabelText> {item.title}
+                  </>
+                )}
                 <CommentCount>[{item.commentCount}]</CommentCount>
               </TitleCell>
               <Typography variant="body2" color="text.secondary">

@@ -155,12 +155,15 @@ export const toPostListSearchParams = (query: PostListQuery): Record<string, str
 };
 
 /**
- * 글 쓰기 탭 선택의 처음 값. 수정이면 글의 탭, 글 쓰기면 일반 탭이다(일반 탭이 없으면 쓸 수 있는 첫 탭, 그것도 없으면 0이라 서버가 저장을 막는다).
- * postTabId: 수정할 글의 탭 id, 글 쓰기면 null
+ * 글 쓰기 탭 선택의 처음 값. 주소로 받은 탭 code(예: 빠른등록의 템플릿 추가 요청은 TEMPLATE_REQUEST)가 있고 그 탭에 쓸 수 있으면 그 탭,
+ * 아니면 일반 탭이다(일반 탭이 없으면 쓸 수 있는 첫 탭, 그것도 없으면 0이라 서버가 저장을 막는다).
+ * tabCode: 주소의 ?tabCode= 값, 없으면 null
  */
-export const toDefaultPostTabId = (postTabList: PostTab[], postTabId: number | null): number => {
-  if (postTabId !== null) {
-    return postTabId;
+export const toDefaultPostTabId = (postTabList: PostTab[], tabCode: string | null): number => {
+  const requestedTab = postTabList.find((postTab) => postTab.code !== undefined && postTab.code === tabCode && postTab.writable);
+
+  if (requestedTab !== undefined) {
+    return requestedTab.postTabId;
   }
 
   const generalTab = postTabList.find((postTab) => postTab.code === 'GENERAL');
@@ -192,4 +195,12 @@ export const toSelectablePostTabList = (postTabList: PostTab[], originalPostTabI
   }
 
   return writableTabList.filter((postTab) => postTab.movable);
+};
+
+/**
+ * 탭 목록에서 공지 탭(code NOTICE)의 id 를 찾는다. 목록을 읽기 전이거나 공지 탭이 없으면 null.
+ */
+export const findNoticeTabId = (postTabList: PostTab[]): number | null => {
+  const noticeTab = postTabList.find((postTab) => postTab.code === 'NOTICE');
+  return noticeTab !== undefined ? noticeTab.postTabId : null;
 };
