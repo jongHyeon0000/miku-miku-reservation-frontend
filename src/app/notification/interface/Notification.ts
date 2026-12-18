@@ -1,20 +1,32 @@
 import type { PostStatus } from '@/app/community/interface/PostStatus';
 
-/** 알림 종류. 문구는 이 값과 종류별 보여 줄 값으로 프론트가 만든다 */
-export type NotificationType = 'DEADLINE_UNPURCHASED' | 'DEADLINE_RESERVED' | 'COMMENT_MENTION' | 'BUDGET_PERIOD';
+/**
+ * 알림 종류. 문구는 이 값과 종류별 보여 줄 값으로 프론트가 만든다.
+ * COMMENT_MENTION 답글 멘션, POST_COMMENT 내 글에 달린 댓글, TEMPLATE_REQUEST_COMMENT 내 템플릿 신청 글에 달린 댓글
+ */
+export type NotificationType =
+  | 'DEADLINE_UNPURCHASED'
+  | 'DEADLINE_RESERVED'
+  | 'COMMENT_MENTION'
+  | 'POST_COMMENT'
+  | 'TEMPLATE_REQUEST_COMMENT'
+  | 'BUDGET_PERIOD';
 
-/** 답글 멘션 알림의 보여 줄 값 */
+/** 댓글 알림(답글 멘션, 내 글 댓글, 템플릿 신청 댓글)의 보여 줄 값 */
 export interface NotificationComment {
   /** 보낸 사람 이름 */
   senderName: string;
 
-  /** 답글 전문. 답글이 정상이 아니거나 이미지만 있는 답글이면 없다 */
+  /** 댓글이 달린 글의 제목 */
+  postTitle: string;
+
+  /** 댓글(답글) 전문. 댓글이 정상이 아니거나 이미지만 있는 댓글이면 없다 */
   content?: string;
 
-  /** 답글이 달린 글의 상태 */
+  /** 댓글이 달린 글의 상태 */
   postStatus: PostStatus;
 
-  /** 답글의 상태 */
+  /** 댓글(답글)의 상태 */
   commentStatus: PostStatus;
 }
 
@@ -44,10 +56,10 @@ export interface Notification {
   /** 누르면 이동할 화면 경로 (예: /community/5) */
   url: string;
 
-  /** 이동한 뒤 추가 동작 대상 종류. 지금은 COMMENT(그 답글까지 내려감)뿐이고, 없으면 빠진다 */
+  /** 이동한 뒤 추가 동작 대상 종류. 지금은 COMMENT(그 댓글이나 답글까지 내려감)뿐이고, 없으면 빠진다 */
   targetType?: 'COMMENT';
 
-  /** 추가 동작 대상 id (COMMENT면 답글 id) */
+  /** 추가 동작 대상 id (COMMENT면 댓글이나 답글 id) */
   targetId?: number;
 
   /** 읽음 여부 */
@@ -56,7 +68,7 @@ export interface Notification {
   /** 만든 때 ("YYYY-MM-DDTHH:mm:ss") */
   createdAt: string;
 
-  /** 답글 멘션(COMMENT_MENTION)일 때만 */
+  /** 댓글 알림(COMMENT_MENTION, POST_COMMENT, TEMPLATE_REQUEST_COMMENT)일 때만 */
   comment?: NotificationComment;
 
   /** 마감 임박(DEADLINE_UNPURCHASED, DEADLINE_RESERVED)일 때만 */
@@ -66,7 +78,7 @@ export interface Notification {
   budget?: NotificationBudget;
 }
 
-/** 알림 문장의 한 조각. 동적 값(상품 이름 뒤 남은 기간, 보낸 사람, 답글, 금액)은 굵게 그린다 */
+/** 알림 문장의 한 조각. 동적 값(상품 이름 뒤 남은 기간, 보낸 사람, 글 제목, 댓글, 금액)은 굵게 그린다 */
 export interface NotificationTextPart {
   /** 글자 */
   text: string;

@@ -13,12 +13,12 @@ const PostTemplateRequestNotice = () => {
       <NoticeTitle>신청 전 꼭 읽어주세요</NoticeTitle>
       <NoticeList>
         <li>
-          <Head>이런 신청도 좋아요.</Head>
+          <Head>이런 신청도 괜찮아요...ㅎㅎ</Head>
           <SubList>
-            <li>"트릭컬 추가될때까지 숨참음"</li>
+            <li>"트릭컬 추가될때까지 숨참음ㅇㅇ"</li>
             <li>"아니최초의신디사이저이자우타우역사상GOAT카사네테토가없다고????"</li>
             <li>"우리 애기 프사가 1세대껀데 눈에 파상풍걸릴거같아요;;; 교체안되나요ㅠ"</li>
-            <li>"먼작귀..아니고....치이카와......"</li>
+            <li>"한국에서 누가 XXX라고부름?(기분나쁨)"</li>
           </SubList>
         </li>
         <li>
@@ -28,8 +28,8 @@ const PostTemplateRequestNotice = () => {
             <li>이름: 보컬로이드 / 카사네 테토</li>
             <li>나무위키 주소: https://namu.wiki/w/카사네 테토</li>
           </SubList>
-          <NoteLine>장르 전체가 추가되서 양이 많다면 꼭 정리해서 요청할 필요는 없어요.</NoteLine>
-          <NoteLine>다만 장르 이해도 없이 추가될 가능성이 높아요.</NoteLine>
+          <NoteLine>양이 많다면 꼭 정리해서 요청할 필요는 없어요.</NoteLine>
+          <NoteLine>그러나 장르 이해도 없이 추가될 가능성이 높아요.</NoteLine>
           <NoteLine>오시는 직접 챙겨주세요...</NoteLine>
         </li>
         <li>
@@ -48,7 +48,7 @@ const PostTemplateRequestNotice = () => {
           <Head>문의사항 및 처리결과는 댓글로 소통해요. 갑자기 없어지면 그대로 요청이 잊혀질 수 있어요.</Head>
         </li>
         <li>
-          <Head>이미 등록된 항목 삭제는 기본적으론 받지 않아요. 논란이나 퇴출 등 이슈가 발생하면 요청에 따라 제거 될 수 있어요. </Head>
+          <Head>이미 등록된 항목 삭제는 기본적으론 받지 않아요. 논란이나 퇴출 등 "주류 팬덤의 의견이 일치하는" 이슈가 발생하면 상황에 따라 제거 될 수 있어요. </Head>
         </li>
       </NoticeList>
     </NoticeBox>

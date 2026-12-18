@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import useAuth from '@/app/auth/service/useAuth';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { FormBody } from '@/app/common/style/CommonForm.style';
@@ -37,22 +38,26 @@ interface PostFormContentProps {
 
 /**
  * 폼의 처음 값. 수정이면 받은 글, 글 쓰기면 주소로 받은 탭(없으면 일반 탭)과 빈 칸이다.
+ * 강조 여부는 관리자일 때만 넣는다(일반 사용자는 보내지 않아서 서버가 강조 값을 그대로 둔다).
  */
-const toFormValues = (postTabList: PostTab[], tabCode: string | null, post?: PostDetail): PostSaveRequestBody => {
+const toFormValues = (postTabList: PostTab[], tabCode: string | null, isAdmin: boolean, post?: PostDetail): PostSaveRequestBody => {
   if (post === undefined) {
-    return { postTabId: toDefaultPostTabId(postTabList, tabCode), title: '', content: '' };
+    const emptyValues = { postTabId: toDefaultPostTabId(postTabList, tabCode), title: '', content: '' };
+    return isAdmin ? { ...emptyValues, highlight: false } : emptyValues;
   }
 
-  return { postTabId: post.postTabId, title: post.title, content: post.content };
+  const postValues = { postTabId: post.postTabId, title: post.title, content: post.content };
+  return isAdmin ? { ...postValues, highlight: post.highlight } : postValues;
 };
 
 /**
  * 폼 본체. 처음 값(수정이면 받은 글, 글 쓰기면 일반 탭)을 한 번만 받으므로, 글과 탭을 받은 뒤에 그린다.
  */
 const PostFormContent = ({ mode, post, postTabList, tabCode, saving, onSubmit, onCancel }: PostFormContentProps) => {
+  const { isAdmin } = useAuth();
   const form = useForm<PostSaveRequestBody>({
     mode: 'onTouched',
-    defaultValues: toFormValues(postTabList, tabCode, post),
+    defaultValues: toFormValues(postTabList, tabCode, isAdmin, post),
   });
 
   /* 수정이면 처음 탭을 기준으로 옮길 수 있는 탭만 보여 준다 */

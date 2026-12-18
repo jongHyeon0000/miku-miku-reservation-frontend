@@ -41,4 +41,7 @@ export interface PostDetail {
 
   /** 내가 쓴 글인지 */
   mine: boolean;
+
+  /** 강조 글인지 (목록 맨 위에 고정). 글 수정 폼의 처음 값으로 쓴다 */
+  highlight: boolean;
 }

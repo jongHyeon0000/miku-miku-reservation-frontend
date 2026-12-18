@@ -80,7 +80,7 @@ const NotificationPopover = ({ anchorEl, onClose }: NotificationPopoverProps) =>
       await fetchUpdateNotificationRead(notification.notificationId);
     }
 
-    /* 답글 멘션이면 그 답글 id 를 같이 넘겨 글 상세가 그 위치로 바로 이동한다 */
+    /* 댓글 알림(답글 멘션, 내 글 댓글, 템플릿 신청 댓글)이면 그 댓글 id 를 같이 넘겨 글 상세가 그 위치로 바로 이동한다 */
     const commentId = notification.targetType === 'COMMENT' ? notification.targetId : undefined;
     onClose();
     navigate(notification.url, { state: { commentId } });

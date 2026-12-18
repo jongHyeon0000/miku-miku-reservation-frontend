@@ -1,5 +1,6 @@
 import { Controller, useWatch, type UseFormReturn } from 'react-hook-form';
-import { Box, FormHelperText, TextField } from '@mui/material';
+import { Box, Checkbox, FormControlLabel, FormHelperText, TextField } from '@mui/material';
+import useAuth from '@/app/auth/service/useAuth';
 import RichTextEditor from '@/app/common/component/RichTextEditor';
 import { ColumnCard } from '@/app/common/style/CommonCard.style';
 import PostTabSelect from '@/app/community/component/form/PostTabSelect';
@@ -22,12 +23,13 @@ interface PostFormFieldsProps {
 
 /**
  * 글 쓰기 입력칸. 한 장의 카드 안에 탭 선택과 제목 입력칸이 한 줄, 그 아래 본문 에디터가 있다.
- * 템플릿 신청 탭을 고르면 그 줄과 에디터 사이에 신청 안내가 뜬다.
+ * 템플릿 신청 탭을 고르면 그 줄과 에디터 사이에 신청 안내가 뜬다. 관리자에게는 에디터 아래에 강조 글 고정 체크칸이 있다.
  * 에디터는 처음 값을 한 번만 받으므로, 수정 화면은 글을 받은 뒤에 이 칸을 그린다.
  */
 const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) => {
   const { register, control, formState } = form;
   const { errors } = formState;
+  const { isAdmin } = useAuth();
 
   /* 고른 탭이 템플릿 신청이면 안내를 보여 준다 */
   const postTabId = useWatch({ control: control, name: 'postTabId' });
@@ -67,6 +69,19 @@ const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) =>
           </>
         )}
       />
+      {isAdmin && (
+        <Controller
+          name="highlight"
+          control={control}
+          render={({ field }) => (
+            <HighlightLabel
+              label="강조 글로 고정"
+              disabled={disabled}
+              control={<Checkbox checked={field.value === true} onChange={(e) => field.onChange(e.target.checked)} />}
+            />
+          )}
+        />
+      )}
     </ColumnCard>
   );
 };
@@ -80,3 +95,8 @@ const TabTitleRow = styled(Box)(({ theme }) => ({
   alignItems: 'start',
   gap: theme.spacing(2),
 }));
+
+/** 강조 글 고정 체크칸. 카드 폭만큼 늘어나지 않게 글자 폭만 차지한다(빈 오른쪽을 눌러도 바뀌지 않게) */
+const HighlightLabel = styled(FormControlLabel)({
+  alignSelf: 'flex-start',
+});
