@@ -375,3 +375,22 @@ export const validateBudgetAdjustMemo = (value: string): string | undefined => {
 
   return undefined;
 };
+
+/**
+ * [관리자 > 커뮤니티 관리 > 탭 관리]
+ *
+ * 탭 이름: 앞뒤 공백을 뺀 1~50자
+ */
+export const validatePostTabName = (value: string): string | undefined => {
+  const trimmed = value.trim();
+
+  if (trimmed === '') {
+    return '탭 이름을 입력해 주세요.';
+  }
+
+  if (trimmed.length > 50) {
+    return '탭 이름은 50자 이하로 입력해 주세요.';
+  }
+
+  return undefined;
+};

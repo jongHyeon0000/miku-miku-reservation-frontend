@@ -1,7 +1,7 @@
 /** 고정 탭의 값. GENERAL 일반, NOTICE 공지, TEMPLATE_REQUEST 템플릿 신청 */
 export type PostTabCode = 'GENERAL' | 'NOTICE' | 'TEMPLATE_REQUEST';
 
-/** 커뮤니티 탭 한 개 (GET /api/post-tab 한 건). 서버가 최근 수정한 탭부터 준다 */
+/** 커뮤니티 탭 한 개 (GET /api/post-tab 한 건). 서버가 순서(sortOrder)대로 준다 */
 export interface PostTab {
   /** 탭 id */
   postTabId: number;

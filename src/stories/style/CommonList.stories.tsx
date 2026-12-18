@@ -7,7 +7,7 @@ import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.
 import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style'
 import { FieldStack, FormBody } from '@/app/common/style/CommonForm.style'
 import { EndRow, Row } from '@/app/common/style/CommonLayout.style'
-import { AddButton, AddRow, PagerRow, Panel, PanelBody, RowBox, SelectAllLabel, SelectCheck } from '@/app/common/style/CommonList.style'
+import { AddButton, AddRow, DragHandle, DragRowBox, PagerRow, Panel, PanelBody, RowBox, SelectAllLabel, SelectCheck } from '@/app/common/style/CommonList.style'
 import { BoldText, LabelText } from '@/app/common/style/CommonText.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 목록 틀을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -355,5 +355,45 @@ export const NotificationRows: Story = {
         </Box>
       </RowBox>
     </Box>
+  ),
+}
+
+/** 관리자 커뮤니티 관리의 탭 목록(admin/component/AdminPostTabPanel.tsx). 관리자 탭은 손잡이를 끌어 순서를 바꾼다. 둘째 줄은 끄는 중(흐림), 셋째 줄은 놓을 자리(위 선)이다. 아래 칸은 탭 추가 */
+export const AdminPostTabPanel: Story = {
+  name: '관리자 > 커뮤니티 관리 > 탭 목록',
+  render: () => (
+    <Panel>
+      <PanelTop>
+        <PanelHeader>
+          <Typography variant="h6">탭 목록</Typography>
+          <TonalButton>순서 저장</TonalButton>
+        </PanelHeader>
+      </PanelTop>
+      <Box>
+        <DragRowBox draggable dragging={false} dropEdge={null}>
+          <Row>
+            <DragHandle fontSize="small" />
+            <BoldText>굿즈 후기</BoldText>
+          </Row>
+        </DragRowBox>
+        <DragRowBox draggable dragging dropEdge={null}>
+          <Row>
+            <DragHandle fontSize="small" />
+            <BoldText>중고 거래</BoldText>
+          </Row>
+        </DragRowBox>
+        <DragRowBox draggable dragging={false} dropEdge="top">
+          <Row>
+            <DragHandle fontSize="small" />
+            <BoldText>개봉기</BoldText>
+          </Row>
+        </DragRowBox>
+      </Box>
+      <AddRow>
+        <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />}>
+          탭 추가
+        </AddButton>
+      </AddRow>
+    </Panel>
   ),
 }

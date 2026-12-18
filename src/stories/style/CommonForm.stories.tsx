@@ -52,6 +52,29 @@ export const FormDialog: Story = {
   ),
 }
 
+/** 관리자 커뮤니티 관리의 탭 추가, 이름 수정 창(admin/component/AdminPostTabDialog.tsx). 탭 이름 한 칸 */
+export const AdminPostTabDialog: Story = {
+  name: '관리자 > 커뮤니티 관리 > 탭 추가 창',
+  render: () => (
+    <Paper>
+      <DialogFormBody noValidate>
+        <DialogTitle>탭 추가</DialogTitle>
+        <DialogContent>
+          <DialogFieldStack>
+            <TextField label="탭 이름" />
+          </DialogFieldStack>
+        </DialogContent>
+        <FormActions>
+          <TonalButton>닫기</TonalButton>
+          <Button type="submit" variant="contained">
+            추가
+          </Button>
+        </FormActions>
+      </DialogFormBody>
+    </Paper>
+  ),
+}
+
 /** 템플릿 가져오기 창(category/template/component/TemplateImportDialog.tsx)과 확인 창(TemplateImportConfirmDialog.tsx), 상품 분류 선택 창(figure/component/form/FigurePickDialog.tsx)의 버튼 줄 */
 export const DialogActionsOnly: Story = {
   name: '템플릿 창 > 아래 > 버튼 줄',

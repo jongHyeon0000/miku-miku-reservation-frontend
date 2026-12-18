@@ -26,11 +26,6 @@ export const AdminMemberBody: Story = {
   name: '회원 관리 > 본문 > 화면 전체',
 }
 
-/** 커뮤니티 관리 화면(src/app/admin/page/AdminPostListPage.tsx) 본문 전체 */
-export const AdminPostListBody: Story = {
-  name: '커뮤니티 관리 > 본문 > 화면 전체',
-}
-
 /** 템플릿 관리 화면(src/app/admin/page/AdminTemplatePage.tsx) 본문 전체 */
 export const AdminTemplateBody: Story = {
   name: '템플릿 관리 > 본문 > 화면 전체',

@@ -1,6 +1,22 @@
 import { Box, Button, Checkbox, FormControlLabel } from '@mui/material';
+import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
+import type { DropEdge } from '@/app/common/hook/useDragSort';
 import { SpreadRow } from '@/app/common/style/CommonLayout.style';
 import { alpha, styled } from '@mui/material/styles';
+
+/** 끌기 줄의 상태 속성 (useDragSort 의 dragRowProps 가 채운다). DOM 으로 넘기지 않는다 */
+interface DragRowStateProps {
+  /** 지금 끌고 있는 줄이면 흐리게 */
+  dragging: boolean;
+
+  /** 놓을 자리 선을 그을 쪽. 없으면 null */
+  dropEdge: DropEdge | null;
+}
+
+const notDragState = (prop: PropertyKey) => prop !== 'dragging' && prop !== 'dropEdge';
+
+/** 놓을 자리 선의 굵기(px). 탭 줄의 밑줄과 같다 */
+const DROP_LINE_WIDTH = 2;
 
 /** 목록을 담는 패널 (분류 목록, 템플릿 목록, 게시판 목록이 같이 쓴다) */
 export const Panel = styled(Box)(({ theme }) => ({
@@ -68,4 +84,27 @@ export const AddButton = styled(Button)(({ theme }) => ({
   borderStyle: 'dashed',
   borderColor: alpha(theme.palette.primary.main, 0.5),
   '&:hover': { borderStyle: 'dashed' },
+}));
+
+/**
+ * 끌어서 순서를 바꾸는 줄 (관리자 커뮤니티 탭 관리). useDragSort 의 dragRowProps 를 그대로 펼쳐 넣는다.
+ * 줄무늬와 마우스 올림 색은 RowBox 를 물려받고, 이름 한 줄짜리라 위아래 여백만 좁다(분류 줄 CategoryRowBox 와 같은 값).
+ * 끄는 줄은 흐려지고(비활성 투명도), 놓을 자리는 줄 위나 아래에 포인트 색 선이 생긴다
+ */
+export const DragRowBox = styled(RowBox, { shouldForwardProp: notDragState })<DragRowStateProps>(({ theme, dragging, dropEdge }) => {
+  const lineOffset = dropEdge === 'top' ? DROP_LINE_WIDTH : -DROP_LINE_WIDTH;
+  const dropLine = `inset 0 ${lineOffset}px 0 ${theme.palette.primary.main}`;
+
+  return {
+    paddingTop: theme.spacing(1),
+    paddingBottom: theme.spacing(1),
+    opacity: dragging ? theme.palette.action.disabledOpacity : 1,
+    boxShadow: dropEdge !== null ? dropLine : 'none',
+  };
+});
+
+/** 끌기 줄 왼쪽의 손잡이 아이콘. 흐린 글자색이고 마우스를 올리면 잡는 손 모양이다 */
+export const DragHandle = styled(DragIndicatorIcon)(({ theme }) => ({
+  color: theme.palette.text.secondary,
+  cursor: 'grab',
 }));

@@ -7,7 +7,7 @@ import type { PostTab } from '@/app/community/interface/PostTab';
 
 /**
  * 커뮤니티 탭 전체 조회 훅 (GET /api/post-tab)
- * 목록의 탭 줄과 글 쓰기의 탭 선택이 같이 쓴다. 최근 수정한 탭부터 오고, 쓸 수 있는지(writable)는 사용자마다 다르다.
+ * 목록의 탭 줄과 글 쓰기의 탭 선택이 같이 쓴다. 고정 탭 뒤에 관리자가 정한 순서로 오고, 쓸 수 있는지(writable)는 사용자마다 다르다.
  */
 const useReadPostTabList = () => {
   const { data, isLoading, refetch } = useQuery({

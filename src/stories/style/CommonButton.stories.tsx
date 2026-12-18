@@ -34,6 +34,12 @@ export const CategoryGroupDeleteButton: Story = {
   render: () => <TonalDangerButton size="small">그룹 삭제</TonalDangerButton>,
 }
 
+/** 관리자 커뮤니티 관리 탭 목록의 패널 머리글 순서 저장 버튼(admin/component/AdminPostTabPanel.tsx). 순서를 바꾸기 전에는 눌리지 않는다 */
+export const AdminPostTabSaveOrderButton: Story = {
+  name: '관리자 > 커뮤니티 관리 > 탭 목록 > 순서 저장 버튼',
+  render: () => <TonalButton>순서 저장</TonalButton>,
+}
+
 /** 모든 창(템플릿 창, 상품 상태 창, 비밀번호 변경 창 등)의 아래쪽 닫기, 취소 버튼 */
 export const DialogCloseButton: Story = {
   name: '창 > 하단 > 닫기 버튼',

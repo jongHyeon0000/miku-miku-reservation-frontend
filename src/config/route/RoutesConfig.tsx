@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router-dom';
 import AdminMemberPage from '@/app/admin/page/AdminMemberPage';
-import AdminPostListPage from '@/app/admin/page/AdminPostListPage';
+import AdminCommunityPage from '@/app/admin/page/AdminCommunityPage';
 import AdminTemplatePage from '@/app/admin/page/AdminTemplatePage';
 import FindIdPage from '@/app/auth/page/FindIdPage';
 import LoginPage from '@/app/auth/page/LoginPage';
@@ -66,7 +66,7 @@ export const APP_ROUTES: readonly RouteType[] = [
 
   { path: '/admin', nameKr: '관리자', element: <Navigate to="/admin/members" replace />, type: 'admin', requireAuth: true },
   { path: '/admin/members', nameKr: '회원 관리', element: <AdminMemberPage />, type: 'admin-gnb', requireAuth: true },
-  { path: '/admin/community', nameKr: '커뮤니티 관리', element: <AdminPostListPage />, type: 'admin-gnb', requireAuth: true },
+  { path: '/admin/community', nameKr: '커뮤니티 관리', element: <AdminCommunityPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/templates', nameKr: '템플릿 관리', element: <AdminTemplatePage />, type: 'admin-gnb', requireAuth: true },
 
   { path: '*', nameKr: '찾을 수 없음', element: <NotFoundPage />, type: 'not-found', requireAuth: false },

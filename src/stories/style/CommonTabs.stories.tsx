@@ -89,3 +89,13 @@ export const PostTabBar: Story = {
     </UnderlineTabs>
   ),
 }
+
+/** 관리자 커뮤니티 관리(admin/page/AdminCommunityPage.tsx)의 관리 메뉴 탭. 지금은 탭 관리 하나이고, 관리 메뉴가 늘면 탭이 늘어난다 */
+export const AdminCommunityTabs: Story = {
+  name: '관리자 > 커뮤니티 관리 > 제목 줄 아래 > 탭',
+  render: () => (
+    <UnderlineTabs value="post-tab">
+      <Tab value="post-tab" label="탭 관리" />
+    </UnderlineTabs>
+  ),
+}
