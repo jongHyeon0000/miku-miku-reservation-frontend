@@ -206,9 +206,3 @@ export const ReplyButton = styled(Button)(({ theme }) => ({
   ...theme.typography.caption,
 }));
 
-/**
- * 댓글 ⋮ 메뉴 버튼 (작은 아이콘 버튼, 글자 보조색)
- */
-export const MenuButton = styled(IconButton)(({ theme }) => ({
-  color: theme.palette.text.secondary,
-}));

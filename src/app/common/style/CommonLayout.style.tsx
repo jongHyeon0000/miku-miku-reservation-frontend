@@ -1,13 +1,40 @@
 import { Box } from '@mui/material';
-import { styled } from '@mui/material/styles';
+import { styled, type Theme } from '@mui/material/styles';
+
+/** 간격 단계 이름 (theme.space) */
+type SpaceKey = keyof Theme['space'];
+
+/** 가로 줄, 세로 쌓기의 배치 속성. DOM 으로 넘기지 않는다 */
+interface StackProps {
+  /** 요소 사이 간격 단계. 없으면 부품마다 기본 단계 */
+  space?: SpaceKey;
+
+  /** true 면 넘칠 때 다음 줄로 넘긴다 (칩 묶음, 탭 버튼 묶음) */
+  wrap?: boolean;
+
+  /** true 면 가로 줄 안에서 남는 폭을 채우고, 긴 글자가 있으면 줄어든다 (줄 안의 글자 묶음) */
+  fill?: boolean;
+}
+
+const notStackProp = (prop: PropertyKey) => prop !== 'space' && prop !== 'wrap' && prop !== 'fill';
+
+/** fill 일 때 남는 폭 채우기 */
+const toFill = (fill: boolean) => {
+  if (!fill) {
+    return {};
+  }
+
+  return { flex: 1, minWidth: 0 };
+};
 
 /**
-* 가로 한 줄 (세로 가운데 정렬, 요소 사이 기본 간격). 버튼 묶음, 아이콘+글자 줄 등에 쓴다
+* 가로 한 줄 (세로 가운데 정렬, 기본 간격 sm). 버튼 묶음, 아이콘+글자 줄, 칩 묶음(wrap) 등에 쓴다
 * */
-export const Row = styled(Box)(({ theme }) => ({
+export const Row = styled(Box, { shouldForwardProp: notStackProp })<StackProps>(({ theme, space = 'sm', wrap = false }) => ({
   display: 'flex',
+  flexWrap: wrap ? 'wrap' : 'nowrap',
   alignItems: 'center',
-  gap: theme.spacing(1),
+  gap: theme.spacing(theme.space[space]),
 }));
 
 /**
@@ -22,12 +49,13 @@ export const GroupStack = styled(Box)(({ theme }) => ({
 }));
 
 /**
-* 큰 덩어리를 세로로 쌓는 칸 (글 상세의 버튼 줄, 글 카드, 댓글 카드). 덩어리 사이는 카드 사이 간격이다
+* 세로로 쌓는 칸 (기본 간격 lg: 카드 사이). 글 상세의 버튼 줄, 글 카드, 댓글 카드 등. space 로 간격 단계를 고른다
 * */
-export const ColumnStack = styled(Box)(({ theme }) => ({
+export const ColumnStack = styled(Box, { shouldForwardProp: notStackProp })<StackProps>(({ theme, space = 'lg', fill = false }) => ({
   display: 'flex',
   flexDirection: 'column',
-  gap: theme.spacing(2),
+  gap: theme.spacing(theme.space[space]),
+  ...toFill(fill),
 }));
 
 /**

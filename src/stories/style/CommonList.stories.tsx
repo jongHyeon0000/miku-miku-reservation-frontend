@@ -13,7 +13,6 @@ import {
   CompactRowBox,
   DragHandle,
   DragRowBox,
-  EqualRowList,
   PagerRow,
   Panel,
   PanelBody,
@@ -373,7 +372,7 @@ export const NotificationRows: Story = {
   ),
 }
 
-/** 관리자 커뮤니티 관리의 탭 목록(admin/component/AdminPostTabPanel.tsx). 줄 상자(EqualRowList)가 고정 탭 줄(좁은 줄 + 칩)과 끌기 줄(아이콘 버튼)을 같은 높이로 맞춘다. 끌기 줄 둘째는 끄는 중(흐림), 셋째는 놓을 자리(아래 선). 아래 칸은 탭 추가 */
+/** 관리자 커뮤니티 관리의 탭 목록(admin/component/AdminPostTabPanel.tsx). 고정 탭 줄(좁은 줄 + 칩)과 끌기 줄(아이콘 버튼)이 좁은 줄 최소 높이로 같은 높이다. 끌기 줄 둘째는 끄는 중(흐림), 셋째는 놓을 자리(아래 선). 아래 칸은 탭 추가 */
 export const AdminPostTabPanel: Story = {
   name: '관리자 > 커뮤니티 관리 > 탭 목록',
   render: () => (
@@ -384,7 +383,7 @@ export const AdminPostTabPanel: Story = {
           <TonalButton disabled>순서 저장</TonalButton>
         </PanelHeader>
       </PanelTop>
-      <EqualRowList>
+      <Box>
         <CompactRowBox>
           <MediumText color="textSecondary">공지</MediumText>
           <Chip label="고정 탭" size="small" variant="outlined" />
@@ -407,9 +406,9 @@ export const AdminPostTabPanel: Story = {
             <BoldText>개봉기</BoldText>
           </Row>
         </DragRowBox>
-      </EqualRowList>
+      </Box>
       <AddRow>
-        <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />}>
+        <AddButton variant="outlined" startIcon={<AddOutlinedIcon />}>
           탭 추가
         </AddButton>
       </AddRow>

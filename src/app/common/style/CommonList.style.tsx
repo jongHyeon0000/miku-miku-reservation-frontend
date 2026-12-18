@@ -52,17 +52,15 @@ export const ClickableRowBox = styled(RowBox)({
   cursor: 'pointer',
 });
 
-/** 이름 한 줄짜리 좁은 줄 (분류 줄, 끌기 줄). 줄무늬, 선, 마우스 올림 색은 RowBox 그대로이고 위아래 여백만 좁다 */
+/**
+ * 이름 한 줄짜리 좁은 줄 (분류 줄, 끌기 줄, 관리자 탭 목록의 고정 탭 줄). 줄무늬, 선, 마우스 올림 색은 RowBox 그대로이고 위아래 여백만 좁다.
+ * 최소 높이가 있어서 오른쪽에 칩이 있든 아이콘 버튼이 있든 같은 높이로 선다(내용이 더 크면 늘어난다)
+ */
 export const CompactRowBox = styled(RowBox)(({ theme }) => ({
+  minHeight: theme.rowMinHeight.compact,
   paddingTop: theme.spacing(theme.rowPadding.compact),
   paddingBottom: theme.spacing(theme.rowPadding.compact),
 }));
-
-/** 줄들만 담는 상자. 줄마다 오른쪽 칸(칩, 아이콘 버튼)이 달라도 모든 줄을 가장 높은 줄의 높이로 맞춘다 (관리자 탭 목록의 고정 탭 줄과 관리자 탭 줄) */
-export const EqualRowList = styled(Box)({
-  display: 'grid',
-  gridAutoRows: '1fr',
-});
 
 /** 패널 머리 칸 아래의 본문 묶음 (안쪽 여백을 두고 칸들을 세로로 쌓는다. 예산의 이번 기간, 예산 설정이 같이 쓴다) */
 export const PanelBody = styled(Box)(({ theme }) => ({
@@ -111,6 +109,8 @@ export const AddButton = styled(Button)(({ theme }) => ({
   padding: theme.spacing(1.5, 0),
   borderStyle: 'dashed',
   borderColor: alpha(theme.palette.primary.main, theme.tint.line),
+  /* 글자 줄 높이는 본문과 같게 둔다(MUI 버튼 기본 1.75보다 낮다) */
+  lineHeight: theme.typography.body1.lineHeight,
   '&:hover': { borderStyle: 'dashed' },
 }));
 

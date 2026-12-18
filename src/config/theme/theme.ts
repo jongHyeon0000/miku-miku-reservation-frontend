@@ -72,10 +72,16 @@ declare module '@mui/material/styles' {
     tint: Tint
     /** 목록 줄의 위아래 여백 단계 (theme.spacing 칸 수) */
     rowPadding: RowPadding
+    /** 목록 줄의 최소 높이(px). 줄 안 내용(칩, 아이콘 버튼)이 달라도 같은 높이로 선다 */
+    rowMinHeight: RowMinHeight
+    /** 요소 사이 간격 단계 (theme.spacing 칸 수). Row, ColumnStack 의 space 로 고른다 */
+    space: Space
   }
   interface ThemeOptions {
+    space?: Space
     tint?: Tint
     rowPadding?: RowPadding
+    rowMinHeight?: RowMinHeight
   }
 }
 
@@ -95,6 +101,28 @@ interface Tint {
   scrim: number
   /** 그림 위 덮개에 마우스를 올렸을 때 */
   scrimHover: number
+}
+
+/** 요소 사이 간격 단계 (theme.spacing 칸 수). 이 밖의 간격을 새로 쓰지 않는다 */
+interface Space {
+  /** 간격 없음 */
+  none: number
+  /** 아주 좁게 (4px) */
+  xs: number
+  /** 좁게 (8px) */
+  sm: number
+  /** 보통 (12px) */
+  md: number
+  /** 넓게 (16px, 카드 사이) */
+  lg: number
+  /** 아주 넓게 (24px) */
+  xl: number
+}
+
+/** 목록 줄 최소 높이(px) */
+interface RowMinHeight {
+  /** 좁은 줄 (이름 한 줄 + 칩이나 작은 아이콘 버튼). 관리자 탭 목록 확정 시안 기준 */
+  compact: number
 }
 
 /** 목록 줄 위아래 여백 단계 (theme.spacing 칸 수) */
@@ -142,6 +170,8 @@ const theme = createTheme({
   shape: { borderRadius: 8, cardRadius: 12, pillRadius: 999 },
   tint: { soft: 0.12, softHover: 0.18, tonal: 0.26, tonalHover: 0.38, line: 0.5, scrim: 0.75, scrimHover: 0.95 },
   rowPadding: { normal: 1.5, compact: 1 },
+  rowMinHeight: { compact: 49 },
+  space: { none: 0, xs: 0.5, sm: 1, md: 1.5, lg: 2, xl: 3 },
   typography: {
     fontFamily: FONT_BODY,
     h1: { fontFamily: FONT_DISPLAY, fontWeight: 400 },

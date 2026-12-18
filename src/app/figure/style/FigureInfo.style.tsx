@@ -40,3 +40,24 @@ export const InfoChips = styled(Box)(({ theme }) => ({
   alignItems: 'center',
   gap: theme.spacing(1),
 }));
+
+/**
+ * 상품 정보 카드 맨 아래의 구매 링크 줄 (점선 테두리, 링크 아이콘 + 내용). 상세는 누르는 링크(a)라 마우스를 올리면 테두리가 금색이고,
+ * 폼은 입력칸이 들어가므로 as="div" 와 dense 로 위아래를 좁히고 입력 중일 때 테두리가 금색이다
+ */
+export const PurchaseLinkBar = styled('a', { shouldForwardProp: (prop) => prop !== 'dense' })<{ dense?: boolean }>(({ theme, dense = false }) => {
+  const highlight = { borderColor: theme.palette.primary.main };
+
+  return {
+    display: 'flex',
+    alignItems: 'center',
+    gap: theme.spacing(theme.space.md),
+    marginTop: 'auto',
+    padding: dense ? theme.spacing(0.5, 2) : theme.spacing(1.25, 2),
+    color: theme.palette.text.secondary,
+    textDecoration: 'none',
+    border: `1px dashed ${theme.palette.divider}`,
+    borderRadius: theme.shape.cardRadius,
+    [dense ? '&:focus-within' : '&:hover']: highlight,
+  };
+});

@@ -3,7 +3,7 @@ import { Typography } from '@mui/material';
 import type { UserProfile } from '@/app/auth/interface/UserProfile';
 import CommonProfileStats from '@/app/common/component/CommonProfileStats';
 import { ColumnCard } from '@/app/common/style/CommonCard.style';
-import { SpreadRow } from '@/app/common/style/CommonLayout.style';
+import { ColumnStack, SpreadRow } from '@/app/common/style/CommonLayout.style';
 import { Highlight } from '@/app/common/style/CommonText.style';
 import { styled } from '@mui/material/styles';
 
@@ -26,7 +26,7 @@ const ProfileHeader = ({ profile, media, actions }: ProfileHeaderProps) => {
   return (
     <HeaderCard>
       <div>{media}</div>
-      <Content>
+      <ColumnStack>
         <SpreadRow>
           <div>
             <Typography>
@@ -45,7 +45,7 @@ const ProfileHeader = ({ profile, media, actions }: ProfileHeaderProps) => {
           <Biography>{profile.biography}</Biography>
         </div>
         <CommonProfileStats profile={profile} size="lg" />
-      </Content>
+      </ColumnStack>
     </HeaderCard>
   );
 };
@@ -63,14 +63,6 @@ const HeaderCard = styled(ColumnCard)(({ theme }) => ({
   [theme.breakpoints.up('md')]: {
     gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 3fr)',
   },
-}));
-
-/** 내용 열 안의 줄들을 세로로 쌓는다 */
-const Content = styled('div')(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(2),
-  minWidth: 0,
 }));
 
 /** 자기소개 글은 이름표보다 조금 크게 보인다 */

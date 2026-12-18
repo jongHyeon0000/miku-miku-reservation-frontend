@@ -1,10 +1,11 @@
 import type { KeyboardEvent } from 'react';
-import { Box, Typography } from '@mui/material';
+import { Typography } from '@mui/material';
 import { ClickableRowBox } from '@/app/common/style/CommonList.style';
 import { BoldText, ClampText, ValueText } from '@/app/common/style/CommonText.style';
 import { formatPostDate } from '@/app/community/utils/PostUtils';
 import type { Notification } from '@/app/notification/interface/Notification';
 import { toNotificationView } from '@/app/notification/utils/NotificationUtils';
+import { ColumnStack } from '@/app/common/style/CommonLayout.style';
 import { styled } from '@mui/material/styles';
 
 interface NotificationRowProps {
@@ -33,7 +34,7 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
 
   return (
     <ClickableRowBox role="button" tabIndex={0} onClick={() => onOpen(notification)} onKeyDown={handleKeyDown}>
-      <TextStack>
+      <ColumnStack space="none" fill>
         {view.name !== null && <NameText read={notification.isRead}>{view.name}</NameText>}
         <MessageText variant="body2" read={notification.isRead}>
           {view.lines.map((line, lineIndex) => (
@@ -55,7 +56,7 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
         <Typography variant="caption" color="textSecondary">
           {formatPostDate(notification.createdAt)}
         </Typography>
-      </TextStack>
+      </ColumnStack>
     </ClickableRowBox>
   );
 };
@@ -63,14 +64,6 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
 export default NotificationRow;
 
 /** ───────── styles ───────── */
-
-/** 상품 이름, 문장, 날짜를 줄 간격 없이 세로로 쌓는다 */
-const TextStack = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-  width: '100%',
-  minWidth: 0,
-});
 
 /** 상품 이름. 한 줄, 길면 …, 굵게. 읽은 알림은 흐린 글자 */
 const NameText = styled(ValueText, { shouldForwardProp: (prop) => prop !== 'read' })<{ read: boolean }>(({ theme, read }) => ({

@@ -50,21 +50,16 @@ const PostDetailCard = ({ post }: { post: PostDetail }) => {
       <HtmlView html={post.content} />
       <Divider />
 
-      <StatLine variant="body2" component="div">
+      <Typography variant="body2" component="div" color="textSecondary">
         <StatIcon as={VisibilityOutlinedIcon} fontSize="inherit" />
         조회 {post.viewCount}
         <Dot>•</Dot>
         <StatIcon as={ChatBubbleOutlineIcon} fontSize="inherit" />
         댓글 {post.commentCount}
-      </StatLine>
+      </Typography>
     </ColumnCard>
   );
 };
-
-/** 조회와 댓글 한 줄. 아이콘을 글자 줄 안에 글자처럼 넣는다 */
-const StatLine = styled(Typography)(({ theme }) => ({
-  color: theme.palette.text.secondary,
-})) as typeof Typography;
 
 /**
  * 글자 앞의 작은 아이콘. 글자 기준선에 맞추는 값(verticalAlign)이라 글꼴이 달라도 따로 위치를 보정하지 않는다.

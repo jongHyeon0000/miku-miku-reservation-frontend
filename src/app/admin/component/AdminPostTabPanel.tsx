@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Chip, IconButton, Tooltip, Typography } from '@mui/material';
+import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
@@ -11,13 +11,12 @@ import useDeleteAdminPostTab from '@/app/admin/service/useDeleteAdminPostTab';
 import useReadAdminPostTabList from '@/app/admin/service/useReadAdminPostTabList';
 import useUpdateAdminPostTab from '@/app/admin/service/useUpdateAdminPostTab';
 import useUpdateAdminPostTabOrder from '@/app/admin/service/useUpdateAdminPostTabOrder';
-import { CategoryRowBox } from '@/app/category/common/style/CategoryRow.style';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import useDragSort from '@/app/common/hook/useDragSort';
-import { TonalButton } from '@/app/common/style/CommonButton.style';
+import { MutedIconButton, TonalButton } from '@/app/common/style/CommonButton.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
-import { AddButton, AddRow, DragHandle, DragRowBox, EqualRowList, Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
+import { AddButton, AddRow, CompactRowBox, DragHandle, DragRowBox, Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { BoldText, MediumText } from '@/app/common/style/CommonText.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import useReadPostTabList from '@/app/community/service/useReadPostTabList';
@@ -133,15 +132,15 @@ const AdminPostTabPanel = () => {
             </TonalButton>
           </PanelHeader>
         </PanelTop>
-        <EqualRowList>
+        <Box>
           {fixedTabs.map((postTab) => (
-            <CategoryRowBox key={postTab.postTabId}>
+            <CompactRowBox key={postTab.postTabId}>
               <Row>
                 <LockOutlinedIcon fontSize="small" color="disabled" />
                 <MediumText color="textSecondary">{postTab.name}</MediumText>
               </Row>
               <Chip label="고정 탭" size="small" variant="outlined" />
-            </CategoryRowBox>
+            </CompactRowBox>
           ))}
           {sortedItems.map((tab) => (
             <DragRowBox key={tab.postTabId} {...dragRowProps(tab.postTabId)}>
@@ -151,9 +150,9 @@ const AdminPostTabPanel = () => {
               </Row>
               <Row>
                 <Tooltip title="이름 수정">
-                  <IconButton size="small" aria-label="이름 수정" onClick={() => setDialog({ mode: 'edit', target: tab })}>
+                  <MutedIconButton size="small" aria-label="이름 수정" onClick={() => setDialog({ mode: 'edit', target: tab })}>
                     <EditOutlinedIcon fontSize="small" />
-                  </IconButton>
+                  </MutedIconButton>
                 </Tooltip>
                 <Tooltip title="삭제">
                   <IconButton size="small" color="error" aria-label="삭제" onClick={() => handleDelete(tab)}>
@@ -164,13 +163,13 @@ const AdminPostTabPanel = () => {
             </DragRowBox>
           ))}
           {noAdminTabs && (
-            <CategoryRowBox>
+            <CompactRowBox>
               <Typography color="textSecondary">아직 만든 탭이 없어요.</Typography>
-            </CategoryRowBox>
+            </CompactRowBox>
           )}
-        </EqualRowList>
+        </Box>
         <AddRow>
-          <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />} onClick={() => setDialog({ mode: 'insert', target: null })}>
+          <AddButton variant="outlined" startIcon={<AddOutlinedIcon />} onClick={() => setDialog({ mode: 'insert', target: null })}>
             탭 추가
           </AddButton>
         </AddRow>

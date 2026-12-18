@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import { Button, Link, Typography } from '@mui/material'
+import { Button, Chip, Link, Typography } from '@mui/material'
 import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
 import { ColumnCard, MediaCard, SelectableCard, SpreadCard } from '@/app/common/style/CommonCard.style'
 import { FieldStack } from '@/app/common/style/CommonForm.style'
@@ -274,5 +274,34 @@ export const PostDetailColumn: Story = {
         <Typography>샘플 댓글 카드</Typography>
       </ColumnCard>
     </ColumnStack>
+  ),
+}
+
+/** 상품 분류 선택 창(figure/component/form/FigurePickDialog.tsx)의 그룹 칩 묶음. 가로 줄(Row)에 wrap 을 주면 넘칠 때 다음 줄로 넘어간다 */
+export const PickDialogGroupChips: Story = {
+  name: '상품 폼 > 분류 선택 창 > 그룹 칩 묶음',
+  render: () => (
+    <Row wrap>
+      <Chip label="전체" color="primary" />
+      <Chip label="보컬로이드" />
+      <Chip label="블루 아카이브" />
+      <Chip label="원신" />
+    </Row>
+  ),
+}
+
+/** 알림 줄(notification/component/NotificationRow.tsx)의 글자 묶음. 세로 쌓기(ColumnStack)에 space="none" 과 fill 을 주면 간격 없이 쌓이고 줄의 남는 폭을 채운다 */
+export const NotificationTextStack: Story = {
+  name: '상단 메뉴 > 알림 팝오버 > 알림 줄 > 글자 묶음',
+  render: () => (
+    <Row>
+      <ColumnStack space="none" fill>
+        <Typography variant="body2">타이토 보컬로이드 하츠네 미쿠 피규어</Typography>
+        <Typography variant="body2">예약마감이 7일 남았어요.</Typography>
+        <Typography variant="caption" color="textSecondary">
+          2026.12.17
+        </Typography>
+      </ColumnStack>
+    </Row>
   ),
 }

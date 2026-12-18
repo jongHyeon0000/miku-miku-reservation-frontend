@@ -1,7 +1,7 @@
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
 import FigureCategoryChip from '@/app/figure/component/common/FigureCategoryChip';
-import { InfoChips, InfoGroup, InfoGroupStack, InfoRow } from '@/app/figure/style/FigureInfo.style';
+import { InfoChips, InfoGroup, InfoGroupStack, InfoRow, PurchaseLinkBar } from '@/app/figure/style/FigureInfo.style';
 import type { FigureDetail } from '@/app/figure/interface/common/FigureDetail';
 import type { FigureFormOptions } from '@/app/figure/interface/form/FigureFormOptions';
 import { findItemThumbnail } from '@/app/figure/utils/FigureUtils';
@@ -99,7 +99,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
         </InfoGroup>
       </InfoGroupStack>
 
-      <PurchaseLink href={figure.purchaseLink} target="_blank" rel="noopener noreferrer">
+      <PurchaseLinkBar href={figure.purchaseLink} target="_blank" rel="noopener noreferrer">
         <LinkOutlinedIcon fontSize="small" color="disabled" />
         <LinkText noWrap color="textSecondary">
           {figure.purchaseLink}
@@ -108,7 +108,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
           구매 페이지 열기
           <OpenInNewOutlinedIcon fontSize="inherit" />
         </LinkAction>
-      </PurchaseLink>
+      </PurchaseLinkBar>
     </ColumnCard>
   );
 };
@@ -120,20 +120,6 @@ export default FigureDetailInfo;
 const FigureName = styled(Typography)({
   fontSize: '1.625rem',
 }) as typeof Typography;
-
-/** 구매 링크 띠. 카드가 길어져도 맨 아래에 붙는다 */
-const PurchaseLink = styled('a')(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.spacing(1.5),
-  marginTop: 'auto',
-  padding: theme.spacing(1.25, 2),
-  color: theme.palette.text.secondary,
-  textDecoration: 'none',
-  border: `1px dashed ${theme.palette.divider}`,
-  borderRadius: theme.shape.cardRadius,
-  '&:hover': { borderColor: theme.palette.primary.main },
-}));
 
 const LinkText = styled(Typography)({
   flex: 1,

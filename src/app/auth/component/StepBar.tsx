@@ -1,4 +1,4 @@
-import { Box } from '@mui/material';
+import { Row } from '@/app/common/style/CommonLayout.style';
 import { styled, type Theme } from '@mui/material/styles';
 
 /** 단계 하나의 모양: 완료, 지금, 대기 */
@@ -30,24 +30,19 @@ const getStepState = (index: number, current: number): StepState => {
  */
 const StepBar = ({ steps, current }: StepBarProps) => {
   return (
-    <Bar>
+    <Row>
       {steps.map((label, index) => (
         <Step key={label} state={getStepState(index, current)}>
           {label}
         </Step>
       ))}
-    </Bar>
+    </Row>
   );
 };
 
 export default StepBar;
 
 /** ───────── styles ───────── */
-
-const Bar = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  gap: theme.spacing(1),
-}));
 
 /** 완료는 초록, 지금은 포인트 색, 대기는 흐린 색 */
 const getStepColor = (theme: Theme, state: StepState): string => {

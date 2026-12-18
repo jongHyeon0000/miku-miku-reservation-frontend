@@ -10,6 +10,7 @@ import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
 import { alpha, styled } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
+import { Row } from '@/app/common/style/CommonLayout.style';
 
 /** 분류 선택 창에서 한 쪽에 보여 주는 개수 (한 줄 5개, 두 줄) */
 const PICK_PAGE_SIZE = 10;
@@ -75,7 +76,7 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
           <TextField placeholder="이름으로 검색" autoFocus value={keyword} onChange={handleKeyword} />
 
           {groups.length > 1 && (
-            <Tabs>
+            <Row wrap>
               <Chip label="전체" color={groupId === null ? 'primary' : 'default'} onClick={() => handleGroup(null)} />
               {groups.map((group) => (
                 <Chip
@@ -85,7 +86,7 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
                   onClick={() => handleGroup(group.id)}
                 />
               ))}
-            </Tabs>
+            </Row>
           )}
 
           {pageItems.length === 0 ? (
@@ -130,12 +131,6 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
 export default FigurePickDialog;
 
 /** ───────── styles ───────── */
-
-const Tabs = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: theme.spacing(1),
-}));
 
 const Cards = styled(Box)(({ theme }) => ({
   display: 'grid',

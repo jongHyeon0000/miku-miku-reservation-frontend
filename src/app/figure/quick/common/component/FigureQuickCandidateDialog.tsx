@@ -9,7 +9,7 @@ import EmptyView from '@/app/common/component/EmptyView';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { Pill, SelectableCard } from '@/app/common/style/CommonCard.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
-import { Row, TripleGrid } from '@/app/common/style/CommonLayout.style';
+import { ColumnStack, Row, TripleGrid } from '@/app/common/style/CommonLayout.style';
 import { Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText, Highlight, LabelText } from '@/app/common/style/CommonText.style';
@@ -102,12 +102,12 @@ const CandidateLine = ({ candidate, words, checked, onToggle }: CandidateLinePro
       <ThumbAvatar size="md" variant="rounded" src={imageUrl(candidate.thumbnailUrl)}>
         <ImageOutlinedIcon />
       </ThumbAvatar>
-      <LineText>
+      <ColumnStack space="none" fill>
         <BoldText>
           <HighlightedText text={candidate.name} words={words} />
         </BoldText>
         <LabelText>{candidate.groupName}</LabelText>
-      </LineText>
+      </ColumnStack>
       {candidate.source === 'mine' ? (
         <SourceTag source="mine">
           <CheckCircleOutlineIcon fontSize="inherit" />
@@ -274,14 +274,6 @@ const LineButton = styled(ButtonBase)(({ theme }) => ({
   borderTop: `1px solid ${theme.palette.lineSubtle}`,
   '&:nth-of-type(odd)': { backgroundColor: theme.palette.surfaceRaised },
 }));
-
-/** 이름과 상위 이름 */
-const LineText = styled(Box)({
-  display: 'flex',
-  flexDirection: 'column',
-  flex: 1,
-  minWidth: 0,
-});
 
 /** 출처 꼬리표 (테두리 없는 옅은 면, 아이콘 + 글자). 등록됨은 초록, 템플릿에서 즉시 추가는 금색 */
 const SourceTag = styled(Pill, { shouldForwardProp: (prop) => prop !== 'source' })<{ source: QuickRegisterCandidate['source'] }>(

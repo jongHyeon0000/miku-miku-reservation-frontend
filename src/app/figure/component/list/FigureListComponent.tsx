@@ -8,7 +8,7 @@ import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary'
 import { DEADLINE_BLINK_MONTHS } from '@/app/figure/constant/figureStatus';
 import { formatDeliveryMonth, getTotalPrice, isDeadlinePassed, isDeadlineUnder, toCharacterText } from '@/app/figure/utils/FigureUtils';
 import { BoldText, ClampText, LabelText, LabelValueGrid, LabelValueRow, PriceColumn, PriceText, ValueText } from '@/app/common/style/CommonText.style';
-import { Row } from '@/app/common/style/CommonLayout.style';
+import { ColumnStack, GroupStack, Row } from '@/app/common/style/CommonLayout.style';
 import { FillImage, ThumbFrame } from '@/app/common/style/CommonMedia.style';
 import { Box, Typography } from '@mui/material';
 import { SelectCheck } from '@/app/common/style/CommonList.style';
@@ -66,7 +66,7 @@ const FigureListComponent = ({
   const allChecked = figures.length > 0 && checkedCount === figures.length;
 
   return (
-    <ListBox>
+    <ColumnStack space="md">
       {selectMode && onToggleAll !== undefined && (
         <Row>
           <SelectCheck checked={allChecked} indeterminate={checkedCount > 0 && !allChecked} onChange={onToggleAll} slotProps={{ input: { 'aria-label': '전체 선택' } }} />
@@ -99,7 +99,7 @@ const FigureListComponent = ({
               </Thumb>
 
               <Main>
-                <Names>
+                <GroupStack>
                   <FigureName variant="h6" component="div">
                     {figure.name}
                   </FigureName>
@@ -111,7 +111,7 @@ const FigureListComponent = ({
                       {figure.productType.groupName} › {figure.productType.name}
                     </ValueText>
                   </Rows>
-                </Names>
+                </GroupStack>
               </Main>
 
               <Stub>
@@ -151,19 +151,13 @@ const FigureListComponent = ({
           </motion.div>
         );
       })}
-    </ListBox>
+    </ColumnStack>
   );
 };
 
 export default FigureListComponent;
 
 /** ───────── styles ───────── */
-
-const ListBox = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(1.25),
-}));
 
 const Ticket = styled(Box, { shouldForwardProp: (prop) => prop !== 'checked' && prop !== 'clickable' })<{
   checked: boolean;
@@ -201,14 +195,6 @@ const Main = styled(Box)(({ theme }) => ({
   minWidth: 0,
   alignItems: 'center',
   padding: theme.spacing(1.75, 2.75),
-}));
-
-const Names = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flex: 1,
-  minWidth: 0,
-  flexDirection: 'column',
-  gap: theme.spacing(1),
 }));
 
 const FigureName = styled(ClampText)({

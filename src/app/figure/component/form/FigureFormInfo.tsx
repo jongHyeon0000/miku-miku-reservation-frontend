@@ -2,7 +2,7 @@ import { Controller, type UseFormReturn } from 'react-hook-form';
 import { Box, FormHelperText, InputBase, TextField, ToggleButton } from '@mui/material';
 import LinkOutlinedIcon from '@mui/icons-material/LinkOutlined';
 import { validateFigureMultiSelection, validateFigureName, validateFigureSelection } from '@/app/common/utils/ValidationUtils';
-import { InfoGroup, InfoGroupStack } from '@/app/figure/style/FigureInfo.style';
+import { InfoGroup, InfoGroupStack, PurchaseLinkBar } from '@/app/figure/style/FigureInfo.style';
 import FigurePickField from '@/app/figure/component/form/FigurePickField';
 import { FIGURE_REGISTER_STATUSES, FIGURE_STATUS_LABELS } from '@/app/figure/constant/figureStatus';
 import type { FigureFormOptions } from '@/app/figure/interface/form/FigureFormOptions';
@@ -185,7 +185,7 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
         </InfoGroup>
       </InfoGroupStack>
 
-      <LinkBar>
+      <PurchaseLinkBar as="div" dense>
         <LinkOutlinedIcon fontSize="small" color="disabled" />
         <InputBase
           fullWidth
@@ -193,7 +193,7 @@ const FigureFormInfo = ({ form, options, showStatus }: FigureFormInfoProps) => {
           inputRef={register('purchaseLink').ref}
           {...register('purchaseLink')}
         />
-      </LinkBar>
+      </PurchaseLinkBar>
     </ColumnCard>
   );
 };
@@ -206,16 +206,4 @@ const NameLine = styled('div')(({ theme }) => ({
   display: 'flex',
   alignItems: 'stretch',
   gap: theme.spacing(2),
-}));
-
-/** 구매 링크 띠 (상세의 구매 링크 띠와 같은 모양, 입력칸이 들어 있다). 카드가 길어져도 맨 아래에 붙는다 */
-const LinkBar = styled('div')(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.spacing(1.5),
-  marginTop: 'auto',
-  padding: theme.spacing(0.5, 2),
-  border: `1px dashed ${theme.palette.divider}`,
-  borderRadius: theme.shape.cardRadius,
-  '&:focus-within': { borderColor: theme.palette.primary.main },
 }));

@@ -3,7 +3,7 @@ import { ListItemIcon, Menu, MenuItem, Typography } from '@mui/material';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import { MenuButton } from '@/app/community/style/PostComment.style';
+import { MutedIconButton } from '@/app/common/style/CommonButton.style';
 
 interface PostCommentMenuProps {
   /** "수정"을 눌렀을 때 */
@@ -34,9 +34,9 @@ const PostCommentMenu = ({ onEdit, onDelete }: PostCommentMenuProps) => {
 
   return (
     <>
-      <MenuButton size="small" aria-label="댓글 메뉴" onClick={handleOpen}>
+      <MutedIconButton size="small" aria-label="댓글 메뉴" onClick={handleOpen}>
         <MoreVertIcon fontSize="inherit" />
-      </MenuButton>
+      </MutedIconButton>
       <Menu anchorEl={anchorEl} open={anchorEl !== null} onClose={handleClose}>
         <MenuItem onClick={handleEdit}>
           <ListItemIcon>

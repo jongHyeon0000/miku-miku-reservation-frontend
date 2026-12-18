@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, Typography } from '@mui/material'
-import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
+import { MutedIconButton, TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
 import { Row } from '@/app/common/style/CommonLayout.style'
 import { Highlight } from '@/app/common/style/CommonText.style'
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
+import MoreVertIcon from '@mui/icons-material/MoreVert'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 버튼을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -128,5 +130,25 @@ export const NotificationReadAllButton: Story = {
         모두 읽음 처리
       </TonalButton>
     </Row>
+  ),
+}
+
+/** 글 상세 댓글 줄 오른쪽 ⋮ 메뉴 버튼(community/component/comment/PostCommentMenu.tsx). 회색 아이콘 버튼 */
+export const CommentMenuButton: Story = {
+  name: '커뮤니티 > 글 상세 > 댓글 ⋮ 메뉴 버튼',
+  render: () => (
+    <MutedIconButton size="small" aria-label="댓글 메뉴">
+      <MoreVertIcon fontSize="inherit" />
+    </MutedIconButton>
+  ),
+}
+
+/** 관리자 커뮤니티 관리 탭 목록의 이름 수정 버튼(admin/component/AdminPostTabPanel.tsx). 옆 삭제 버튼(빨강)보다 약한 회색 */
+export const AdminPostTabEditButton: Story = {
+  name: '관리자 > 커뮤니티 관리 > 탭 목록 > 이름 수정 버튼',
+  render: () => (
+    <MutedIconButton size="small" aria-label="이름 수정">
+      <EditOutlinedIcon fontSize="small" />
+    </MutedIconButton>
   ),
 }
