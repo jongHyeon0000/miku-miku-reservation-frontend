@@ -30,12 +30,12 @@ const EmptyView = ({ message, description, action }: EmptyViewProps) => {
           <Typography variant="h6" component="p">
             {message}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {description}
           </Typography>
         </TextGroup>
       ) : (
-        <Typography color="text.secondary">{message}</Typography>
+        <Typography color="textSecondary">{message}</Typography>
       )}
       {action && <ActionSlot>{action}</ActionSlot>}
     </EmptyStack>

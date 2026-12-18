@@ -20,11 +20,11 @@ const FigureDetailDescription = ({ figure }: { figure: FigureDetail }) => {
         {figure.description ? (
           <HtmlView html={figure.description} />
         ) : (
-          <Typography color="text.secondary">등록된 설명이 없어요.</Typography>
+          <Typography color="textSecondary">등록된 설명이 없어요.</Typography>
         )}
       </Content>
 
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         등록 {formatDeadline(figure.createdAt)} · 수정 {formatDeadline(figure.updatedAt)}
       </Typography>
     </ColumnCard>

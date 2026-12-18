@@ -4,8 +4,8 @@ import CategoryChildPanel from '@/app/category/common/component/CategoryChildPan
 import type { CategoryPanelGroup } from '@/app/category/common/component/CategoryGroupItem';
 import CategoryGroupItem from '@/app/category/common/component/CategoryGroupItem';
 import type { CategoryLevel } from '@/app/category/common/constant/categoryAxes';
-import { PanelHeader, PanelTop, TreeLayout } from '@/app/category/common/style/CategoryPanel.style';
-import { Panel } from '@/app/common/style/CommonList.style';
+import { TreeLayout } from '@/app/category/common/style/CategoryPanel.style';
+import { Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { TonalDangerButton } from '@/app/common/style/CommonButton.style';
 import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
 

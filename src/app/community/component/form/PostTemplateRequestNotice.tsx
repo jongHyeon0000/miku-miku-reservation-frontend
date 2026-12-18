@@ -76,7 +76,7 @@ const NoticeBox = styled(Box)(({ theme }) => ({
 
 const NoticeTitle = styled('b')(({ theme }) => ({
   color: theme.palette.primary.main,
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   fontSize: theme.typography.body1.fontSize,
 }));
 
@@ -90,9 +90,9 @@ const NoticeList = styled('ul')(({ theme }) => ({
 }));
 
 /** 큰 항목의 글자 (굵게). 색과 크기는 목록을 따른다 */
-const Head = styled('b')({
-  fontWeight: 700,
-});
+const Head = styled('b')(({ theme }) => ({
+  fontWeight: theme.typography.fontWeightBold,
+}));
 
 /** 큰 항목 아래의 예시 목록 (- 표시) */
 const SubList = styled('ul')(({ theme }) => ({

@@ -63,7 +63,7 @@ const Label = styled(Pill)(({ theme }) => ({
   gap: theme.spacing(1.25),
   marginLeft: theme.spacing(-0.75),
   padding: theme.spacing(0.75, 2, 0.75, 2.25),
-  fontSize: '0.8125rem',
+  fontSize: theme.typography.meta.fontSize,
   backgroundColor: theme.palette.background.paper,
   border: `1px solid ${theme.palette.divider}`,
   borderLeft: 0,

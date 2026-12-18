@@ -89,7 +89,7 @@ const FigureFormSchedule = ({ form }: { form: UseFormReturn<FigureFormValues> })
       </Pair>
 
       <PriceColumn>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           총액 (자동 계산)
         </Typography>
         <PriceText size="lg">{formatPrice(total)}</PriceText>

@@ -3,10 +3,9 @@ import type { LinearProgressProps } from '@mui/material';
 import { Typography } from '@mui/material';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import { DetailList, ReceiptBox, SectionTitle, ToggleRow, TotalDivider, UsageBar } from '@/app/common/style/CommonCard.style';
 import { GroupStack, Row, SpreadRow } from '@/app/common/style/CommonLayout.style';
-import { Panel, PanelBody } from '@/app/common/style/CommonList.style';
+import { Panel, PanelBody, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { BoldText, LabelText, PriceText, ValueText } from '@/app/common/style/CommonText.style';
 import { formatPrice } from '@/app/common/utils/CommonUtils';
 import BudgetSpendingLine from '@/app/budget/component/BudgetSpendingLine';
@@ -95,13 +94,13 @@ const BudgetPeriodCard = ({ period, adjusts, spendings }: BudgetPeriodCardProps)
           {adjustOpen && (
             <DetailList>
               {adjusts.length === 0 && (
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="textSecondary">
                   증감 내역이 없어요.
                 </Typography>
               )}
               {adjusts.map((adjust) => (
                 <div key={adjust.budgetAdjustId}>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" color="textSecondary">
                     {formatBudgetDate(adjust.createdAt)}
                   </Typography>
                   <SpreadRow>
@@ -131,7 +130,7 @@ const BudgetPeriodCard = ({ period, adjusts, spendings }: BudgetPeriodCardProps)
           {spendingOpen && (
             <DetailList>
               {spendings.length === 0 && (
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" color="textSecondary">
                   이번 기간에 결제한 상품이 없어요.
                 </Typography>
               )}

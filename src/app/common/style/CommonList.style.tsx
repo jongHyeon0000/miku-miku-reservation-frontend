@@ -26,15 +26,43 @@ export const Panel = styled(Box)(({ theme }) => ({
   overflow: 'hidden',
 }));
 
+/** 패널 맨 위 칸(제목과 설명). 목록보다 어두운 면에 가는 금색 밑줄로 목록과 나눈다 */
+export const PanelTop = styled(Box)(({ theme }) => ({
+  backgroundColor: theme.palette.surfaceSunken,
+  borderBottom: `1px solid ${theme.palette.primary.main}`,
+}));
+
+/** 패널 맨 위 칸 안의 한 줄 (왼쪽 제목, 오른쪽 버튼). 분류, 예산, 템플릿 창, 빠른등록 후보 창, 관리자 탭 목록이 같이 쓴다 */
+export const PanelHeader = styled(SpreadRow)(({ theme }) => ({
+  padding: theme.spacing(1.5, 1, 1.5, 2),
+}));
+
 /** 패널 안 한 줄. 줄무늬와 마우스 올림 색이 있다 */
 export const RowBox = styled(SpreadRow)(({ theme }) => ({
-  padding: theme.spacing(1.5, 2),
+  padding: theme.spacing(theme.rowPadding.normal, 2),
   borderTop: `1px solid ${theme.palette.divider}`,
   /* 줄무늬: 같은 부모 안에서 홀수/짝수 줄 색을 번갈아 쓴다 (부모는 이 줄들만 담는 상자여야 한다) */
   '&:nth-of-type(odd)': { backgroundColor: theme.palette.rowStripe },
   '&:nth-of-type(even)': { backgroundColor: theme.palette.rowStripeAlt },
   '&:hover': { backgroundColor: theme.palette.rowHover },
 }));
+
+/** 눌러서 다른 곳으로 가는 줄 (알림 줄, 마이페이지 최근 글과 댓글 줄). 마우스를 올리면 손가락 모양이다 */
+export const ClickableRowBox = styled(RowBox)({
+  cursor: 'pointer',
+});
+
+/** 이름 한 줄짜리 좁은 줄 (분류 줄, 끌기 줄). 줄무늬, 선, 마우스 올림 색은 RowBox 그대로이고 위아래 여백만 좁다 */
+export const CompactRowBox = styled(RowBox)(({ theme }) => ({
+  paddingTop: theme.spacing(theme.rowPadding.compact),
+  paddingBottom: theme.spacing(theme.rowPadding.compact),
+}));
+
+/** 줄들만 담는 상자. 줄마다 오른쪽 칸(칩, 아이콘 버튼)이 달라도 모든 줄을 가장 높은 줄의 높이로 맞춘다 (관리자 탭 목록의 고정 탭 줄과 관리자 탭 줄) */
+export const EqualRowList = styled(Box)({
+  display: 'grid',
+  gridAutoRows: '1fr',
+});
 
 /** 패널 머리 칸 아래의 본문 묶음 (안쪽 여백을 두고 칸들을 세로로 쌓는다. 예산의 이번 기간, 예산 설정이 같이 쓴다) */
 export const PanelBody = styled(Box)(({ theme }) => ({
@@ -62,7 +90,7 @@ export const SelectAllLabel = styled(FormControlLabel)(({ theme }) => ({
   },
   '& .MuiFormControlLabel-label': {
     ...theme.typography.body2,
-    fontWeight: 700,
+    fontWeight: theme.typography.fontWeightBold,
   },
 }));
 
@@ -82,22 +110,20 @@ export const AddButton = styled(Button)(({ theme }) => ({
   width: '100%',
   padding: theme.spacing(1.5, 0),
   borderStyle: 'dashed',
-  borderColor: alpha(theme.palette.primary.main, 0.5),
+  borderColor: alpha(theme.palette.primary.main, theme.tint.line),
   '&:hover': { borderStyle: 'dashed' },
 }));
 
 /**
  * 끌어서 순서를 바꾸는 줄 (관리자 커뮤니티 탭 관리). useDragSort 의 dragRowProps 를 그대로 펼쳐 넣는다.
- * 줄무늬와 마우스 올림 색은 RowBox 를 물려받고, 이름 한 줄짜리라 위아래 여백만 좁다(분류 줄 CategoryRowBox 와 같은 값).
+ * 줄 모양은 좁은 줄(CompactRowBox)을 물려받는다.
  * 끄는 줄은 흐려지고(비활성 투명도), 놓을 자리는 줄 위나 아래에 포인트 색 선이 생긴다
  */
-export const DragRowBox = styled(RowBox, { shouldForwardProp: notDragState })<DragRowStateProps>(({ theme, dragging, dropEdge }) => {
+export const DragRowBox = styled(CompactRowBox, { shouldForwardProp: notDragState })<DragRowStateProps>(({ theme, dragging, dropEdge }) => {
   const lineOffset = dropEdge === 'top' ? DROP_LINE_WIDTH : -DROP_LINE_WIDTH;
   const dropLine = `inset 0 ${lineOffset}px 0 ${theme.palette.primary.main}`;
 
   return {
-    paddingTop: theme.spacing(1),
-    paddingBottom: theme.spacing(1),
     opacity: dragging ? theme.palette.action.disabledOpacity : 1,
     boxShadow: dropEdge !== null ? dropLine : 'none',
   };

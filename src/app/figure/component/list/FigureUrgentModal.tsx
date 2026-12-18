@@ -39,7 +39,7 @@ const FigureUrgentModal = ({ title, subtitle, figures, onClose, embedded = false
           <NotificationsActiveIcon color="error" />
           <UrgentTitle>{title}</UrgentTitle>
         </Row>
-        <BoldText color="text.secondary">{subtitle}</BoldText>
+        <BoldText color="textSecondary">{subtitle}</BoldText>
       </Header>
       <Content>
         <FigureListComponent figures={figures} blinkUrgent />

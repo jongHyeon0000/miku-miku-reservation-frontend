@@ -65,7 +65,7 @@ export const SceneText = styled(Box)(({ theme }) => ({
 * */
 export const SceneEyebrow = styled(Typography)(({ theme }) => ({
   color: theme.palette.primary.main,
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   letterSpacing: '0.14em',
 })) as typeof Typography;
 
@@ -136,5 +136,5 @@ export const SceneHint = styled(motion.div)(({ theme }) => ({
   flexDirection: 'column',
   alignItems: 'center',
   color: theme.palette.text.secondary,
-  fontSize: '0.75rem',
+  fontSize: theme.typography.caption.fontSize,
 }));

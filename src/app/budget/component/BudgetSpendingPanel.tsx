@@ -1,8 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Link, Typography } from '@mui/material';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import { GroupStack, Row, SpreadRow } from '@/app/common/style/CommonLayout.style';
-import { Panel, RowBox } from '@/app/common/style/CommonList.style';
+import { Panel, PanelHeader, PanelTop, RowBox } from '@/app/common/style/CommonList.style';
 import { LabelText, ValueText } from '@/app/common/style/CommonText.style';
 import { formatPrice } from '@/app/common/utils/CommonUtils';
 import { BUDGET_SPENDING_KIND_LABELS } from '@/app/budget/constant/budgetSpendingKind';
@@ -27,7 +26,7 @@ const BudgetSpendingPanel = ({ spendings }: { spendings: BudgetSpending[] }) => 
       <Box>
         {spendings.length === 0 && (
           <RowBox>
-            <Typography color="text.secondary">이번 기간에 결제한 상품이 없어요.</Typography>
+            <Typography color="textSecondary">이번 기간에 결제한 상품이 없어요.</Typography>
           </RowBox>
         )}
         {spendings.map((spending) => (

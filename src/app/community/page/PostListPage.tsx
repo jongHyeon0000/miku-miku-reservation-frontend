@@ -84,7 +84,7 @@ const PostListPage = () => {
           {authorFiltered && (
             <>
               {' '}
-              <Typography component="span" variant="inherit" color="text.secondary">
+              <Typography component="span" variant="inherit" color="textSecondary">
                 ›
               </Typography>{' '}
               <Typography component="span" variant="inherit" color="primary">

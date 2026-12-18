@@ -38,12 +38,12 @@ const UserCommentList = ({ userId }: { userId: number }) => {
     id: comment.postCommentId,
     main:
       comment.content === undefined ? (
-        <ClampText color="text.secondary">이미지만 있는 댓글이에요.</ClampText>
+        <ClampText color="textSecondary">이미지만 있는 댓글이에요.</ClampText>
       ) : (
         <ClampText>{comment.content}</ClampText>
       ),
     meta: (
-      <Typography variant="body2" color="text.secondary" noWrap>
+      <Typography variant="body2" color="textSecondary" noWrap>
         <Typography component="span" variant="body2" color="secondary">
           RE:
         </Typography>{' '}

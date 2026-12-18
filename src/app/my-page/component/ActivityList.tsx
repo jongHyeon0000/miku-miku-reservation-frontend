@@ -1,7 +1,6 @@
 import type { KeyboardEvent, ReactNode } from 'react';
 import { GroupStack } from '@/app/common/style/CommonLayout.style';
-import { PagerRow, Panel, RowBox } from '@/app/common/style/CommonList.style';
-import { styled } from '@mui/material/styles';
+import { ClickableRowBox, PagerRow, Panel } from '@/app/common/style/CommonList.style';
 
 /** 활동 목록의 한 줄 */
 export interface ActivityListItem {
@@ -43,7 +42,7 @@ const ActivityList = ({ items, onOpen, footer }: ActivityListProps) => {
   return (
     <Panel>
       {items.map((item) => (
-        <ActivityRow
+        <ClickableRowBox
           key={item.id}
           role="button"
           tabIndex={0}
@@ -54,7 +53,7 @@ const ActivityList = ({ items, onOpen, footer }: ActivityListProps) => {
             {item.main}
             {item.meta}
           </GroupStack>
-        </ActivityRow>
+        </ClickableRowBox>
       ))}
       {footer !== undefined && <PagerRow>{footer}</PagerRow>}
     </Panel>
@@ -62,8 +61,3 @@ const ActivityList = ({ items, onOpen, footer }: ActivityListProps) => {
 };
 
 export default ActivityList;
-
-/** 누르는 줄이라 마우스를 올리면 손가락 모양이 된다(커뮤니티 목록의 PostRow 와 같다) */
-const ActivityRow = styled(RowBox)({
-  cursor: 'pointer',
-});

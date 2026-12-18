@@ -22,6 +22,15 @@ export const GroupStack = styled(Box)(({ theme }) => ({
 }));
 
 /**
+* 큰 덩어리를 세로로 쌓는 칸 (글 상세의 버튼 줄, 글 카드, 댓글 카드). 덩어리 사이는 카드 사이 간격이다
+* */
+export const ColumnStack = styled(Box)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: theme.spacing(2),
+}));
+
+/**
 * 양 끝 정렬 한 줄 (왼쪽 묶음, 오른쪽 묶음). 필터 줄, 패널 머리글 등에 쓴다
 * */
 export const SpreadRow = styled(Box)(({ theme }) => ({

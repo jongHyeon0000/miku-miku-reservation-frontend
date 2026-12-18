@@ -27,7 +27,7 @@ const AuthCardLayout = ({ title, description, children, footer }: AuthCardLayout
           {title}
         </Typography>
         {description && (
-          <AuthDescription color="text.secondary">
+          <AuthDescription color="textSecondary">
             {description}
           </AuthDescription>
         )}

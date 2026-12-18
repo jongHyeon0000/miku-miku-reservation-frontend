@@ -39,7 +39,7 @@ const UserPostList = ({ user }: { user: UserProfile }) => {
     id: post.postId,
     main: <Typography noWrap>{post.title}</Typography>,
     meta: (
-      <Typography variant="body2" color="text.secondary" noWrap>
+      <Typography variant="body2" color="textSecondary" noWrap>
         조회 {post.viewCount} · 댓글 <Highlight>{post.commentCount}</Highlight> · {formatPostDate(post.createdAt)}
       </Typography>
     ),

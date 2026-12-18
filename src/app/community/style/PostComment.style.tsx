@@ -137,7 +137,7 @@ export const HiddenText = styled(CommentText)(({ theme }) => ({
 export const MentionText = styled('span')(({ theme }) => ({
   marginRight: theme.spacing(0.5),
   color: theme.palette.secondary.main,
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
 }));
 
 /**

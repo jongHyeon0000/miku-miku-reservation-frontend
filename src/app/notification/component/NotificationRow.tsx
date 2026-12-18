@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { Box, Typography } from '@mui/material';
-import { RowBox } from '@/app/common/style/CommonList.style';
+import { ClickableRowBox } from '@/app/common/style/CommonList.style';
 import { BoldText, ClampText, ValueText } from '@/app/common/style/CommonText.style';
 import { formatPostDate } from '@/app/community/utils/PostUtils';
 import type { Notification } from '@/app/notification/interface/Notification';
@@ -32,7 +32,7 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
   };
 
   return (
-    <ClickableRow role="button" tabIndex={0} onClick={() => onOpen(notification)} onKeyDown={handleKeyDown}>
+    <ClickableRowBox role="button" tabIndex={0} onClick={() => onOpen(notification)} onKeyDown={handleKeyDown}>
       <TextStack>
         {view.name !== null && <NameText read={notification.isRead}>{view.name}</NameText>}
         <MessageText variant="body2" read={notification.isRead}>
@@ -52,22 +52,17 @@ const NotificationRow = ({ notification, onOpen }: NotificationRowProps) => {
             </Line>
           ))}
         </MessageText>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           {formatPostDate(notification.createdAt)}
         </Typography>
       </TextStack>
-    </ClickableRow>
+    </ClickableRowBox>
   );
 };
 
 export default NotificationRow;
 
 /** ───────── styles ───────── */
-
-/** 누르는 줄. 마우스를 올리면 손가락 모양 (같은 모양이 ActivityRow, PostRow 에도 있어 알림 작업 뒤 공통으로 모은다) */
-const ClickableRow = styled(RowBox)({
-  cursor: 'pointer',
-});
 
 /** 상품 이름, 문장, 날짜를 줄 간격 없이 세로로 쌓는다 */
 const TextStack = styled(Box)({
@@ -81,7 +76,7 @@ const TextStack = styled(Box)({
 const NameText = styled(ValueText, { shouldForwardProp: (prop) => prop !== 'read' })<{ read: boolean }>(({ theme, read }) => ({
   ...theme.typography.body2,
   display: 'block',
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   color: read ? theme.palette.text.secondary : theme.palette.text.primary,
 }));
 

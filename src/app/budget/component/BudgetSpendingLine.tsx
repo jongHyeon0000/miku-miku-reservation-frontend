@@ -13,10 +13,10 @@ const BudgetSpendingLine = ({ spending }: { spending: BudgetSpending }) => {
   return (
     <div>
       <Row>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {formatBudgetDate(spending.paidDate)}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" color="textSecondary">
           {BUDGET_SPENDING_KIND_LABELS[spending.kind]}
         </Typography>
       </Row>

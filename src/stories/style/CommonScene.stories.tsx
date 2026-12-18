@@ -77,7 +77,7 @@ export const IntroWideScene: Story = {
         <SceneDemo>
           <FieldStack>
             <Typography variant="h6">샘플 넓은 데모 영역</Typography>
-            <Typography color="text.secondary">탭과 버튼 줄처럼 폭이 넓은 데모가 들어가요.</Typography>
+            <Typography color="textSecondary">탭과 버튼 줄처럼 폭이 넓은 데모가 들어가요.</Typography>
           </FieldStack>
         </SceneDemo>
       </SceneInner>

@@ -1,7 +1,7 @@
 import type { KeyboardEvent } from 'react';
 import { Box, Typography } from '@mui/material';
 import PageNumbers from '@/app/common/component/PageNumbers';
-import { PagerRow, Panel, RowBox } from '@/app/common/style/CommonList.style';
+import { ClickableRowBox, PagerRow, Panel } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
@@ -57,8 +57,8 @@ const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangeP
           if (item.status !== 'NORMAL') {
             return (
               <HiddenRow key={item.postId}>
-                <TitleCell color="text.secondary">{HIDDEN_TEXT[item.status]}</TitleCell>
-                <DateCell variant="body2" color="text.secondary">
+                <TitleCell color="textSecondary">{HIDDEN_TEXT[item.status]}</TitleCell>
+                <DateCell variant="body2" color="textSecondary">
                   {formatPostDate(item.createdAt)}
                 </DateCell>
               </HiddenRow>
@@ -88,13 +88,13 @@ const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangeP
                 )}
                 <CommentCount>[{item.commentCount}]</CommentCount>
               </TitleCell>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {item.authorName}
               </Typography>
-              <ViewCell variant="body2" color="text.secondary">
+              <ViewCell variant="body2" color="textSecondary">
                 조회 {item.viewCount}
               </ViewCell>
-              <DateCell variant="body2" color="text.secondary">
+              <DateCell variant="body2" color="textSecondary">
                 {formatPostDate(item.createdAt)}
               </DateCell>
             </PostRow>
@@ -117,12 +117,11 @@ const PostGrid = styled(Box)({
 });
 
 /** 한 줄이 PostGrid 의 칸을 그대로 쓰게 한다 */
-const PostRow = styled(RowBox)(({ theme }) => ({
+const PostRow = styled(ClickableRowBox)(({ theme }) => ({
   display: 'grid',
   gridTemplateColumns: 'subgrid',
   gridColumn: '1 / -1',
   columnGap: theme.spacing(2),
-  cursor: 'pointer',
 }));
 
 /** 눌리지 않는 줄. 마우스를 올려도 줄무늬 색이 그대로다 */
@@ -148,7 +147,7 @@ const TitleCell = styled(Typography)({
 
 const CommentCount = styled(Highlight)(({ theme }) => ({
   marginLeft: theme.spacing(0.75),
-  fontSize: '0.8125rem',
+  fontSize: theme.typography.meta.fontSize,
 }));
 
 const ViewCell = styled(Typography)({

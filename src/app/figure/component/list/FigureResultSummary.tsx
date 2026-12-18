@@ -19,7 +19,7 @@ interface FigureResultSummaryProps {
  */
 const FigureResultSummary = ({ count, totalPrice, paidAmount }: FigureResultSummaryProps) => {
   return (
-    <Summary color="text.secondary" variant="body2">
+    <Summary color="textSecondary" variant="body2">
       총 <Highlight>{count}</Highlight>개 표시 중 · 합계 <Highlight>{formatPrice(totalPrice)}</Highlight> · 구매액 <Highlight>{formatPrice(paidAmount)}</Highlight>
     </Summary>
   );

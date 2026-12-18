@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { Button, Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';
 import CategoryRow from '@/app/category/common/component/CategoryRow';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import type { Template } from '@/app/category/template/interface/Template';
 import type { TemplateImportGroup, TemplateImportItem, TemplateImportPreview } from '@/app/category/template/interface/TemplateImportPreview';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { SelectableCard } from '@/app/common/style/CommonCard.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
 import { TripleGrid } from '@/app/common/style/CommonLayout.style';
-import { Panel } from '@/app/common/style/CommonList.style';
+import { Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { Highlight, LabelText } from '@/app/common/style/CommonText.style';
 
 /** 확인 창이 보여 주는 목록 (전체는 한 그룹 안에서 추가 항목 뒤에 제외 항목이 이어진다) */

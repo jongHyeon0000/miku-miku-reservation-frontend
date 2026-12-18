@@ -123,10 +123,10 @@ export const SelectableCard = styled(ButtonBase, { shouldForwardProp: (prop) => 
     textAlign: 'left',
     font: 'inherit',
     color: 'inherit',
-    backgroundColor: selected ? alpha(theme.palette.primary.main, 0.1) : theme.palette.background.paper,
+    backgroundColor: selected ? alpha(theme.palette.primary.main, theme.tint.soft) : theme.palette.background.paper,
     border: `1px solid ${selected ? theme.palette.primary.main : theme.palette.lineSubtle}`,
     borderRadius: theme.shape.cardRadius,
-    '&:hover': { backgroundColor: selected ? alpha(theme.palette.primary.main, 0.16) : theme.palette.rowHover },
+    '&:hover': { backgroundColor: selected ? alpha(theme.palette.primary.main, theme.tint.softHover) : theme.palette.rowHover },
     '&.Mui-disabled': { opacity: 0.4 },
   }),
 );

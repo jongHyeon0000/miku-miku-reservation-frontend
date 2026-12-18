@@ -57,15 +57,58 @@ declare module '@mui/material/styles' {
   interface TypographyVariants {
     /** 가격, 날짜, 라벨처럼 숫자를 또렷하게 보여 줄 때 */
     mono: CSSProperties
+    /** 칩, 개수, 작은 안내처럼 본문(body2)보다 한 단계 작은 글자 (크기만 정한다) */
+    meta: CSSProperties
+    /** 강조 글자(Highlight)의 굵기. Medium(500)과 Bold(700) 사이 */
+    fontWeightSemiBold: number
   }
   interface TypographyVariantsOptions {
     mono?: CSSProperties
+    meta?: CSSProperties
+    fontWeightSemiBold?: number
   }
+  interface Theme {
+    /** 포인트 색을 옅게 깔 때의 투명도 단계. alpha(색, theme.tint.xxx) 로 쓴다 */
+    tint: Tint
+    /** 목록 줄의 위아래 여백 단계 (theme.spacing 칸 수) */
+    rowPadding: RowPadding
+  }
+  interface ThemeOptions {
+    tint?: Tint
+    rowPadding?: RowPadding
+  }
+}
+
+/** 투명도 단계. 이 밖의 값을 새로 쓰지 않는다 */
+interface Tint {
+  /** 옅은 바탕 (선택한 칸, 강조 줄, 끌어 놓을 자리) */
+  soft: number
+  /** 옅은 바탕에 마우스를 올렸을 때 */
+  softHover: number
+  /** 은은한 버튼 바탕 (TonalButton, 고른 쪽 번호, 켜진 에디터 버튼) */
+  tonal: number
+  /** 은은한 버튼에 마우스를 올렸을 때 */
+  tonalHover: number
+  /** 색 테두리 (점선 추가 칸, 검색된 항목 칩) */
+  line: number
+  /** 그림 위 덮개 (썸네일 위 버튼 바탕) */
+  scrim: number
+  /** 그림 위 덮개에 마우스를 올렸을 때 */
+  scrimHover: number
+}
+
+/** 목록 줄 위아래 여백 단계 (theme.spacing 칸 수) */
+interface RowPadding {
+  /** 보통 줄 (RowBox: 글과 버튼이 섞인 줄) */
+  normal: number
+  /** 좁은 줄 (이름 한 줄짜리: 분류 줄, 끌기 줄) */
+  compact: number
 }
 
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     mono: true
+    meta: true
   }
 }
 
@@ -97,6 +140,8 @@ const theme = createTheme({
     menuHover: '#4a418f',
   },
   shape: { borderRadius: 8, cardRadius: 12, pillRadius: 999 },
+  tint: { soft: 0.12, softHover: 0.18, tonal: 0.26, tonalHover: 0.38, line: 0.5, scrim: 0.75, scrimHover: 0.95 },
+  rowPadding: { normal: 1.5, compact: 1 },
   typography: {
     fontFamily: FONT_BODY,
     h1: { fontFamily: FONT_DISPLAY, fontWeight: 400 },
@@ -107,6 +152,8 @@ const theme = createTheme({
     h6: { fontFamily: FONT_DISPLAY, fontWeight: 400 },
     button: { fontWeight: 500, textTransform: 'none' },
     mono: { fontFamily: FONT_MONO, fontSize: '0.875rem', letterSpacing: '0.02em' },
+    meta: { fontSize: '0.8125rem' },
+    fontWeightSemiBold: 600,
   },
   components: {
     MuiCssBaseline: {

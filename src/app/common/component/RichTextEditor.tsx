@@ -299,7 +299,7 @@ const Toolbar = styled(Box)(({ theme }) => ({
 const ToolIconButton = styled(IconButton, { shouldForwardProp: (prop) => prop !== 'active' })<{ active: boolean }>(
   ({ theme, active }) => ({
     color: active ? theme.palette.primary.main : theme.palette.text.primary,
-    backgroundColor: active ? alpha(theme.palette.primary.main, 0.26) : 'transparent',
+    backgroundColor: active ? alpha(theme.palette.primary.main, theme.tint.tonal) : 'transparent',
   }),
 );
 

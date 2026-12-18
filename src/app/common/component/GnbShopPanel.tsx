@@ -80,7 +80,7 @@ const PanelRoot = styled('div')(({ theme }) => ({
 const GroupName = styled('div')(({ theme }) => ({
   padding: theme.spacing(0.75, 1.5, 0.75, 0),
   color: theme.palette.primary.main,
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   whiteSpace: 'nowrap',
 }));
 

@@ -36,9 +36,9 @@ const ThemedPagination = styled(Pagination)(({ theme }) => ({
     '&.MuiPaginationItem-previousNext': { color: theme.palette.text.secondary },
     '&.Mui-selected': {
       color: theme.palette.primary.main,
-      fontWeight: 700,
-      backgroundColor: alpha(theme.palette.primary.main, 0.26),
-      '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.38) },
+      fontWeight: theme.typography.fontWeightBold,
+      backgroundColor: alpha(theme.palette.primary.main, theme.tint.tonal),
+      '&:hover': { backgroundColor: alpha(theme.palette.primary.main, theme.tint.tonalHover) },
     },
   },
 }));

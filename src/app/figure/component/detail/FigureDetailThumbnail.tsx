@@ -48,8 +48,8 @@ const Badges = styled(Box)(({ theme }) => ({
 const StatusBadge = styled(Pill)(({ theme }) => ({
   padding: theme.spacing(0.125, 1),
   color: theme.palette.primary.contrastText,
-  fontSize: '0.75rem',
-  fontWeight: 700,
+  fontSize: theme.typography.caption.fontSize,
+  fontWeight: theme.typography.fontWeightBold,
   backgroundColor: theme.palette.primary.main,
 }));
 

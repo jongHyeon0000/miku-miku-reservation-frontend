@@ -10,6 +10,7 @@ import {
   LabelText,
   LabelValueGrid,
   LabelValueRow,
+  MediumText,
   PriceColumn,
   PriceText,
   ValueText,
@@ -29,7 +30,7 @@ type Story = StoryObj
 export const ResultSummary: Story = {
   name: '상품 목록 > 위 > 결과 요약',
   render: () => (
-    <Typography color="text.secondary" variant="body2">
+    <Typography color="textSecondary" variant="body2">
       총 <Highlight>12</Highlight>개 표시 중 · 합계 <Highlight>1,234,000원</Highlight> · 구매액 <Highlight>560,000원</Highlight>
     </Typography>
   ),
@@ -39,7 +40,7 @@ export const ResultSummary: Story = {
 export const SelectedCount: Story = {
   name: '목록 > 선택 도구줄 > 선택 개수',
   render: () => (
-    <Typography color="text.secondary" variant="body2">
+    <Typography color="textSecondary" variant="body2">
       <Highlight>3개</Highlight> 선택
     </Typography>
   ),
@@ -101,7 +102,7 @@ export const FigureCardStub: Story = {
       </LabelValueGrid>
       <PriceColumn>
         <PriceText>180,000원</PriceText>
-        <Typography variant="mono" color="text.secondary" noWrap>
+        <Typography variant="mono" color="textSecondary" noWrap>
           90,000원 × 2
         </Typography>
       </PriceColumn>
@@ -126,7 +127,7 @@ export const FigureDetailSchedule: Story = {
       </LabelValueGrid>
       <PriceColumn>
         <PriceText size="lg">180,000원</PriceText>
-        <Typography variant="mono" color="text.secondary">
+        <Typography variant="mono" color="textSecondary">
           90,000원 × 2개 · 예약금 20,000원
         </Typography>
       </PriceColumn>
@@ -141,7 +142,7 @@ export const FigureFormTotal: Story = {
     <SpreadCard>
       <span />
       <PriceColumn>
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           총액 (자동 계산)
         </Typography>
         <PriceText size="lg">180,000원</PriceText>
@@ -217,7 +218,7 @@ export const BoldName: Story = {
 /** 임박 상품 알림 창의 부제목(figure/component/list/FigureUrgentModal.tsx). 굵은 글자를 흐린 색으로 */
 export const UrgentSubtitle: Story = {
   name: '임박 알림 창 > 위 > 부제목',
-  render: () => <BoldText color="text.secondary">예약마감이 한 달 안으로 남은 상품이에요.</BoldText>,
+  render: () => <BoldText color="textSecondary">예약마감이 한 달 안으로 남은 상품이에요.</BoldText>,
 }
 
 /** 예산 관리 이번 기간 카드(budget/component/BudgetPeriodCard.tsx)의 남은 돈. 지출이 총 예산을 넘어 음수가 되면 빨간색이다 */
@@ -258,4 +259,10 @@ export const NotificationDeadlineText: Story = {
       </ClampText>
     </ColumnCard>
   ),
+}
+
+/** 관리자 커뮤니티 관리 탭 목록의 고정 탭 이름(admin/component/AdminPostTabPanel.tsx). 굵은 관리자 탭 이름보다 한 단계 약한 중간 굵기, 흐린 글자 */
+export const AdminFixedTabName: Story = {
+  name: '관리자 > 커뮤니티 관리 > 탭 목록 > 고정 탭 이름',
+  render: () => <MediumText color="textSecondary">템플릿 신청</MediumText>,
 }

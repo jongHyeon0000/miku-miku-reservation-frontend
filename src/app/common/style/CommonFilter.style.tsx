@@ -5,7 +5,7 @@ import { alpha, styled } from '@mui/material/styles';
 export const FilterButton = styled(Button, { shouldForwardProp: (prop) => prop !== 'filled' })<{ filled?: boolean }>(
   ({ theme, filled = false }) => ({
     flexShrink: 0,
-    fontWeight: 400,
+    fontWeight: theme.typography.fontWeightRegular,
     color: filled ? theme.palette.primary.main : theme.palette.text.primary,
     borderColor: filled ? theme.palette.primary.main : theme.palette.divider,
     backgroundColor: theme.palette.background.paper,
@@ -67,10 +67,10 @@ export const FilterItem = styled(ListItemButton, { shouldForwardProp: (prop) => 
     '&:hover': { backgroundColor: theme.palette.menuHover },
     '&.Mui-selected, &.Mui-selected:hover': {
       color: theme.palette.primary.main,
-      backgroundColor: open ? theme.palette.menuOpen : alpha(theme.palette.primary.main, 0.16),
+      backgroundColor: open ? theme.palette.menuOpen : alpha(theme.palette.primary.main, theme.tint.soft),
     },
-    '&.Mui-selected .MuiListItemText-primary': { fontWeight: 700 },
-    '&.Mui-selected::after': { content: '"✓"', marginLeft: theme.spacing(1), fontSize: '0.75rem' },
+    '&.Mui-selected .MuiListItemText-primary': { fontWeight: theme.typography.fontWeightBold },
+    '&.Mui-selected::after': { content: '"✓"', marginLeft: theme.spacing(1), fontSize: theme.typography.caption.fontSize },
   }),
 );
 
@@ -110,7 +110,7 @@ export const FilterSearchInput = styled(InputBase)(({ theme }) => ({
 * */
 export const FilterResetButton = styled(Button)(({ theme }) => ({
   flexShrink: 0,
-  fontWeight: 400,
+  fontWeight: theme.typography.fontWeightRegular,
   color: theme.palette.text.secondary,
   borderColor: theme.palette.divider,
   '&:hover': { color: theme.palette.primary.main, borderColor: theme.palette.primary.main },

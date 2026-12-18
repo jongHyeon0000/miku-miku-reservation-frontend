@@ -53,7 +53,7 @@ const FigureDetailSchedule = ({ figure }: { figure: FigureDetail }) => {
 
       <PriceColumn>
         <PriceText size="lg">{formatPrice(getTotalPrice(figure))}</PriceText>
-        <Typography variant="mono" color="text.secondary">
+        <Typography variant="mono" color="textSecondary">
           {formatPrice(figure.price)} × {figure.quantity}개
           {figure.depositAmount !== null && ` · 예약금 ${formatPrice(figure.depositAmount)}`}
         </Typography>
@@ -72,11 +72,11 @@ const Dates = styled(LabelValueGrid)(({ theme }) => ({
   gridTemplateColumns: 'auto 1fr auto 1fr',
   rowGap: theme.spacing(0.75),
   marginBottom: theme.spacing(2.5),
-  fontWeight: 500,
+  fontWeight: theme.typography.fontWeightMedium,
 }));
 
 const Label = styled(LabelText)(({ theme }) => ({
   fontFamily: theme.typography.fontFamily,
-  fontWeight: 400,
+  fontWeight: theme.typography.fontWeightRegular,
   whiteSpace: 'nowrap',
 }));

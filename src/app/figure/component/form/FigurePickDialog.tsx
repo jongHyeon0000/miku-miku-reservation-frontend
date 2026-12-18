@@ -89,7 +89,7 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
           )}
 
           {pageItems.length === 0 ? (
-            <EmptyText color="text.secondary">
+            <EmptyText color="textSecondary">
               검색 결과가 없어요.
             </EmptyText>
           ) : (
@@ -115,7 +115,7 @@ const FigurePickDialog = ({ title, items, selectedIds, multiple, onSelect, onClo
         </DialogFieldStack>
       </DialogContent>
       <FormActions>
-        {multiple && <Typography color="text.secondary">{checkedIds.length}개 선택됨</Typography>}
+        {multiple && <Typography color="textSecondary">{checkedIds.length}개 선택됨</Typography>}
         <TonalButton onClick={onClose}>닫기</TonalButton>
         {multiple && (
           <Button variant="contained" onClick={() => onSelect(checkedIds)}>
@@ -150,7 +150,7 @@ const Card = styled(ButtonBase, { shouldForwardProp: (prop) => prop !== 'selecte
     gap: theme.spacing(1),
     padding: theme.spacing(1.75, 0.75, 1.25),
     textAlign: 'center',
-    backgroundColor: selected ? alpha(theme.palette.primary.main, 0.14) : theme.palette.surfaceRaised,
+    backgroundColor: selected ? alpha(theme.palette.primary.main, theme.tint.soft) : theme.palette.surfaceRaised,
     border: `1px solid ${selected ? theme.palette.primary.main : theme.palette.lineSubtle}`,
     borderRadius: theme.shape.cardRadius,
   }),

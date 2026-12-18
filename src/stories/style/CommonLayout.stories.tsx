@@ -4,7 +4,7 @@ import { Button, Link, Typography } from '@mui/material'
 import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
 import { ColumnCard, MediaCard, SelectableCard, SpreadCard } from '@/app/common/style/CommonCard.style'
 import { FieldStack } from '@/app/common/style/CommonForm.style'
-import { EndRow, GroupStack, Row, SideColumn, SpreadRow, SplitLayout, TripleGrid } from '@/app/common/style/CommonLayout.style'
+import { ColumnStack, EndRow, GroupStack, Row, SideColumn, SpreadRow, SplitLayout, TripleGrid } from '@/app/common/style/CommonLayout.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 배치 틀을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -209,15 +209,15 @@ export const BudgetIntroKeyPoints: Story = {
     <TripleGrid>
       <ColumnCard>
         <Typography variant="h6" color="primary">내 기간으로</Typography>
-        <Typography variant="body2" color="text.secondary">월급날 같은 시작일부터 한 달 기간이 자동으로 이어져요.</Typography>
+        <Typography variant="body2" color="textSecondary">월급날 같은 시작일부터 한 달 기간이 자동으로 이어져요.</Typography>
       </ColumnCard>
       <ColumnCard>
         <Typography variant="h6" color="primary">남은 돈 한눈에</Typography>
-        <Typography variant="body2" color="text.secondary">기본 예산, 보너스와 경조사, 지출을 합쳐 남은 돈을 보여 줘요.</Typography>
+        <Typography variant="body2" color="textSecondary">기본 예산, 보너스와 경조사, 지출을 합쳐 남은 돈을 보여 줘요.</Typography>
       </ColumnCard>
       <ColumnCard>
         <Typography variant="h6" color="primary">상품과 자동 연동</Typography>
-        <Typography variant="body2" color="text.secondary">구매완료로 바꾸면 지출에 잡히고, 예산을 넘으면 미리 알려 줘요.</Typography>
+        <Typography variant="body2" color="textSecondary">구매완료로 바꾸면 지출에 잡히고, 예산을 넘으면 미리 알려 줘요.</Typography>
       </ColumnCard>
     </TripleGrid>
   ),
@@ -229,15 +229,15 @@ export const TemplateImportCountCards: Story = {
   render: () => (
     <TripleGrid>
       <SelectableCard selected>
-        <Typography variant="body2" color="text.secondary">전체</Typography>
+        <Typography variant="body2" color="textSecondary">전체</Typography>
         <Typography variant="h5">10개</Typography>
       </SelectableCard>
       <SelectableCard>
-        <Typography variant="body2" color="text.secondary">추가 항목</Typography>
+        <Typography variant="body2" color="textSecondary">추가 항목</Typography>
         <Typography variant="h5" color="primary">6개</Typography>
       </SelectableCard>
       <SelectableCard>
-        <Typography variant="body2" color="text.secondary">제외 항목</Typography>
+        <Typography variant="body2" color="textSecondary">제외 항목</Typography>
         <Typography variant="h5">4개</Typography>
       </SelectableCard>
     </TripleGrid>
@@ -254,5 +254,25 @@ export const NotificationPopoverHead: Story = {
       </Typography>
       <TonalButton size="small">모두 읽음 처리</TonalButton>
     </SpreadRow>
+  ),
+}
+
+/** 글 상세(community/page/PostDetailPage.tsx)의 세로 쌓기. 위 버튼 줄, 글 카드, 댓글 카드를 카드 사이 간격으로 쌓는다 */
+export const PostDetailColumn: Story = {
+  name: '커뮤니티 > 글 상세 > 버튼 줄, 글 카드, 댓글 카드 쌓기',
+  render: () => (
+    <ColumnStack>
+      <SpreadRow>
+        <Button variant="outlined" color="inherit">
+          목록으로
+        </Button>
+      </SpreadRow>
+      <ColumnCard>
+        <Typography>샘플 글 카드</Typography>
+      </ColumnCard>
+      <ColumnCard>
+        <Typography>샘플 댓글 카드</Typography>
+      </ColumnCard>
+    </ColumnStack>
   ),
 }

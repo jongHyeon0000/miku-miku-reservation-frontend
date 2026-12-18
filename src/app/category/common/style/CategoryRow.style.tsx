@@ -1,6 +1,6 @@
 import { Box, IconButton, ListItemButton, Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
-import { RowBox } from '@/app/common/style/CommonList.style';
+import { CompactRowBox } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText } from '@/app/common/style/CommonText.style';
 
@@ -19,24 +19,17 @@ interface HighlightedProps {
 const notHighlighted = (prop: PropertyKey) => prop !== 'highlighted';
 
 /**
- * 분류 한 줄. 설명 줄이 없어 이름 한 줄이므로 위아래 여백만 RowBox 보다 좁다.
- * 좌우 여백, 줄무늬, 위쪽 선, 마우스 올림 색은 RowBox 를 그대로 물려받는다(공통 RowBox 는 바뀌지 않는다).
+ * 분류 한 줄. 설명 줄이 없는 이름 한 줄이라 공통 좁은 줄(CompactRowBox)을 물려받는다.
  * highlighted 면 줄무늬 대신 포인트 색을 옅게 깔고, 마우스를 올리면 조금 더 진해진다
  */
-export const CategoryRowBox = styled(RowBox, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
-  const padding = {
-    paddingTop: theme.spacing(1),
-    paddingBottom: theme.spacing(1),
-  };
-
+export const CategoryRowBox = styled(CompactRowBox, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
   if (!highlighted) {
-    return padding;
+    return {};
   }
 
   return {
-    ...padding,
-    '&:nth-of-type(odd), &:nth-of-type(even)': { backgroundColor: alpha(theme.palette.primary.main, 0.12) },
-    '&:hover': { backgroundColor: alpha(theme.palette.primary.main, 0.18) },
+    '&:nth-of-type(odd), &:nth-of-type(even)': { backgroundColor: alpha(theme.palette.primary.main, theme.tint.soft) },
+    '&:hover': { backgroundColor: alpha(theme.palette.primary.main, theme.tint.softHover) },
   };
 });
 
@@ -48,7 +41,7 @@ export const RowThumb = styled(ThumbAvatar, { shouldForwardProp: notHighlighted 
 
   return {
     color: theme.palette.primary.main,
-    backgroundColor: alpha(theme.palette.primary.main, 0.26),
+    backgroundColor: alpha(theme.palette.primary.main, theme.tint.tonal),
   };
 });
 
@@ -79,7 +72,7 @@ export const RowMetaText = styled(Typography)(({ theme }) => ({
   flexShrink: 0,
   whiteSpace: 'nowrap',
   /* 옆 검색 칩 글자와 같은 크기. 1배 화면에서 이름과 글자 높이 차이가 짝수 칸이 되어 가운데가 정확히 맞는다 */
-  fontSize: '0.8125rem',
+  fontSize: theme.typography.meta.fontSize,
   color: theme.palette.text.secondary,
 })) as typeof Typography;
 

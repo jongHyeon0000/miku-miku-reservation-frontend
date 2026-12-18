@@ -101,7 +101,7 @@ const FigureDetailInfo = ({ figure, options }: FigureDetailInfoProps) => {
 
       <PurchaseLink href={figure.purchaseLink} target="_blank" rel="noopener noreferrer">
         <LinkOutlinedIcon fontSize="small" color="disabled" />
-        <LinkText noWrap color="text.secondary">
+        <LinkText noWrap color="textSecondary">
           {figure.purchaseLink}
         </LinkText>
         <LinkAction>
@@ -145,6 +145,6 @@ const LinkAction = styled('span')(({ theme }) => ({
   alignItems: 'center',
   gap: theme.spacing(0.5),
   color: theme.palette.primary.main,
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   whiteSpace: 'nowrap',
 }));

@@ -86,7 +86,7 @@ const PostCommentItem = ({ comment, hasReplies, onReply, onEdit, onDelete, flash
           {hasReplies && <Rail />}
         </AvatarColumn>
         <CommentBody>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             {formatPostDate(comment.createdAt)}
           </Typography>
           <HiddenText>{HIDDEN_TEXT[comment.status]}</HiddenText>

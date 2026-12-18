@@ -1,8 +1,7 @@
 import { Fragment, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
-import { AddButton, AddRow, Panel, RowBox } from '@/app/common/style/CommonList.style';
+import { AddButton, AddRow, Panel, PanelHeader, PanelTop, RowBox } from '@/app/common/style/CommonList.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import BudgetAdjustForm from '@/app/budget/component/BudgetAdjustForm';
@@ -79,7 +78,7 @@ const BudgetAdjustPanel = ({ adjusts }: { adjusts: BudgetAdjust[] }) => {
       <Box>
         {adjusts.length === 0 && (
           <RowBox>
-            <Typography color="text.secondary">증감 내역이 없어요.</Typography>
+            <Typography color="textSecondary">증감 내역이 없어요.</Typography>
           </RowBox>
         )}
         {adjusts.map((adjust) => (

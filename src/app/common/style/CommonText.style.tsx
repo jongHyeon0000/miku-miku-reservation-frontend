@@ -6,7 +6,7 @@ import { styled } from '@mui/material/styles';
 * */
 export const Highlight = styled('b')(({ theme }) => ({
   color: theme.palette.primary.main,
-  fontWeight: 600,
+  fontWeight: theme.typography.fontWeightSemiBold,
 }));
 
 /**
@@ -26,7 +26,7 @@ export const ValueText = styled('span', { shouldForwardProp: (prop) => prop !== 
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
   color: negative ? theme.palette.error.main : theme.palette.text.primary,
-  fontWeight: 500,
+  fontWeight: theme.typography.fontWeightMedium,
 }));
 
 /**
@@ -54,7 +54,7 @@ export const PriceText = styled(Typography, { shouldForwardProp: (prop) => prop 
 }>(({ theme, size = 'md', negative = false }) => ({
   ...theme.typography.mono,
   fontSize: size === 'lg' ? '1.9375rem' : '1.25rem',
-  fontWeight: 700,
+  fontWeight: theme.typography.fontWeightBold,
   color: negative ? theme.palette.error.main : theme.palette.primary.main,
 }));
 
@@ -79,8 +79,15 @@ export const ClampText = styled(Typography)({
 }) as typeof Typography;
 
 /**
+* 중간 굵기 글자 (관리자 탭 목록의 고정 탭 이름처럼 굵은 이름 옆에서 한 단계 약하게 보일 이름)
+* */
+export const MediumText = styled(Typography)(({ theme }) => ({
+  fontWeight: theme.typography.fontWeightMedium,
+})) as typeof Typography;
+
+/**
 * 굵은 일반 글자 (목록 항목 이름, 부제목 등)
 * */
-export const BoldText = styled(Typography)({
-  fontWeight: 700,
-}) as typeof Typography;
+export const BoldText = styled(Typography)(({ theme }) => ({
+  fontWeight: theme.typography.fontWeightBold,
+})) as typeof Typography;

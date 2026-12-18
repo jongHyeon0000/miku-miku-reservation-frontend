@@ -20,7 +20,7 @@ const ErrorView = ({ message, onRetry }: ErrorViewProps) => {
       <StateIcon>
         <ErrorOutlinedIcon fontSize="inherit" color="error" />
       </StateIcon>
-      <Typography color="text.secondary">{message}</Typography>
+      <Typography color="textSecondary">{message}</Typography>
       {onRetry && (
         <Button variant="outlined" onClick={onRetry}>
           다시 시도

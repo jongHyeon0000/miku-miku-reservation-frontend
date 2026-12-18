@@ -51,7 +51,7 @@ const WelcomeIntroStartScene = ({ from }: { from?: Location }) => {
           </Row>
         </motion.div>
         <motion.div variants={cardEnterVariants} initial="hidden" animate={animate} custom={4}>
-          <Typography color="text.secondary">
+          <Typography color="textSecondary">
             <Link component={RouterLink} to="/find-id">
               아이디 찾기
             </Link>

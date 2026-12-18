@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Box, List, ListItemText, Typography } from '@mui/material'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
-import { BulkDeleteButton, PanelHeader, PanelTop, TreeLayout } from '@/app/category/common/style/CategoryPanel.style'
+import { BulkDeleteButton, TreeLayout } from '@/app/category/common/style/CategoryPanel.style'
 import { GroupButton } from '@/app/category/common/style/CategoryRow.style'
 import { TonalDangerButton } from '@/app/common/style/CommonButton.style'
-import { AddRow, Panel } from '@/app/common/style/CommonList.style'
+import { AddRow, Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 패널을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -31,13 +31,13 @@ export const CategoryTwoPanelTree: Story = {
         <List disablePadding>
           <GroupButton selected>
             <ListItemText primary="샘플 그룹 하나" />
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               2
             </Typography>
           </GroupButton>
           <GroupButton>
             <ListItemText primary="샘플 그룹 둘" />
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               1
             </Typography>
           </GroupButton>

@@ -24,7 +24,7 @@ export const EmptyState: Story = {
       <StateIcon>
         <InboxOutlinedIcon fontSize="inherit" />
       </StateIcon>
-      <Typography color="text.secondary">등록된 상품이 없어요.</Typography>
+      <Typography color="textSecondary">등록된 상품이 없어요.</Typography>
     </StateStack>
   ),
 }
@@ -37,7 +37,7 @@ export const ErrorState: Story = {
       <StateIcon>
         <ErrorOutlinedIcon fontSize="inherit" color="error" />
       </StateIcon>
-      <Typography color="text.secondary">샘플 오류 메시지입니다</Typography>
+      <Typography color="textSecondary">샘플 오류 메시지입니다</Typography>
       <Button variant="outlined">다시 시도</Button>
     </StateStack>
   ),
@@ -51,7 +51,7 @@ export const NotFoundState: Story = {
       <Typography variant="h2" color="primary">
         404
       </Typography>
-      <Typography color="text.secondary">찾을 수 없는 페이지예요.</Typography>
+      <Typography color="textSecondary">찾을 수 없는 페이지예요.</Typography>
       <Button variant="contained">처음으로</Button>
     </StateStack>
   ),
@@ -65,7 +65,7 @@ export const IntroStartState: Story = {
       <Typography variant="h3" component="h2" align="center">
         지금 시작해 볼까요?
       </Typography>
-      <Typography color="text.secondary" align="center">
+      <Typography color="textSecondary" align="center">
         계정이 있으시면 로그인하고,
         <br />
         처음이시라면 이메일 인증으로 가입해 주세요.

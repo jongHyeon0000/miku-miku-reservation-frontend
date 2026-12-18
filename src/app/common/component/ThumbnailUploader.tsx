@@ -8,6 +8,7 @@ import { THUMBNAIL_ACCEPT, THUMBNAIL_MAX_ZOOM } from '@/app/common/constant/thum
 import type { ThumbnailChange } from '@/app/common/interface/ThumbnailChange';
 import { cropSquareFile, imageUrl } from '@/app/common/utils/CommonUtils';
 import { validateThumbnailFiles } from '@/app/common/utils/ValidationUtils';
+import { Row } from '@/app/common/style/CommonLayout.style';
 import { FillImage } from '@/app/common/style/CommonMedia.style';
 import { alpha, styled } from '@mui/material/styles';
 
@@ -281,7 +282,7 @@ const ThumbnailUploader = ({ currentUrl, value, onChange, disabled = false }: Th
     return (
       <Placeholder>
         <ImageOutlinedIcon color="disabled" fontSize="large" />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           {placeholderText}
         </Typography>
       </Placeholder>
@@ -332,7 +333,7 @@ const ThumbnailUploader = ({ currentUrl, value, onChange, disabled = false }: Th
         )}
       </DropZone>
       {cropping && (
-        <ZoomRow>
+        <Row>
           <IconButton size="small" aria-label="줄이기" disabled={disabled} onClick={() => handleZoomStep(-ZOOM_STEP)}>
             <RemoveIcon fontSize="small" />
           </IconButton>
@@ -350,10 +351,10 @@ const ThumbnailUploader = ({ currentUrl, value, onChange, disabled = false }: Th
           <IconButton size="small" aria-label="늘리기" disabled={disabled} onClick={() => handleZoomStep(ZOOM_STEP)}>
             <AddIcon fontSize="small" />
           </IconButton>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             {view.zoom.toFixed(1)}배
           </Typography>
-        </ZoomRow>
+        </Row>
       )}
       {errorMessage && (
         <Typography variant="caption" color="error">
@@ -391,7 +392,7 @@ const DropZone = styled(Box, { shouldForwardProp: (prop) => prop !== 'dragging' 
     cursor: cropping ? 'grab' : 'pointer',
     touchAction: cropping ? 'none' : 'auto',
     '&:active': cropping ? { cursor: 'grabbing' } : undefined,
-    backgroundColor: dragging ? alpha(theme.palette.primary.main, 0.12) : theme.palette.surfaceRaised,
+    backgroundColor: dragging ? alpha(theme.palette.primary.main, theme.tint.soft) : theme.palette.surfaceRaised,
     border: `1px ${dragging ? 'dashed' : 'solid'} ${dragging ? theme.palette.primary.main : theme.palette.divider}`,
     borderRadius: theme.shape.cardRadius,
     '&:hover': { borderColor: theme.palette.primary.main },
@@ -405,12 +406,6 @@ const CropImage = styled('img')({
   userSelect: 'none',
   pointerEvents: 'none',
 });
-
-const ZoomRow = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  alignItems: 'center',
-  gap: theme.spacing(1),
-}));
 
 const ZoomSlider = styled(Slider)(({ theme }) => ({
   flex: 1,
@@ -431,6 +426,6 @@ const RemoveButton = styled(IconButton)(({ theme }) => ({
   top: theme.spacing(1),
   right: theme.spacing(1),
   color: theme.palette.error.main,
-  backgroundColor: alpha(theme.palette.background.default, 0.75),
-  '&:hover': { backgroundColor: alpha(theme.palette.background.default, 0.95) },
+  backgroundColor: alpha(theme.palette.background.default, theme.tint.scrim),
+  '&:hover': { backgroundColor: alpha(theme.palette.background.default, theme.tint.scrimHover) },
 }));

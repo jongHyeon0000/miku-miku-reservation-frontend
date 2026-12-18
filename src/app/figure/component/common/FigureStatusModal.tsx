@@ -154,7 +154,7 @@ const FigureStatusModal = ({ title, transitions, totalPrice, loading, onSubmit, 
             )}
 
             {transition.dateField === null && (
-              <Typography color="text.secondary">입력할 값은 없어요. 변경하면 {FIGURE_STATUS_LABELS[transition.next]} 상태가 돼요.</Typography>
+              <Typography color="textSecondary">입력할 값은 없어요. 변경하면 {FIGURE_STATUS_LABELS[transition.next]} 상태가 돼요.</Typography>
             )}
           </DialogFieldStack>
         </DialogContent>

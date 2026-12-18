@@ -33,7 +33,7 @@ const PostAuthorLine = ({ name, createdAt, updatedAt, onOpenProfile, profileOpen
       <ButtonBase onClick={onOpenProfile}>
         <BoldText color={profileOpen ? 'primary' : undefined}>{name}</BoldText>
       </ButtonBase>
-      <Typography variant="body2" color="text.secondary">
+      <Typography variant="body2" color="textSecondary">
         {formatPostDate(createdAt)}
         {isEdited && (
           <>

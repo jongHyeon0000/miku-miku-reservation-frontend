@@ -64,7 +64,7 @@ const Chips = styled(Box)(({ theme }) => ({
 
 const FilterChip = styled(Chip)(({ theme }) => ({
   color: theme.palette.primary.main,
-  backgroundColor: alpha(theme.palette.primary.main, 0.14),
+  backgroundColor: alpha(theme.palette.primary.main, theme.tint.soft),
   '& .MuiChip-deleteIcon': { color: theme.palette.primary.main, opacity: 0.7 },
 }));
 

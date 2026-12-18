@@ -16,11 +16,10 @@ import {
 } from '@/app/common/style/CommonCard.style'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
 import { DayOfMonthGrid } from '@/app/common/style/CommonForm.style'
 import { Row, SpreadRow, TripleGrid } from '@/app/common/style/CommonLayout.style'
-import { Panel, PanelBody } from '@/app/common/style/CommonList.style'
+import { Panel, PanelBody, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style'
 import { StateIcon, ThumbFrame } from '@/app/common/style/CommonMedia.style'
 import { BUDGET_START_DAYS } from '@/app/budget/constant/budgetStartDay'
 import { BoldText, LabelText, PriceText, ValueText } from '@/app/common/style/CommonText.style'
@@ -43,7 +42,7 @@ export const FigureDescriptionCard: Story = {
         설명
       </SectionTitle>
       <Typography>샘플 상품 설명입니다.</Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         등록 2026-10-01 · 수정 2026-10-02
       </Typography>
     </ColumnCard>
@@ -56,7 +55,7 @@ export const ContentCard: Story = {
   render: () => (
     <ColumnCard>
       <Typography variant="h6">샘플 글 제목</Typography>
-      <Typography color="text.secondary">샘플 본문 내용입니다.</Typography>
+      <Typography color="textSecondary">샘플 본문 내용입니다.</Typography>
     </ColumnCard>
   ),
 }
@@ -90,7 +89,7 @@ export const FigureScheduleCard: Story = {
   render: () => (
     <SpreadCard>
       <Typography variant="mono">예약마감 2026-12-31</Typography>
-      <Typography variant="mono" color="text.secondary">
+      <Typography variant="mono" color="textSecondary">
         12,000원 × 2개
       </Typography>
     </SpreadCard>
@@ -162,7 +161,7 @@ const renderPeriodCard = (open: boolean, over: boolean) => (
       {open && (
         <DetailList>
           <div>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               10/18
             </Typography>
             <SpreadRow>
@@ -171,7 +170,7 @@ const renderPeriodCard = (open: boolean, over: boolean) => (
             </SpreadRow>
           </div>
           <div>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="textSecondary">
               10/20
             </Typography>
             <SpreadRow>
@@ -197,10 +196,10 @@ const renderPeriodCard = (open: boolean, over: boolean) => (
         <DetailList>
           <div>
             <Row>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="textSecondary">
                 11/02
               </Typography>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" color="textSecondary">
                 전액
               </Typography>
             </Row>
@@ -261,7 +260,7 @@ export const BudgetSettingCard: Story = {
         <LabelText>기본 예산</LabelText>
         <ValueText>550,000원</ValueText>
       </SpreadRow>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         바꾼 값은 다음 기간부터 적용돼요. 이번 기간은 그대로예요.
       </Typography>
       </PanelBody>
@@ -288,8 +287,8 @@ export const BudgetPaymentWarningReceipt: Story = {
       <DetailList>
         <div>
           <Row>
-            <Typography variant="body2" color="text.secondary">10/28</Typography>
-            <Typography variant="body2" color="text.secondary">전액</Typography>
+            <Typography variant="body2" color="textSecondary">10/28</Typography>
+            <Typography variant="body2" color="textSecondary">전액</Typography>
           </Row>
           <SpreadRow>
             <ValueText>初音ミク Project DIVA 1/7</ValueText>
@@ -298,8 +297,8 @@ export const BudgetPaymentWarningReceipt: Story = {
         </div>
         <div>
           <Row>
-            <Typography variant="body2" color="text.secondary">10/28</Typography>
-            <Typography variant="body2" color="text.secondary">전액</Typography>
+            <Typography variant="body2" color="textSecondary">10/28</Typography>
+            <Typography variant="body2" color="textSecondary">전액</Typography>
           </Row>
           <SpreadRow>
             <ValueText>鏡音リン 1/8 스케일</ValueText>

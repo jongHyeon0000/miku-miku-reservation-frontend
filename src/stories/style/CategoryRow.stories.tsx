@@ -84,13 +84,13 @@ export const CategoryGroupButton: Story = {
     <List disablePadding>
       <GroupButton selected>
         <ListItemText primary="고른 상위" />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           3
         </Typography>
       </GroupButton>
       <GroupButton>
         <ListItemText primary="고르지 않은 상위" />
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="textSecondary">
           1
         </Typography>
       </GroupButton>

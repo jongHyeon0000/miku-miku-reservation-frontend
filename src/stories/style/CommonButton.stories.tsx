@@ -101,7 +101,7 @@ export const SelectBarButtons: Story = {
   name: '상품, 카테고리 > 선택 모드 > 도구줄 동작 버튼',
   render: () => (
     <Row>
-      <Typography color="text.secondary" variant="body2">
+      <Typography color="textSecondary" variant="body2">
         <Highlight>3개</Highlight> 선택
       </Typography>
       <Button>전체 선택</Button>

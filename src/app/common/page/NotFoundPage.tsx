@@ -13,7 +13,7 @@ const NotFoundPage = () => {
         <Typography variant="h2" color="primary">
           404
         </Typography>
-        <Typography color="text.secondary">찾을 수 없는 페이지예요.</Typography>
+        <Typography color="textSecondary">찾을 수 없는 페이지예요.</Typography>
         <Button variant="contained" component={Link} to="/">
           처음으로
         </Button>

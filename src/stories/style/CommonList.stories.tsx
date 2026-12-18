@@ -1,14 +1,29 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import { Box, Button, Checkbox, TextField, Typography } from '@mui/material'
+import { Box, Button, Checkbox, Chip, TextField, Typography } from '@mui/material'
 import PageNumbers from '@/app/common/component/PageNumbers'
 import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style'
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style'
 import { FieldStack, FormBody } from '@/app/common/style/CommonForm.style'
 import { EndRow, Row } from '@/app/common/style/CommonLayout.style'
-import { AddButton, AddRow, DragHandle, DragRowBox, PagerRow, Panel, PanelBody, RowBox, SelectAllLabel, SelectCheck } from '@/app/common/style/CommonList.style'
-import { BoldText, LabelText } from '@/app/common/style/CommonText.style'
+import {
+  AddButton,
+  AddRow,
+  ClickableRowBox,
+  CompactRowBox,
+  DragHandle,
+  DragRowBox,
+  EqualRowList,
+  PagerRow,
+  Panel,
+  PanelBody,
+  PanelHeader,
+  PanelTop,
+  RowBox,
+  SelectAllLabel,
+  SelectCheck,
+} from '@/app/common/style/CommonList.style'
+import { BoldText, LabelText, MediumText } from '@/app/common/style/CommonText.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 목록 틀을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -68,7 +83,7 @@ export const CategorySelectPanel: Story = {
       </Box>
       <AddRow>
         <Row>
-          <Typography color="text.secondary" variant="body2">
+          <Typography color="textSecondary" variant="body2">
             1개 선택
           </Typography>
           <Button>전체 선택</Button>
@@ -112,7 +127,7 @@ export const TemplatePanel: Story = {
         <RowBox>
           <Typography>샘플 템플릿 하나</Typography>
           <Row>
-            <Typography variant="mono" color="text.secondary" noWrap>
+            <Typography variant="mono" color="textSecondary" noWrap>
               12개
             </Typography>
             <TonalButton size="small">가져오기</TonalButton>
@@ -121,7 +136,7 @@ export const TemplatePanel: Story = {
         <RowBox>
           <Typography>샘플 템플릿 둘</Typography>
           <Row>
-            <Typography variant="mono" color="text.secondary" noWrap>
+            <Typography variant="mono" color="textSecondary" noWrap>
               8개
             </Typography>
             <TonalButton size="small">가져오기</TonalButton>
@@ -138,18 +153,18 @@ export const PostListPanel: Story = {
   render: () => (
     <Panel>
       <Box>
-        <RowBox>
+        <ClickableRowBox>
           <Typography>샘플 글 제목 하나</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             샘플 작성자
           </Typography>
-        </RowBox>
-        <RowBox>
+        </ClickableRowBox>
+        <ClickableRowBox>
           <Typography>샘플 글 제목 둘</Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" color="textSecondary">
             샘플 작성자
           </Typography>
-        </RowBox>
+        </ClickableRowBox>
       </Box>
       <PagerRow>
         <PageNumbers page={1} totalPages={3} onChange={() => undefined} />
@@ -163,12 +178,12 @@ export const MyPagePostPanel: Story = {
   name: '마이페이지 > 최근 글 > 글 목록 패널',
   render: () => (
     <Panel>
-      <RowBox>
+      <ClickableRowBox>
         <Typography>샘플 글 제목 하나</Typography>
-      </RowBox>
-      <RowBox>
+      </ClickableRowBox>
+      <ClickableRowBox>
         <Typography>샘플 글 제목 둘</Typography>
-      </RowBox>
+      </ClickableRowBox>
       <PagerRow>
         <EndRow>
           <Button endIcon={<ArrowForwardIcon />}>글 전체 보기 (23)</Button>
@@ -338,27 +353,27 @@ export const NotificationRows: Story = {
   name: '상단 메뉴 > 알림 팝오버 > 알림 줄',
   render: () => (
     <Box>
-      <RowBox>
+      <ClickableRowBox>
         <Box>
           <Typography variant="body2">새 예산 기간이 시작됐어요.</Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             2026.12.01
           </Typography>
         </Box>
-      </RowBox>
-      <RowBox>
+      </ClickableRowBox>
+      <ClickableRowBox>
         <Box>
           <Typography variant="body2">메인테스트님이 답글을 남겼어요: "감사합니다"</Typography>
-          <Typography variant="caption" color="text.secondary">
+          <Typography variant="caption" color="textSecondary">
             2026.11.28
           </Typography>
         </Box>
-      </RowBox>
+      </ClickableRowBox>
     </Box>
   ),
 }
 
-/** 관리자 커뮤니티 관리의 탭 목록(admin/component/AdminPostTabPanel.tsx). 관리자 탭은 손잡이를 끌어 순서를 바꾼다. 둘째 줄은 끄는 중(흐림), 셋째 줄은 놓을 자리(위 선)이다. 아래 칸은 탭 추가 */
+/** 관리자 커뮤니티 관리의 탭 목록(admin/component/AdminPostTabPanel.tsx). 줄 상자(EqualRowList)가 고정 탭 줄(좁은 줄 + 칩)과 끌기 줄(아이콘 버튼)을 같은 높이로 맞춘다. 끌기 줄 둘째는 끄는 중(흐림), 셋째는 놓을 자리(아래 선). 아래 칸은 탭 추가 */
 export const AdminPostTabPanel: Story = {
   name: '관리자 > 커뮤니티 관리 > 탭 목록',
   render: () => (
@@ -366,10 +381,14 @@ export const AdminPostTabPanel: Story = {
       <PanelTop>
         <PanelHeader>
           <Typography variant="h6">탭 목록</Typography>
-          <TonalButton>순서 저장</TonalButton>
+          <TonalButton disabled>순서 저장</TonalButton>
         </PanelHeader>
       </PanelTop>
-      <Box>
+      <EqualRowList>
+        <CompactRowBox>
+          <MediumText color="textSecondary">공지</MediumText>
+          <Chip label="고정 탭" size="small" variant="outlined" />
+        </CompactRowBox>
         <DragRowBox draggable dragging={false} dropEdge={null}>
           <Row>
             <DragHandle fontSize="small" />
@@ -382,18 +401,33 @@ export const AdminPostTabPanel: Story = {
             <BoldText>중고 거래</BoldText>
           </Row>
         </DragRowBox>
-        <DragRowBox draggable dragging={false} dropEdge="top">
+        <DragRowBox draggable dragging={false} dropEdge="bottom">
           <Row>
             <DragHandle fontSize="small" />
             <BoldText>개봉기</BoldText>
           </Row>
         </DragRowBox>
-      </Box>
+      </EqualRowList>
       <AddRow>
         <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />}>
           탭 추가
         </AddButton>
       </AddRow>
     </Panel>
+  ),
+}
+
+/** 카테고리 하위 목록의 분류 한 줄(category/common/style/CategoryRow.style.tsx 의 CategoryRowBox 가 물려받는다). 이름 한 줄짜리라 위아래 여백이 보통 줄보다 좁다 */
+export const CategoryCompactRows: Story = {
+  name: '카테고리 > 우측 > 하위 한 줄(좁은 줄)',
+  render: () => (
+    <Box>
+      <CompactRowBox>
+        <BoldText>굿스마일컴퍼니</BoldText>
+      </CompactRowBox>
+      <CompactRowBox>
+        <BoldText>맥스팩토리</BoldText>
+      </CompactRowBox>
+    </Box>
   ),
 }

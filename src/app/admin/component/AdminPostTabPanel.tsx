@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Chip, IconButton, Tooltip, Typography } from '@mui/material';
+import { Chip, IconButton, Tooltip, Typography } from '@mui/material';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
@@ -11,15 +11,14 @@ import useDeleteAdminPostTab from '@/app/admin/service/useDeleteAdminPostTab';
 import useReadAdminPostTabList from '@/app/admin/service/useReadAdminPostTabList';
 import useUpdateAdminPostTab from '@/app/admin/service/useUpdateAdminPostTab';
 import useUpdateAdminPostTabOrder from '@/app/admin/service/useUpdateAdminPostTabOrder';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import { CategoryRowBox } from '@/app/category/common/style/CategoryRow.style';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import useDragSort from '@/app/common/hook/useDragSort';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
-import { AddButton, AddRow, DragHandle, DragRowBox, Panel } from '@/app/common/style/CommonList.style';
-import { BoldText } from '@/app/common/style/CommonText.style';
+import { AddButton, AddRow, DragHandle, DragRowBox, EqualRowList, Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
+import { BoldText, MediumText } from '@/app/common/style/CommonText.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import useReadPostTabList from '@/app/community/service/useReadPostTabList';
 import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
@@ -134,12 +133,12 @@ const AdminPostTabPanel = () => {
             </TonalButton>
           </PanelHeader>
         </PanelTop>
-        <Box>
+        <EqualRowList>
           {fixedTabs.map((postTab) => (
             <CategoryRowBox key={postTab.postTabId}>
               <Row>
                 <LockOutlinedIcon fontSize="small" color="disabled" />
-                <Typography color="textSecondary">{postTab.name}</Typography>
+                <MediumText color="textSecondary">{postTab.name}</MediumText>
               </Row>
               <Chip label="고정 탭" size="small" variant="outlined" />
             </CategoryRowBox>
@@ -169,7 +168,7 @@ const AdminPostTabPanel = () => {
               <Typography color="textSecondary">아직 만든 탭이 없어요.</Typography>
             </CategoryRowBox>
           )}
-        </Box>
+        </EqualRowList>
         <AddRow>
           <AddButton variant="outlined" size="small" startIcon={<AddOutlinedIcon />} onClick={() => setDialog({ mode: 'insert', target: null })}>
             탭 추가

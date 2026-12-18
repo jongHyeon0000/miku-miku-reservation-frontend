@@ -1,11 +1,10 @@
 import { motion } from 'motion/react';
 import { ToggleButton } from '@mui/material';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import CommonSceneTextBlock from '@/app/common/component/CommonSceneTextBlock';
 import { SectionTitle } from '@/app/common/style/CommonCard.style';
 import { DayOfMonthGrid } from '@/app/common/style/CommonForm.style';
 import { SpreadRow } from '@/app/common/style/CommonLayout.style';
-import { Panel, PanelBody } from '@/app/common/style/CommonList.style';
+import { Panel, PanelBody, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { cardEnterVariants } from '@/app/common/style/CommonMotion.style';
 import { Scene, SceneDemo, SceneDesc, SceneInner } from '@/app/common/style/CommonScene.style';
 import { Highlight, LabelText, ValueText } from '@/app/common/style/CommonText.style';

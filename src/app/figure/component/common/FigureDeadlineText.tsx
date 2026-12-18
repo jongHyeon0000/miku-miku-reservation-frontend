@@ -34,6 +34,6 @@ export default FigureDeadlineText;
 const DateText = styled(motion.span, { shouldForwardProp: (prop) => prop !== 'passed' })<{ passed: boolean }>(
   ({ theme, passed }) => ({
     color: passed ? theme.palette.error.main : theme.palette.secondary.main,
-    fontWeight: 500,
+    fontWeight: theme.typography.fontWeightMedium,
   }),
 );

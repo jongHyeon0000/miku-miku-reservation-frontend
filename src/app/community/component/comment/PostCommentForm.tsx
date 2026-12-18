@@ -175,7 +175,7 @@ const PostCommentForm = ({ postId, replyTarget, editTarget, hasReplies = false, 
         <CommentBody>
           {(isReply || isEdit) && (
             <SpreadRow>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" color="textSecondary">
                 {isEdit && '댓글 수정 중'}
                 {isReply && replyTarget.mentionUserName !== undefined && <MentionText>@{replyTarget.mentionUserName}</MentionText>}
                 {isReply && '에게 답글'}

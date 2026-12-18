@@ -95,7 +95,7 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
 
   return (
     <ColumnCard>
-      <Typography variant="body2" color="text.secondary" component="div">
+      <Typography variant="body2" color="textSecondary" component="div">
         <Row>
           <ChatBubbleOutlineIcon fontSize="small" />
           댓글 {countComments(postCommentList.data)}

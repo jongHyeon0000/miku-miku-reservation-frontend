@@ -64,7 +64,7 @@ export const ProfileStatNumber = styled(Typography, { shouldForwardProp: (prop) 
   ({ theme, size }) => ({
     ...theme.typography.mono,
     fontSize: size === 'lg' ? '1.75rem' : '1.125rem',
-    fontWeight: 700,
+    fontWeight: theme.typography.fontWeightBold,
     lineHeight: 1.2,
   }),
 );
@@ -74,9 +74,9 @@ export const ProfileStatNumber = styled(Typography, { shouldForwardProp: (prop) 
 * (lg: 1.75 × 1.2 ÷ 1.25, md: 1.125 × 1.2 ÷ 0.875)
 * */
 export const ProfileStatDate = styled(Typography, { shouldForwardProp: (prop) => prop !== 'size' })<{ size: ProfileStatSize }>(
-  ({ size }) => ({
+  ({ theme, size }) => ({
     fontSize: size === 'lg' ? '1.25rem' : '0.875rem',
-    fontWeight: 500,
+    fontWeight: theme.typography.fontWeightMedium,
     lineHeight: size === 'lg' ? 1.68 : 1.543,
   }),
 );

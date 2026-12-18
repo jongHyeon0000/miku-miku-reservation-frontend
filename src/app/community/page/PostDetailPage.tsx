@@ -1,9 +1,9 @@
-import { Box, Button } from '@mui/material';
+import { Button } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style';
-import { Row, SpreadRow } from '@/app/common/style/CommonLayout.style';
+import { ColumnStack, Row, SpreadRow } from '@/app/common/style/CommonLayout.style';
 import { PageContainer } from '@/app/common/style/CommonPage.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
 import PostCommentSection from '@/app/community/component/comment/PostCommentSection';
@@ -13,7 +13,6 @@ import useReadPost from '@/app/community/service/useReadPost';
 import useReadPostCommentList from '@/app/community/service/useReadPostCommentList';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
-import { styled } from '@mui/material/styles';
 
 /** 삭제 확인창 글자 */
 const DELETE_ALERT = {
@@ -56,7 +55,7 @@ const PostDetailPage = () => {
 
   return (
     <PageContainer>
-      <DetailColumn>
+      <ColumnStack>
         <SpreadRow>
           <Button variant="outlined" color="inherit" onClick={() => navigate('/community')}>
             목록으로
@@ -73,18 +72,11 @@ const PostDetailPage = () => {
         {detail !== null && <PostDetailCard post={detail} />}
 
         {detail !== null && <PostCommentSection postId={postId} postCommentList={postCommentList} onRetry={fetchReadPostCommentList} />}
-      </DetailColumn>
+      </ColumnStack>
 
       <LoadingOverlay open={postLoading || postCommentListLoading || deletePostLoading} />
     </PageContainer>
   );
 };
-
-/** 글 카드와 아래 버튼 줄을 세로로 쌓는다 */
-const DetailColumn = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(2),
-}));
 
 export default PostDetailPage;

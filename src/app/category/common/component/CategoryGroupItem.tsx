@@ -26,7 +26,7 @@ const CategoryGroupItem = ({ group, selected, onSelect }: CategoryGroupItemProps
   return (
     <GroupButton selected={selected} onClick={onSelect}>
       <ListItemText primary={group.name} />
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="textSecondary">
         {group.children.length}
       </Typography>
     </GroupButton>

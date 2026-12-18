@@ -5,13 +5,12 @@ import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
-import { PanelHeader, PanelTop } from '@/app/category/common/style/CategoryPanel.style';
 import EmptyView from '@/app/common/component/EmptyView';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { Pill, SelectableCard } from '@/app/common/style/CommonCard.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
 import { Row, TripleGrid } from '@/app/common/style/CommonLayout.style';
-import { Panel } from '@/app/common/style/CommonList.style';
+import { Panel, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText, Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
@@ -293,9 +292,9 @@ const SourceTag = styled(Pill, { shouldForwardProp: (prop) => prop !== 'source' 
       flexShrink: 0,
       gap: theme.spacing(0.5),
       padding: theme.spacing(0.25, 1),
-      fontSize: '0.75rem',
+      fontSize: theme.typography.caption.fontSize,
       color: color,
-      backgroundColor: alpha(color, 0.16),
+      backgroundColor: alpha(color, theme.tint.soft),
       borderRadius: theme.shape.borderRadius,
     };
   },

@@ -48,7 +48,7 @@ export const AuthorListPageTitle: Story = {
       <PageHeader>
         <PageTitle variant="h4" component="h1">
           커뮤니티{' '}
-          <Typography component="span" variant="inherit" color="text.secondary">
+          <Typography component="span" variant="inherit" color="textSecondary">
             ›
           </Typography>{' '}
           <Typography component="span" variant="inherit" color="primary">
@@ -89,7 +89,7 @@ export const NotFound: Story = {
         <Typography variant="h2" color="primary">
           404
         </Typography>
-        <Typography color="text.secondary">찾을 수 없는 페이지예요.</Typography>
+        <Typography color="textSecondary">찾을 수 없는 페이지예요.</Typography>
         <Button variant="contained">처음으로</Button>
       </StateStack>
     </PageContainer>
