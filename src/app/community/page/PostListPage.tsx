@@ -11,8 +11,7 @@ import PostListTable from '@/app/community/component/list/PostListTable';
 import PostTabBar from '@/app/community/component/list/PostTabBar';
 import { POST_SEARCH_TYPE_OPTIONS, type PostSearchType } from '@/app/community/constant/postSearchTypes';
 import useReadPostList from '@/app/community/service/useReadPostList';
-import useReadPostTabList from '@/app/community/service/useReadPostTabList';
-import { findNoticeTabId, toPostListQuery, toPostListSearchParams } from '@/app/community/utils/PostUtils';
+import { toPostListQuery, toPostListSearchParams } from '@/app/community/utils/PostUtils';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { styled } from '@mui/material/styles';
 
@@ -30,17 +29,15 @@ const PostListPage = () => {
   const authorFiltered = query.authorId !== null;
 
   const { postListPage, postListLoading, fetchReadPostList } = useReadPostList(query);
-  const { postTabList } = useReadPostTabList();
 
   const isOk = postListPage !== undefined && postListPage.code === API_CODE.OK;
   const pageData = isOk ? postListPage.data : null;
   const items = pageData !== null ? pageData.items : [];
+  const highlights = pageData !== null ? pageData.highlights : [];
   const totalPages = pageData !== null ? pageData.totalPages : 0;
 
-  /* 공지 글을 강조하려고 공지 탭 id 를 찾는다(탭 줄과 같은 보관 값이라 다시 읽지 않는다) */
-  const tabOk = postTabList !== undefined && postTabList.code === API_CODE.OK;
-  const tabList = tabOk && postTabList.data !== null ? postTabList.data : [];
-  const noticeTabId = findNoticeTabId(tabList);
+  /* 강조 글만 있고 이 쪽의 글이 없어도 목록을 그린다 */
+  const hasRows = highlights.length > 0 || items.length > 0;
 
   /* 검색 중에는 검색 조건을 그대로 두고 쪽만 바꾼다 */
   const handleChangePage = (nextPage: number) => {
@@ -107,10 +104,10 @@ const PostListPage = () => {
 
       {postListPage && postListPage.code !== API_CODE.OK && <ErrorView message={postListPage.message} onRetry={fetchReadPostList} />}
 
-      {pageData !== null && items.length === 0 && <EmptyView message={emptyMessage} />}
+      {pageData !== null && !hasRows && <EmptyView message={emptyMessage} />}
 
-      {items.length > 0 && (
-        <PostListTable items={items} noticeTabId={noticeTabId} page={query.page} totalPages={totalPages} onOpen={handleOpen} onChangePage={handleChangePage} />
+      {hasRows && (
+        <PostListTable highlights={highlights} items={items} page={query.page} totalPages={totalPages} onOpen={handleOpen} onChangePage={handleChangePage} />
       )}
 
       {pageData !== null && (

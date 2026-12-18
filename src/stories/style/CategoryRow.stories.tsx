@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
 import { List, ListItemText, Typography } from '@mui/material'
-import { CategoryRowBox, GroupButton, InfoButton, InfoButtonSlot, RowMetaText, RowName, TextBox } from '@/app/category/common/style/CategoryRow.style'
+import { GroupButton, InfoButton, InfoButtonSlot, RowMetaText, RowName, TextBox } from '@/app/category/common/style/CategoryRow.style'
 import { Row } from '@/app/common/style/CommonLayout.style'
+import { CompactRowBox } from '@/app/common/style/CommonList.style'
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 줄 스타일을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -23,7 +24,7 @@ export const CategoryRowLine: Story = {
   name: '카테고리 관리 > 우측 하위 목록 > 이름 줄과 (i)',
   render: () => (
     <div>
-      <CategoryRowBox>
+      <CompactRowBox>
         <ThumbAvatar size="md" variant="rounded">
           <ImageOutlinedIcon />
         </ThumbAvatar>
@@ -35,8 +36,8 @@ export const CategoryRowLine: Story = {
             <InfoOutlinedIcon fontSize="small" />
           </InfoButton>
         </Row>
-      </CategoryRowBox>
-      <CategoryRowBox>
+      </CompactRowBox>
+      <CompactRowBox>
         <ThumbAvatar size="md" variant="rounded">
           <ImageOutlinedIcon />
         </ThumbAvatar>
@@ -48,7 +49,7 @@ export const CategoryRowLine: Story = {
             <InfoOutlinedIcon fontSize="small" />
           </InfoButtonSlot>
         </Row>
-      </CategoryRowBox>
+      </CompactRowBox>
     </div>
   ),
 }
@@ -60,7 +61,7 @@ export const CategoryRowLine: Story = {
 export const TemplateRowMeta: Story = {
   name: '카테고리 관리 > 템플릿 가져오기 창 > 이름 옆 개수',
   render: () => (
-    <CategoryRowBox>
+    <CompactRowBox>
       <ThumbAvatar size="md" variant="rounded">
         <ImageOutlinedIcon />
       </ThumbAvatar>
@@ -70,7 +71,7 @@ export const TemplateRowMeta: Story = {
           10개
         </RowMetaText>
       </TextBox>
-    </CategoryRowBox>
+    </CompactRowBox>
   ),
 }
 

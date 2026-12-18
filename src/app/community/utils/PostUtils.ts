@@ -196,11 +196,3 @@ export const toSelectablePostTabList = (postTabList: PostTab[], originalPostTabI
 
   return writableTabList.filter((postTab) => postTab.movable);
 };
-
-/**
- * 탭 목록에서 공지 탭(code NOTICE)의 id 를 찾는다. 목록을 읽기 전이거나 공지 탭이 없으면 null.
- */
-export const findNoticeTabId = (postTabList: PostTab[]): number | null => {
-  const noticeTab = postTabList.find((postTab) => postTab.code === 'NOTICE');
-  return noticeTab !== undefined ? noticeTab.postTabId : null;
-};

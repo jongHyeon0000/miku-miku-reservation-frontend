@@ -416,7 +416,7 @@ export const AdminPostTabPanel: Story = {
   ),
 }
 
-/** 카테고리 하위 목록의 분류 한 줄(category/common/style/CategoryRow.style.tsx 의 CategoryRowBox 가 물려받는다). 이름 한 줄짜리라 위아래 여백이 보통 줄보다 좁다 */
+/** 카테고리 하위 목록의 분류 한 줄(category/common/component/CategoryRow.tsx 가 쓴다). 이름 한 줄짜리라 위아래 여백이 보통 줄보다 좁다 */
 export const CategoryCompactRows: Story = {
   name: '카테고리 > 우측 > 하위 한 줄(좁은 줄)',
   render: () => (
@@ -426,6 +426,44 @@ export const CategoryCompactRows: Story = {
       </CompactRowBox>
       <CompactRowBox>
         <BoldText>맥스팩토리</BoldText>
+      </CompactRowBox>
+    </Box>
+  ),
+}
+
+/** 커뮤니티 글 목록 맨 위의 강조 글 줄(community/component/list/PostListTable.tsx). 줄무늬 대신 포인트 색을 깔고, 아래 보통 줄은 줄무늬 그대로다 */
+export const PostHighlightRows: Story = {
+  name: '커뮤니티 > 목록 > 강조 글 줄',
+  render: () => (
+    <Panel>
+      <Box>
+        <ClickableRowBox highlighted>
+          <Typography>샘플 강조 글 하나</Typography>
+        </ClickableRowBox>
+        <ClickableRowBox highlighted>
+          <Typography>샘플 강조 글 둘</Typography>
+        </ClickableRowBox>
+        <ClickableRowBox>
+          <Typography>샘플 글 제목 하나</Typography>
+        </ClickableRowBox>
+        <ClickableRowBox>
+          <Typography>샘플 글 제목 둘</Typography>
+        </ClickableRowBox>
+      </Box>
+    </Panel>
+  ),
+}
+
+/** 템플릿 가져오기 창의 "전체" 줄(category/common/component/CategoryRow.tsx 의 highlighted). 좁은 줄에 포인트 색을 깐다 */
+export const TemplateAllRow: Story = {
+  name: '카테고리 > 템플릿 가져오기 창 > "전체" 줄',
+  render: () => (
+    <Box>
+      <CompactRowBox highlighted>
+        <BoldText>전체</BoldText>
+      </CompactRowBox>
+      <CompactRowBox>
+        <BoldText>샘플 템플릿</BoldText>
       </CompactRowBox>
     </Box>
   ),

@@ -35,6 +35,9 @@ export interface PostListItemNormal {
   /** 작성자 프로필 이미지 주소('/uploads/...'). 프로필 이미지가 없으면 없다 */
   authorThumbnailUrl?: string;
 
+  /** 작성자가 관리자인지 (목록에서 제목을 강조한다) */
+  authorAdmin: boolean;
+
   /** 조회수 */
   viewCount: number;
 

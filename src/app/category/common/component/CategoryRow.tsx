@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { Tooltip } from '@mui/material';
 import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import { CategoryRowBox, InfoButton, InfoButtonSlot, RowName, RowThumb, StruckText, TextBox } from '@/app/category/common/style/CategoryRow.style';
+import { InfoButton, InfoButtonSlot, RowName, RowThumb, StruckText, TextBox } from '@/app/category/common/style/CategoryRow.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
+import { CompactRowBox } from '@/app/common/style/CommonList.style';
 import { TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 
@@ -75,7 +76,7 @@ const CategoryRow = ({
   placeholderIcon = <ImageOutlinedIcon />,
 }: CategoryRowProps) => {
   return (
-    <CategoryRowBox highlighted={highlighted}>
+    <CompactRowBox highlighted={highlighted}>
       {leading}
       <RowThumb size="md" variant="rounded" src={imageUrl(thumbnailUrl)} highlighted={highlighted}>
         {placeholderIcon}
@@ -90,7 +91,7 @@ const CategoryRow = ({
         <RowInfo description={description} />
         {actions}
       </Row>
-    </CategoryRowBox>
+    </CompactRowBox>
   );
 };
 

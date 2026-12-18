@@ -1,6 +1,5 @@
 import { Box, IconButton, ListItemButton, Typography } from '@mui/material';
 import { alpha, styled } from '@mui/material/styles';
-import { CompactRowBox } from '@/app/common/style/CommonList.style';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText } from '@/app/common/style/CommonText.style';
 
@@ -17,21 +16,6 @@ interface HighlightedProps {
 }
 
 const notHighlighted = (prop: PropertyKey) => prop !== 'highlighted';
-
-/**
- * 분류 한 줄. 설명 줄이 없는 이름 한 줄이라 공통 좁은 줄(CompactRowBox)을 물려받는다.
- * highlighted 면 줄무늬 대신 포인트 색을 옅게 깔고, 마우스를 올리면 조금 더 진해진다
- */
-export const CategoryRowBox = styled(CompactRowBox, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {
-  if (!highlighted) {
-    return {};
-  }
-
-  return {
-    '&:nth-of-type(odd), &:nth-of-type(even)': { backgroundColor: alpha(theme.palette.primary.main, theme.tint.soft) },
-    '&:hover': { backgroundColor: alpha(theme.palette.primary.main, theme.tint.softHover) },
-  };
-});
 
 /** 분류 줄의 썸네일. highlighted 면 바탕과 아이콘을 포인트 색으로 (공통 ThumbAvatar 는 바뀌지 않는다) */
 export const RowThumb = styled(ThumbAvatar, { shouldForwardProp: notHighlighted })<HighlightedProps>(({ theme, highlighted = false }) => {

@@ -13,7 +13,15 @@ interface DragRowStateProps {
   dropEdge: DropEdge | null;
 }
 
+/** 강조 줄을 켜고 끄는 속성. DOM 으로 넘기지 않는다 */
+interface HighlightedRowProps {
+  /** true 면 줄무늬 대신 포인트 색을 깐다 (커뮤니티 목록의 강조 글 줄, 템플릿 가져오기의 "전체" 줄) */
+  highlighted?: boolean;
+}
+
 const notDragState = (prop: PropertyKey) => prop !== 'dragging' && prop !== 'dropEdge';
+
+const notHighlighted = (prop: PropertyKey) => prop !== 'highlighted';
 
 /** 놓을 자리 선의 굵기(px). 탭 줄의 밑줄과 같다 */
 const DROP_LINE_WIDTH = 2;
@@ -37,15 +45,23 @@ export const PanelHeader = styled(SpreadRow)(({ theme }) => ({
   padding: theme.spacing(1.5, 1, 1.5, 2),
 }));
 
-/** 패널 안 한 줄. 줄무늬와 마우스 올림 색이 있다 */
-export const RowBox = styled(SpreadRow)(({ theme }) => ({
-  padding: theme.spacing(theme.rowPadding.normal, 2),
-  borderTop: `1px solid ${theme.palette.divider}`,
-  /* 줄무늬: 같은 부모 안에서 홀수/짝수 줄 색을 번갈아 쓴다 (부모는 이 줄들만 담는 상자여야 한다) */
-  '&:nth-of-type(odd)': { backgroundColor: theme.palette.rowStripe },
-  '&:nth-of-type(even)': { backgroundColor: theme.palette.rowStripeAlt },
-  '&:hover': { backgroundColor: theme.palette.rowHover },
-}));
+/**
+ * 패널 안 한 줄. 줄무늬와 마우스 올림 색이 있다.
+ * highlighted 면 줄무늬 대신 포인트 색을 깔고, 마우스를 올리면 더 진해진다
+ */
+export const RowBox = styled(SpreadRow, { shouldForwardProp: notHighlighted })<HighlightedRowProps>(({ theme, highlighted = false }) => {
+  const highlightColor = alpha(theme.palette.primary.main, theme.tint.tonal);
+  const highlightHoverColor = alpha(theme.palette.primary.main, theme.tint.tonalHover);
+
+  return {
+    padding: theme.spacing(theme.rowPadding.normal, 2),
+    borderTop: `1px solid ${theme.palette.divider}`,
+    /* 줄무늬: 같은 부모 안에서 홀수/짝수 줄 색을 번갈아 쓴다 (부모는 이 줄들만 담는 상자여야 한다) */
+    '&:nth-of-type(odd)': { backgroundColor: highlighted ? highlightColor : theme.palette.rowStripe },
+    '&:nth-of-type(even)': { backgroundColor: highlighted ? highlightColor : theme.palette.rowStripeAlt },
+    '&:hover': { backgroundColor: highlighted ? highlightHoverColor : theme.palette.rowHover },
+  };
+});
 
 /** 눌러서 다른 곳으로 가는 줄 (알림 줄, 마이페이지 최근 글과 댓글 줄). 마우스를 올리면 손가락 모양이다 */
 export const ClickableRowBox = styled(RowBox)({

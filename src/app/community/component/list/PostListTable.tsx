@@ -5,17 +5,17 @@ import { ClickableRowBox, PagerRow, Panel } from '@/app/common/style/CommonList.
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
-import type { PostListItem } from '@/app/community/interface/PostListItem';
+import type { PostListItem, PostListItemNormal } from '@/app/community/interface/PostListItem';
 import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 import { formatPostDate } from '@/app/community/utils/PostUtils';
 import { styled } from '@mui/material/styles';
 
 interface PostListTableProps {
+  /** 맨 위에 둘 강조 글. 없으면 빈 배열 */
+  highlights: PostListItemNormal[];
+
   /** 이번 쪽의 글 (삭제, 탈퇴한 글 포함) */
   items: PostListItem[];
-
-  /** 공지 탭 id. 이 탭의 글은 탭 이름과 제목을 강조한다. 탭 목록을 읽기 전이면 null */
-  noticeTabId: number | null;
 
   /** 지금 보는 쪽 (1부터) */
   page: number;
@@ -39,10 +39,11 @@ const HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
 
 /**
  * 게시판 목록. 작성자 사진, 제목, 닉네임, 조회, 날짜 칸을 모든 줄이 같이 써서 세로로 맞는다.
- * 제목 앞에 [탭 이름]이 흐린 글자로 붙고, 공지 글은 [공지]와 제목이 금색 굵은 글자다.
+ * 맨 위에 강조 글 줄이 줄무늬 대신 포인트 색 바탕으로 오고, 그 아래에 이번 쪽의 글이 이어진다.
+ * 제목 앞에 [탭 이름]이 흐린 글자로 붙고, 관리자가 쓴 글은 [탭 이름]과 제목이 금색 굵은 글자다.
  * 삭제, 탈퇴한 글은 문구와 날짜만 보이고 누를 수 없다.
  */
-const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangePage }: PostListTableProps) => {
+const PostListTable = ({ highlights, items, page, totalPages, onOpen, onChangePage }: PostListTableProps) => {
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>, postId: number) => {
     if (event.key !== 'Enter' && event.key !== ' ') {
       return;
@@ -52,9 +53,47 @@ const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangeP
     onOpen(postId);
   };
 
+  /* 정상 글 한 줄. 강조 글이면 줄 바탕이 포인트 색이다 */
+  const renderPostRow = (item: PostListItemNormal, highlighted: boolean) => {
+    return (
+      <PostRow
+        key={item.postId}
+        highlighted={highlighted}
+        role="button"
+        tabIndex={0}
+        onClick={() => onOpen(item.postId)}
+        onKeyDown={(event) => handleKeyDown(event, item.postId)}
+      >
+        <AuthorAvatar size="sm" src={imageUrl(item.authorThumbnailUrl)} />
+        <TitleCell>
+          {item.authorAdmin ? (
+            <Highlight>
+              [{item.postTabName}] {item.title}
+            </Highlight>
+          ) : (
+            <>
+              <LabelText>[{item.postTabName}]</LabelText> {item.title}
+            </>
+          )}
+          <CommentCount>[{item.commentCount}]</CommentCount>
+        </TitleCell>
+        <Typography variant="body2" color="textSecondary">
+          {item.authorName}
+        </Typography>
+        <ViewCell variant="body2" color="textSecondary">
+          조회 {item.viewCount}
+        </ViewCell>
+        <DateCell variant="body2" color="textSecondary">
+          {formatPostDate(item.createdAt)}
+        </DateCell>
+      </PostRow>
+    );
+  };
+
   return (
     <Panel>
       <PostGrid>
+        {highlights.map((item) => renderPostRow(item, true))}
         {items.map((item) => {
           if (item.status !== 'NORMAL') {
             return (
@@ -67,40 +106,7 @@ const PostListTable = ({ items, noticeTabId, page, totalPages, onOpen, onChangeP
             );
           }
 
-          const isNotice = item.postTabId === noticeTabId;
-
-          return (
-            <PostRow
-              key={item.postId}
-              role="button"
-              tabIndex={0}
-              onClick={() => onOpen(item.postId)}
-              onKeyDown={(event) => handleKeyDown(event, item.postId)}
-            >
-              <AuthorAvatar size="sm" src={imageUrl(item.authorThumbnailUrl)} />
-              <TitleCell>
-                {isNotice ? (
-                  <Highlight>
-                    [{item.postTabName}] {item.title}
-                  </Highlight>
-                ) : (
-                  <>
-                    <LabelText>[{item.postTabName}]</LabelText> {item.title}
-                  </>
-                )}
-                <CommentCount>[{item.commentCount}]</CommentCount>
-              </TitleCell>
-              <Typography variant="body2" color="textSecondary">
-                {item.authorName}
-              </Typography>
-              <ViewCell variant="body2" color="textSecondary">
-                조회 {item.viewCount}
-              </ViewCell>
-              <DateCell variant="body2" color="textSecondary">
-                {formatPostDate(item.createdAt)}
-              </DateCell>
-            </PostRow>
-          );
+          return renderPostRow(item, false);
         })}
       </PostGrid>
       {totalPages > 1 && (
