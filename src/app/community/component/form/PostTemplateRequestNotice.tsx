@@ -13,7 +13,7 @@ const PostTemplateRequestNotice = () => {
       <NoticeTitle>신청 전 꼭 읽어주세요</NoticeTitle>
       <NoticeList>
         <li>
-          <Head>이런 신청도 받아요.</Head>
+          <Head>이런 신청도 좋아요.</Head>
           <SubList>
             <li>"트릭컬 추가될때까지 숨참음"</li>
             <li>"아니최초의신디사이저이자우타우역사상GOAT카사네테토가없다고????"</li>

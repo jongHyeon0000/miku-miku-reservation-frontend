@@ -1,11 +1,11 @@
 import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 
-/** 가려진 글 한 줄(삭제 또는 탈퇴). 내용 없이 자리만 온다 */
+/** 가려진 글 한 줄(본인 삭제, 관리자 삭제, 탈퇴). 내용 없이 자리만 온다 */
 interface PostListItemHidden {
   /** 게시글 id */
   postId: number;
 
-  /** 삭제 또는 탈퇴 */
+  /** 본인 삭제, 관리자 삭제, 탈퇴 */
   status: PostHiddenStatus;
 
   /** 작성일 */

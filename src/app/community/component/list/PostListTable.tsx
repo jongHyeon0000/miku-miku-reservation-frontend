@@ -6,6 +6,7 @@ import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { Highlight, LabelText } from '@/app/common/style/CommonText.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 import type { PostListItem } from '@/app/community/interface/PostListItem';
+import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 import { formatPostDate } from '@/app/community/utils/PostUtils';
 import { styled } from '@mui/material/styles';
 
@@ -29,9 +30,10 @@ interface PostListTableProps {
   onChangePage: (page: number) => void;
 }
 
-/** 삭제, 탈퇴한 글 자리에 보여 줄 문구 */
-const HIDDEN_TEXT = {
+/** 삭제, 관리자 삭제, 탈퇴한 글 자리에 보여 줄 문구 */
+const HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
   DELETED: '[삭제된 게시글입니다.]',
+  ADMIN_DELETED: '[관리자에 의해 삭제된 게시물입니다.]',
   WITHDRAWN: '[탈퇴 처리된 사용자의 게시물입니다.]',
 };
 

@@ -1,7 +1,7 @@
 import type { PostCommentImage } from '@/app/community/interface/PostCommentImage';
 import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 
-/** 가려진 댓글(삭제 또는 탈퇴). 내용 없이 자리만 오고, 아래 답글은 그대로 보인다 */
+/** 가려진 댓글(본인 삭제, 관리자 삭제, 탈퇴). 내용 없이 자리만 오고, 아래 답글은 그대로 보인다 */
 interface PostCommentHidden {
   /** 댓글 id */
   postCommentId: number;
@@ -9,7 +9,7 @@ interface PostCommentHidden {
   /** 부모(최상위) 댓글 id. 최상위 댓글이면 없다 */
   parentPostCommentId?: number;
 
-  /** 삭제 또는 탈퇴 */
+  /** 본인 삭제, 관리자 삭제, 탈퇴 */
   status: PostHiddenStatus;
 
   /** 작성일 */

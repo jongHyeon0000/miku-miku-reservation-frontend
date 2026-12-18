@@ -17,12 +17,14 @@ const DAYS_BEFORE_TEXT: Record<number, string> = {
 /** 답글이 달린 글이 정상이 아닐 때 문장 대신 보여 줄 글자 */
 const POST_HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
   DELETED: '삭제된 게시글입니다.',
+  ADMIN_DELETED: '관리자에 의해 삭제된 게시글입니다.',
   WITHDRAWN: '탈퇴한 사용자의 게시글입니다.',
 };
 
 /** 답글이 정상이 아닐 때 문장 대신 보여 줄 글자 */
 const COMMENT_HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
   DELETED: '삭제된 답글입니다.',
+  ADMIN_DELETED: '관리자에 의해 삭제된 답글입니다.',
   WITHDRAWN: '탈퇴한 사용자의 답글입니다.',
 };
 

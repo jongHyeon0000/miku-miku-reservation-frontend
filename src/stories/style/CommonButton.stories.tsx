@@ -5,6 +5,7 @@ import { Row } from '@/app/common/style/CommonLayout.style'
 import { Highlight } from '@/app/common/style/CommonText.style'
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import MoreVertIcon from '@mui/icons-material/MoreVert'
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 버튼을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
 const meta: Meta = {
@@ -151,4 +152,10 @@ export const AdminPostTabEditButton: Story = {
       <EditOutlinedIcon fontSize="small" />
     </MutedIconButton>
   ),
+}
+
+/** 글 상세(community/page/PostDetailPage.tsx)에서 관리자가 남의 글을 볼 때 맨 위 버튼 줄 오른쪽의 관리자 삭제 버튼. 내 글의 삭제 버튼과 같은 자리 */
+export const PostAdminDeleteButton: Story = {
+  name: '커뮤니티 > 글 상세 > 관리자 삭제 버튼',
+  render: () => <TonalDangerButton startIcon={<AdminPanelSettingsOutlinedIcon />}>관리자 삭제</TonalDangerButton>,
 }

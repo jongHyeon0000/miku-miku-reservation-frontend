@@ -22,8 +22,8 @@ interface PostCommentThreadProps {
   /** ⋮ 메뉴의 "수정"을 눌렀을 때 (수정할 댓글 id) */
   onEdit: (postCommentId: number) => void;
 
-  /** ⋮ 메뉴의 "삭제"를 눌렀을 때 (삭제할 댓글 id) */
-  onDelete: (postCommentId: number) => void;
+  /** ⋮ 메뉴의 "삭제"를 눌렀을 때 (삭제할 댓글 id, 내 댓글인지. 남의 댓글이면 관리자 삭제다) */
+  onDelete: (postCommentId: number, mine: boolean) => void;
 
   /** 입력 상자를 닫을 때 */
   onCloseComposer: () => void;
@@ -51,13 +51,16 @@ const PostCommentThread = ({ postId, comment, composer, onReply, onEdit, onDelet
       return <PostCommentForm postId={postId} editTarget={target} hasReplies={hasChildrenBelow} onClose={onCloseComposer} />;
     }
 
+    /* 메뉴는 정상 댓글에만 있으므로 가려진 댓글은 내 것이 아닌 것으로 둔다 */
+    const mine = target.status === 'NORMAL' ? target.mine : false;
+
     return (
       <PostCommentItem
         comment={target}
         hasReplies={hasChildrenBelow}
         onReply={() => onReply(toReplyTarget(comment.postCommentId, target))}
         onEdit={() => onEdit(target.postCommentId)}
-        onDelete={() => onDelete(target.postCommentId)}
+        onDelete={() => onDelete(target.postCommentId, mine)}
         flash={target.postCommentId === flashCommentId}
       />
     );

@@ -34,7 +34,7 @@ const SHOP_CLOSE_DELAY = 150;
  * 로그인하면 메뉴 탭, 판매처 이동 탭과 패널, 관리자 이동 탭(관리자만), 프로필 메뉴가, 하지 않았으면 로그인 버튼이 보인다.
  */
 const UserGnb = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated, isAdmin } = useAuth();
   const { shopList } = useReadShopList(isAuthenticated);
   const [shopOpen, setShopOpen] = useState<boolean>(false);
   const shopCloseTimer = useRef<number | undefined>(undefined);
@@ -53,8 +53,6 @@ const UserGnb = () => {
     window.clearTimeout(shopCloseTimer.current);
     shopCloseTimer.current = window.setTimeout(() => setShopOpen(false), SHOP_CLOSE_DELAY);
   };
-
-  const isAdmin = user?.role === 'ADMIN';
 
   /* 판매처 이동은 판매처가 없어도 항상(패널이 비어서 열린다), 관리자 이동은 관리자일 때만 붙인다 */
   const extraTabs: ReactNode[] = [

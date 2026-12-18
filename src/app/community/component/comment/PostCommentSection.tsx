@@ -43,6 +43,13 @@ const DELETE_ALERT = {
   confirmText: '삭제',
 };
 
+/** 관리자가 남의 댓글을 지울 때의 확인창 글자 */
+const ADMIN_DELETE_ALERT = {
+  title: '관리자 권한으로 이 댓글을 삭제할까요?',
+  text: "작성자와 다른 사용자에게는 '관리자에 의해 삭제된 댓글입니다.'로 보여요. 삭제하면 되돌릴 수 없어요. 이 댓글에 달린 답글은 그대로 남아요.",
+  confirmText: '삭제',
+};
+
 /** 넘어온 state 에서 답글 id 를 꺼낸다. 없으면 null */
 const toFlashCommentId = (state: unknown): number | null => {
   const locationState = state as CommentLocationState | null;
@@ -65,9 +72,10 @@ const PostCommentSection = ({ postId, postCommentList, onRetry }: PostCommentSec
   const { state } = useLocation();
   const flashCommentId = toFlashCommentId(state);
 
-  /* 확인창을 거쳐 지운다. 지울 수 없었던 경우(이미 삭제됨 등)에는 목록을 다시 읽어 화면을 서버와 맞춘다 */
-  const handleDelete = async (postCommentId: number) => {
-    const confirmed = await showConfirmAlert({ ...DELETE_ALERT, danger: true, focusCancel: true });
+  /* 확인창을 거쳐 지운다(남의 댓글이면 관리자 삭제 확인창). 지울 수 없었던 경우(이미 삭제됨 등)에는 목록을 다시 읽어 화면을 서버와 맞춘다 */
+  const handleDelete = async (postCommentId: number, mine: boolean) => {
+    const alert = mine ? DELETE_ALERT : ADMIN_DELETE_ALERT;
+    const confirmed = await showConfirmAlert({ ...alert, danger: true, focusCancel: true });
 
     if (!confirmed) {
       return;
