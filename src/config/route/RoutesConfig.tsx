@@ -3,6 +3,8 @@ import { Navigate } from 'react-router-dom';
 import AdminMemberPage from '@/app/admin/page/AdminMemberPage';
 import AdminCommunityPage from '@/app/admin/page/AdminCommunityPage';
 import AdminTemplatePage from '@/app/admin/page/AdminTemplatePage';
+import AdminTemplateImportPage from '@/app/admin/page/AdminTemplateImportPage';
+import AdminTemplateReviewPage from '@/app/admin/page/AdminTemplateReviewPage';
 import FindIdPage from '@/app/auth/page/FindIdPage';
 import LoginPage from '@/app/auth/page/LoginPage';
 import ResetPasswordPage from '@/app/auth/page/ResetPasswordPage';
@@ -68,6 +70,8 @@ export const APP_ROUTES: readonly RouteType[] = [
   { path: '/admin/members', nameKr: '회원 관리', element: <AdminMemberPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/community', nameKr: '커뮤니티 관리', element: <AdminCommunityPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/templates', nameKr: '템플릿 관리', element: <AdminTemplatePage />, type: 'admin-gnb', requireAuth: true },
+  { path: '/admin/templates/import', nameKr: '템플릿 넣기', element: <AdminTemplateImportPage />, type: 'admin', requireAuth: true },
+  { path: '/admin/templates/review', nameKr: '템플릿 검토', element: <AdminTemplateReviewPage />, type: 'admin', requireAuth: true },
 
   { path: '*', nameKr: '찾을 수 없음', element: <NotFoundPage />, type: 'not-found', requireAuth: false },
 ] as const;
