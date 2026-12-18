@@ -110,8 +110,8 @@ export const CommentImages = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignSelf: 'flex-start',
   '& > img': {
-    width: theme.spacing(12),
-    height: theme.spacing(12),
+    width: theme.spacing(18),
+    height: theme.spacing(18),
   },
 }));
 

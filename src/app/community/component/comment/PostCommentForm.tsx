@@ -26,7 +26,7 @@ import { useUiStore } from '@/store/uiStore';
 const MAX_IMAGES = 2;
 
 /** 상자 아래 오른쪽에 늘 보여 주는 이미지 안내 글자 */
-const IMAGE_TIP = '이미지는 400x400 이하를 권장합니다. ~콘 처럼 사용하는 곳이에요!';
+const IMAGE_TIP = '이미지는 400x400을 권장합니다. ~콘 처럼 사용하는 곳이에요!';
 
 interface PostCommentFormValues {
   /** 댓글 내용 */
