@@ -78,6 +78,26 @@ export const CompactRowBox = styled(RowBox)(({ theme }) => ({
   paddingBottom: theme.spacing(theme.rowPadding.compact),
 }));
 
+/** 누를 수 있는 좁은 줄 (관리자 템플릿 목록: 템플릿 줄을 누르면 아래로 항목이 펼쳐진다) */
+export const ClickableCompactRowBox = styled(CompactRowBox)({
+  cursor: 'pointer',
+});
+
+/** 줄 아래로 펼친 하위 줄 묶음 (어두운 바닥, 관리자 템플릿 목록의 항목). 안에는 NestedRowBox 줄만 담는다 */
+export const NestedRowGroup = styled(Box)(({ theme }) => ({
+  backgroundColor: theme.palette.surfaceSunken,
+  borderTop: `1px solid ${theme.palette.divider}`,
+}));
+
+/** 펼친 묶음 안의 하위 줄. 줄무늬 없이 옅은 선으로 나누고, 썸네일이 위 줄 썸네일보다 조금 왼쪽에서 시작해 위 줄과 구분된다 */
+export const NestedRowBox = styled(CompactRowBox)(({ theme }) => ({
+  paddingLeft: theme.spacing(6),
+  borderTop: `1px solid ${theme.palette.lineSubtle}`,
+  '&:nth-of-type(odd), &:nth-of-type(even)': { backgroundColor: 'transparent' },
+  '&:first-of-type': { borderTop: 0 },
+  '&:hover': { backgroundColor: theme.palette.rowHover },
+}));
+
 /** 패널 머리 칸 아래의 본문 묶음 (안쪽 여백을 두고 칸들을 세로로 쌓는다. 예산의 이번 기간, 예산 설정이 같이 쓴다) */
 export const PanelBody = styled(Box)(({ theme }) => ({
   display: 'flex',

@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, Chip, IconButton } from '@mui/material'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
+import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined'
 import CategoryRow from '@/app/category/common/component/CategoryRow'
 import { RowMetaText } from '@/app/category/common/style/CategoryRow.style'
-import { TonalButton } from '@/app/common/style/CommonButton.style'
+import { MutedIconButton, TonalButton } from '@/app/common/style/CommonButton.style'
 import { SelectCheck } from '@/app/common/style/CommonList.style'
 
 /** 견본 이름은 실제로 쓰이는 곳(화면 > 위치 > 요소)이다. 분류 줄을 새로 쓰거나 쓰는 곳이 바뀌면 여기도 같이 고친다 */
@@ -23,6 +25,8 @@ const meta: Meta<typeof CategoryRow> = {
     struck: { name: '취소선' },
     highlighted: { name: '강조' },
     placeholderIcon: { name: '썸네일 없을 때 아이콘', control: false },
+    onClick: { name: '줄 누르기', control: false },
+    nested: { name: '펼친 하위 줄' },
   },
   args: {
     name: '샘플 분류',
@@ -109,5 +113,41 @@ export const TemplateImportSkippedRow: Story = {
   name: '템플릿 가져오기 > 확인 창 > 제외 항목 줄',
   args: {
     struck: true,
+  },
+}
+
+/** 관리자 템플릿 관리 목록의 템플릿 줄. 누르면 아래로 항목이 펼쳐지고, 펼친 동안 강조된다. 오른쪽에 상태 버튼과 수정 연필 */
+export const AdminTemplateGroupRow: Story = {
+  name: '관리자 템플릿 관리 > 목록 > 펼친 템플릿 줄',
+  args: {
+    name: '스텔라이브(StelLive)',
+    description: undefined,
+    highlighted: true,
+    onClick: () => undefined,
+    leading: <ExpandLessIcon color="primary" />,
+    meta: <RowMetaText variant="mono">15개</RowMetaText>,
+    actions: (
+      <>
+        <TonalButton size="small">다시 받기</TonalButton>
+        <MutedIconButton size="small" aria-label="템플릿 수정">
+          <EditOutlinedIcon fontSize="small" />
+        </MutedIconButton>
+      </>
+    ),
+  },
+}
+
+/** 관리자 템플릿 관리 목록에서 펼친 항목 줄 (어두운 묶음 안, 줄무늬 없음). 오른쪽에 수정 연필 */
+export const AdminTemplateItemRow: Story = {
+  name: '관리자 템플릿 관리 > 목록 > 펼친 항목 줄',
+  args: {
+    name: '아야츠노 유니',
+    description: undefined,
+    nested: true,
+    actions: (
+      <MutedIconButton size="small" aria-label="항목 수정">
+        <EditOutlinedIcon fontSize="small" />
+      </MutedIconButton>
+    ),
   },
 }

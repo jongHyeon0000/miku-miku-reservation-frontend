@@ -19,6 +19,42 @@ export interface AdminTemplateGroup {
   received: number;
 }
 
+/** 템플릿 항목(하위) 하나 (목록에서 펼쳤을 때) */
+export interface AdminTemplateItem {
+  /** 번호 */
+  id: number;
+
+  /** 이름 */
+  name: string;
+
+  /** 사진 주소 ('/uploads/...'). 없으면 null */
+  thumbnailUrl: string | null;
+}
+
+/** 수정 창 아래 정보 한 줄 (예: 종류 장르·캐릭터) */
+export interface AdminTemplateInfoRow {
+  /** 이름표 */
+  label: string;
+
+  /** 값 */
+  value: string;
+}
+
+/** 수정 창에서 고칠 대상 (템플릿 또는 항목) */
+export interface AdminTemplateEditTarget {
+  /** 무엇을 고치는지 (창 제목) */
+  kind: '템플릿' | '항목';
+
+  /** 지금 이름 */
+  name: string;
+
+  /** 지금 사진 주소 ('/uploads/...'). 없으면 null */
+  thumbnailUrl: string | null;
+
+  /** 이름 칸 아래 정보 줄 */
+  infoRows: AdminTemplateInfoRow[];
+}
+
 /** 넣을 수 있는 것 (파이썬 도구 하나 = 하나) */
 export type AdminTemplateImportKey = 'character' | 'series' | 'maker' | 'shop' | 'template-image';
 

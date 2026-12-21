@@ -4,7 +4,7 @@ import ImageOutlinedIcon from '@mui/icons-material/ImageOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { InfoButton, InfoButtonSlot, RowName, RowThumb, StruckText, TextBox } from '@/app/category/common/style/CategoryRow.style';
 import { Row } from '@/app/common/style/CommonLayout.style';
-import { CompactRowBox } from '@/app/common/style/CommonList.style';
+import { ClickableCompactRowBox, CompactRowBox, NestedRowBox } from '@/app/common/style/CommonList.style';
 import { TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 
@@ -35,6 +35,12 @@ interface CategoryRowProps {
 
   /** 썸네일이 없을 때 보일 아이콘. 없으면 이미지 아이콘 */
   placeholderIcon?: ReactNode;
+
+  /** 줄을 눌렀을 때 (관리자 템플릿 목록의 펼치기). 있으면 줄 전체가 눌리는 모양이 된다. 없으면 누를 수 없다 */
+  onClick?: () => void;
+
+  /** true 면 펼친 묶음(NestedRowGroup) 안의 하위 줄 모양으로 그린다 (관리자 템플릿 목록의 항목). 기본은 꺼짐 */
+  nested?: boolean;
 }
 
 /**
@@ -62,7 +68,7 @@ const RowInfo = ({ description }: { description?: string }) => {
 /**
  * 분류 한 줄. 썸네일과 이름 한 줄을 보여 주고(highlighted 면 포인트 색으로 강조), 설명은 오른쪽 (i) 버튼의 툴팁으로만 보여 준다.
  * (i)는 모든 줄에서 같은 세로 줄에 서도록 설명이 없는 줄도 같은 크기의 빈 칸을 둔다. 이름 옆과 오른쪽 칸은 부르는 쪽이 정한다.
- * 5개 분류 축의 목록 줄과 템플릿 목록, 가져오기 때 제외되는 항목 목록이 같이 쓴다.
+ * 5개 분류 축의 목록 줄과 템플릿 목록, 가져오기 때 제외되는 항목 목록, 관리자 템플릿 목록(누르는 줄, 펼친 하위 줄)이 같이 쓴다.
  */
 const CategoryRow = ({
   name,
@@ -74,9 +80,22 @@ const CategoryRow = ({
   struck = false,
   highlighted = false,
   placeholderIcon = <ImageOutlinedIcon />,
+  onClick,
+  nested = false,
 }: CategoryRowProps) => {
+  /* 줄 바탕: 하위 줄 > 누르는 줄 > 기본 줄 */
+  let RowContainer = CompactRowBox;
+
+  if (onClick) {
+    RowContainer = ClickableCompactRowBox;
+  }
+
+  if (nested) {
+    RowContainer = NestedRowBox;
+  }
+
   return (
-    <CompactRowBox highlighted={highlighted}>
+    <RowContainer highlighted={highlighted} onClick={onClick}>
       {leading}
       <RowThumb size="md" variant="rounded" src={imageUrl(thumbnailUrl)} highlighted={highlighted}>
         {placeholderIcon}
@@ -91,7 +110,7 @@ const CategoryRow = ({
         <RowInfo description={description} />
         {actions}
       </Row>
-    </CompactRowBox>
+    </RowContainer>
   );
 };
 

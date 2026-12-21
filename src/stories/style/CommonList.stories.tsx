@@ -9,10 +9,13 @@ import { EndRow, Row } from '@/app/common/style/CommonLayout.style'
 import {
   AddButton,
   AddRow,
+  ClickableCompactRowBox,
   ClickableRowBox,
   CompactRowBox,
   DragHandle,
   DragRowBox,
+  NestedRowBox,
+  NestedRowGroup,
   PagerRow,
   Panel,
   PanelBody,
@@ -466,5 +469,43 @@ export const TemplateAllRow: Story = {
         <BoldText>샘플 템플릿</BoldText>
       </CompactRowBox>
     </Box>
+  ),
+}
+
+/** 관리자 템플릿 관리 목록: 누르는 템플릿 줄(펼친 동안 강조) 아래 어두운 묶음에 항목 줄과 쪽 번호 */
+export const AdminTemplateNestedRows: Story = {
+  name: '관리자 템플릿 관리 > 목록 > 펼친 템플릿과 항목',
+  render: () => (
+    <Panel>
+      <PanelTop>
+        <PanelHeader>
+          <Typography variant="h6">장르·캐릭터</Typography>
+        </PanelHeader>
+      </PanelTop>
+      <Box>
+        <ClickableCompactRowBox highlighted>
+          <BoldText>스텔라이브(StelLive)</BoldText>
+          <TonalButton size="small">다시 받기</TonalButton>
+        </ClickableCompactRowBox>
+        <NestedRowGroup>
+          <NestedRowBox>
+            <MediumText>아야츠노 유니</MediumText>
+          </NestedRowBox>
+          <NestedRowBox>
+            <MediumText>시라유키 히나</MediumText>
+          </NestedRowBox>
+          <NestedRowBox>
+            <MediumText>네네코 마시로</MediumText>
+          </NestedRowBox>
+          <PagerRow>
+            <PageNumbers page={1} totalPages={3} onChange={() => undefined} />
+          </PagerRow>
+        </NestedRowGroup>
+        <ClickableCompactRowBox>
+          <BoldText>홀로라이브(hololive)</BoldText>
+          <TonalButton size="small">다시 받기</TonalButton>
+        </ClickableCompactRowBox>
+      </Box>
+    </Panel>
   ),
 }

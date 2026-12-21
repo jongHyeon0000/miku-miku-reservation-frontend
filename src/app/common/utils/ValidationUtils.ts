@@ -394,3 +394,16 @@ export const validatePostTabName = (value: string): string | undefined => {
 
   return undefined;
 };
+
+/**
+ * [관리자 템플릿 관리 > 템플릿 수정, 항목 수정 창]
+ *
+ * 이름: 앞뒤 공백을 뺀 1자 이상 (길이 제한은 백엔드 명세가 나오면 맞춘다)
+ */
+export const validateTemplateName = (value: string): string | undefined => {
+  if (value.trim() === '') {
+    return '이름을 입력해 주세요.';
+  }
+
+  return undefined;
+};

@@ -1,5 +1,5 @@
 import type { CategoryAxisKey } from '@/app/category/common/constant/categoryAxes';
-import type { AdminTemplateGroup, AdminTemplateReview } from '@/app/admin/interface/AdminTemplate';
+import type { AdminTemplateGroup, AdminTemplateItem, AdminTemplateReview } from '@/app/admin/interface/AdminTemplate';
 
 /*
  * 템플릿 관리 시안용 하드코딩 데이터. 백엔드 API(기획서 10장)가 생기면 서비스 훅으로 바꾸고 이 파일은 지운다.
@@ -25,6 +25,24 @@ export const SAMPLE_GROUPS: Record<CategoryAxisKey, AdminTemplateGroup[]> = {
 
 /** 이미 있는 템플릿 이름 (JSON 검사에서 새 템플릿 / 기존에 추가를 가른다) */
 export const SAMPLE_TEMPLATE_NAMES = Object.values(SAMPLE_GROUPS).flat().map((group) => group.name);
+
+/** 템플릿을 펼쳤을 때 보이는 항목 (템플릿 이름 → 이번 쪽 항목). 없는 템플릿은 빈 목록 */
+export const SAMPLE_ITEMS: Record<string, AdminTemplateItem[]> = {
+  '트릭컬': [
+    { id: 1, name: '에르핀', thumbnailUrl: null },
+    { id: 2, name: '마요', thumbnailUrl: null },
+    { id: 3, name: '코미', thumbnailUrl: null },
+  ],
+  '스텔라이브(StelLive)': [
+    { id: 11, name: '아야츠노 유니', thumbnailUrl: `${CHARACTER_DIR}/ayatsuno-yuni.png` },
+    { id: 12, name: '시라유키 히나', thumbnailUrl: `${CHARACTER_DIR}/shirayuki-hina.png` },
+    { id: 13, name: '네네코 마시로', thumbnailUrl: `${CHARACTER_DIR}/neneko-mashiro.png` },
+    { id: 14, name: '아카네 리제', thumbnailUrl: `${CHARACTER_DIR}/akane-lize.png` },
+    { id: 15, name: '아라하시 타비', thumbnailUrl: `${CHARACTER_DIR}/arahashi-tabi.png` },
+    { id: 16, name: '텐코 시부키', thumbnailUrl: `${CHARACTER_DIR}/tenko-shibuki.png` },
+    { id: 17, name: '아오쿠모 린', thumbnailUrl: `${CHARACTER_DIR}/aokumo-rin.png` },
+  ],
+};
 
 /* 점수 내역 줄 (파이썬 score_image 와 같은 항목) */
 const TITLE_NEAR = { label: '표 앞쪽에 문서 제목', points: 3 };
