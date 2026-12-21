@@ -2,15 +2,20 @@ import { useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, TextField, ToggleButton, Typography } from '@mui/material';
 import AdminTemplateCopyBox from '@/app/admin/component/AdminTemplateCopyBox';
-import AdminTemplatePythonDialog from '@/app/admin/component/AdminTemplatePythonDialog';
 import { IMPORT_KINDS } from '@/app/admin/constant/adminTemplateImport';
-import type { AdminTemplateImportKey } from '@/app/admin/interface/AdminTemplate';
+import { TEMPLATE_COLLECT_START_MESSAGES } from '@/app/admin/constant/templateCollect';
+import type { AdminTemplateImportKey } from '@/app/admin/interface/AdminTemplateImportKind';
+import type { AdminTemplateImportRequestBody } from '@/app/admin/interface/AdminTemplateImportRequestBody';
+import useCreateAdminTemplate from '@/app/admin/service/useCreateAdminTemplate';
+import useCreateAdminTemplateCollect from '@/app/admin/service/useCreateAdminTemplateCollect';
 import { checkTemplateJson, toImportPrompt } from '@/app/admin/utils/AdminTemplateUtils';
-import { TonalButton } from '@/app/common/style/CommonButton.style';
+import { requestTemplateCollect } from '@/app/admin/utils/TemplateCollectUtils';
+import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { ColumnCard, SectionTitle } from '@/app/common/style/CommonCard.style';
 import { EqualToggleGroup, FieldStack } from '@/app/common/style/CommonForm.style';
 import { ColumnStack, EndRow } from '@/app/common/style/CommonLayout.style';
 import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonPage.style';
+import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
 /** 고른 값이 넣을 것 이름인지 */
@@ -20,24 +25,57 @@ const isImportKey = (value: string): value is AdminTemplateImportKey => {
 
 /**
  * 템플릿 넣기 화면 (/admin/templates/import). 카드 두 장: 프롬프트 복사 → JSON 붙여넣기(바로 검사) → 사진 받기 시작.
- * 시작하면 템플릿 관리로 넘어가고 아래 알림을 띄운다(진행은 목록의 사진 받는 중 버튼으로 본다). 파이썬 설치 안내는 제목 줄 오른쪽 버튼의 창이다.
+ * 사진 받기 시작은 JSON 넣기 → 받기 작업 만들기 → 확장 프로그램에 받기 시작 순서다. 서버 검사에 걸리면 문구를 JSON 칸 아래에 그대로 보여 준다.
+ * 시작하면 템플릿 관리로 넘어가고 아래 알림을 띄운다(진행은 목록의 사진 받는 중 버튼으로 본다).
  */
 const AdminTemplateImportPage = () => {
   const navigate = useNavigate();
   const showSnackbar = useUiStore((state) => state.showSnackbar);
+  const showResult = useUiStore((state) => state.showResult);
+  const { createAdminTemplateLoading, fetchCreateAdminTemplate } = useCreateAdminTemplate();
+  const { createAdminTemplateCollectLoading, fetchCreateAdminTemplateCollect } = useCreateAdminTemplateCollect();
+  const [serverErrors, setServerErrors] = useState<string[]>([]);
   const [kind, setKind] = useState<AdminTemplateImportKey>('character');
-  const [templateName, setTemplateName] = useState('');
-  const [jsonText, setJsonText] = useState('');
-  const [pythonOpen, setPythonOpen] = useState(false);
+  const [templateName, setTemplateName] = useState<string>('');
+  const [jsonText, setJsonText] = useState<string>('');
   const checked = jsonText.trim() === '' ? null : checkTemplateJson(jsonText);
-  const ready = checked !== null && checked.errors.length === 0;
+  const checkPassed = checked !== null && checked.errors.length === 0;
+  const ready = checkPassed && serverErrors.length === 0;
 
-  /* 받기가 시작되면 목록으로 보내고 아래 알림을 띄운다 */
-  const handleStart = () => {
-    showSnackbar('PC가 연결돼서 사진을 받기 시작했어요. 이 화면을 나가도 계속 받아요.');
+  /* 넣기 → 받기 작업 → 확장 프로그램 순서로 보내고, 목록으로 넘어가 아래 알림을 띄운다 */
+  const handleStart = async () => {
+    /* 버튼은 검사를 통과했을 때만 눌리므로, 서버가 받는 모양이다 */
+    const body: AdminTemplateImportRequestBody = JSON.parse(jsonText);
+    const imported = await fetchCreateAdminTemplate(body);
+
+    if (imported.code !== API_CODE.OK || imported.data === null) {
+      setServerErrors(imported.message.split('\n'));
+      return;
+    }
+
+    const created = await fetchCreateAdminTemplateCollect(imported.data);
+
+    /* 템플릿은 이미 들어갔으므로 받기 작업을 못 만들어도 목록으로 간다 (예: 나무위키 주소가 하나도 없음) */
+    if (created.code !== API_CODE.OK || created.data === null) {
+      showResult(created);
+      navigate('/admin/templates');
+      return;
+    }
+
+    const result = await requestTemplateCollect(created.data.map((job) => job.collectJobId));
+    const { message, severity } = TEMPLATE_COLLECT_START_MESSAGES[result];
+
+    showSnackbar(message, severity);
     navigate('/admin/templates');
   };
 
+  /* JSON 을 고치면 지난 서버 검사 문구는 지운다 */
+  const handleJsonChange = (value: string) => {
+    setJsonText(value);
+    setServerErrors([]);
+  };
+
+  /* 넣을 것을 고르면 프롬프트가 바뀐다 */
   const handleKindChange = (_event: MouseEvent<HTMLElement>, value: string | null) => {
     if (value !== null && isImportKey(value)) {
       setKind(value);
@@ -50,7 +88,6 @@ const AdminTemplateImportPage = () => {
         <PageTitle variant="h4" component="h1">
           템플릿 넣기
         </PageTitle>
-        <TonalButton onClick={() => setPythonOpen(true)}>파이썬이 없나요?</TonalButton>
       </PageHeader>
 
       <ColumnStack space="xl">
@@ -67,7 +104,7 @@ const AdminTemplateImportPage = () => {
               ))}
             </EqualToggleGroup>
             <TextField label="템플릿 이름" placeholder="예: 스텔라이브" value={templateName} onChange={(e) => setTemplateName(e.target.value)} />
-            <AdminTemplateCopyBox text={toImportPrompt(kind, templateName)} mono={false} />
+            <AdminTemplateCopyBox text={toImportPrompt(kind, templateName)} />
           </FieldStack>
         </ColumnCard>
 
@@ -76,8 +113,13 @@ const AdminTemplateImportPage = () => {
             응답 JSON 붙여넣기
           </SectionTitle>
           <FieldStack>
-            <TextField label="JSON" multiline minRows={6} maxRows={12} value={jsonText} onChange={(e) => setJsonText(e.target.value)} />
+            <TextField label="JSON" multiline minRows={6} maxRows={12} value={jsonText} onChange={(e) => handleJsonChange(e.target.value)} />
             {checked && checked.errors.map((error) => (
+              <Typography key={error} variant="body2" color="error">
+                {error}
+              </Typography>
+            ))}
+            {serverErrors.map((error) => (
               <Typography key={error} variant="body2" color="error">
                 {error}
               </Typography>
@@ -96,7 +138,7 @@ const AdminTemplateImportPage = () => {
         </ColumnCard>
       </ColumnStack>
 
-      {pythonOpen && <AdminTemplatePythonDialog onClose={() => setPythonOpen(false)} />}
+      <LoadingOverlay open={createAdminTemplateLoading || createAdminTemplateCollectLoading} />
     </PageContainer>
   );
 };

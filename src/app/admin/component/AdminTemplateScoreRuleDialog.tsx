@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogTitle, Typography } from '@mui/material';
-import { SCORE_ADD_RULES, SCORE_FIXED_RULES, SCORE_ORDER_RULES } from '@/app/admin/constant/adminTemplateScore';
-import type { AdminTemplateScoreRule } from '@/app/admin/interface/AdminTemplate';
+import { SCORE_ADD_RULES, SCORE_FIXED_RULES, SCORE_LOGO_RULES, SCORE_ORDER_RULES } from '@/app/admin/constant/adminTemplateScore';
+import type { AdminTemplateScoreRule } from '@/app/admin/interface/AdminTemplateScoreRule';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
 import { SectionTitle } from '@/app/common/style/CommonCard.style';
 import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
@@ -32,7 +32,7 @@ const RuleTable = ({ rules }: { rules: AdminTemplateScoreRule[] }) => {
 };
 
 /**
- * 점수 기준 창 (검토 화면 제목 줄의 점수 기준 버튼). 더하는 항목, 정해진 점수, 확신과 후보 순서. 세 구역 모두 같은 표다.
+ * 점수 기준 창 (검토 화면 제목 줄의 점수 기준 버튼). 소개 상자 점수, 로고 점수, 정해진 점수, 확신과 후보 순서. 네 구역 모두 같은 표다.
  * onClose: 닫기
  */
 const AdminTemplateScoreRuleDialog = ({ onClose }: { onClose: () => void }) => {
@@ -46,6 +46,12 @@ const AdminTemplateScoreRuleDialog = ({ onClose }: { onClose: () => void }) => {
               소개 상자 표 안의 사진 (더해서 최고 16점)
             </SectionTitle>
             <RuleTable rules={SCORE_ADD_RULES} />
+          </ColumnStack>
+          <ColumnStack space="sm">
+            <SectionTitle variant="h6" component="h3">
+              로고 (제조사, 판매처, 템플릿 사진)
+            </SectionTitle>
+            <RuleTable rules={SCORE_LOGO_RULES} />
           </ColumnStack>
           <ColumnStack space="sm">
             <SectionTitle variant="h6" component="h3">

@@ -1,73 +1,121 @@
 import { useState, type SyntheticEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button, Chip, Dialog, DialogContent, DialogTitle, Tab } from '@mui/material';
-import AdminTemplateReviewCard, { type AdminTemplateReviewChoice } from '@/app/admin/component/AdminTemplateReviewCard';
-import { SAMPLE_REVIEWS } from '@/app/admin/constant/adminTemplateSample';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Button, Tab } from '@mui/material';
+import AdminTemplateReviewCard from '@/app/admin/component/AdminTemplateReviewCard';
+import AdminTemplateSaveResultDialog from '@/app/admin/component/AdminTemplateSaveResultDialog';
 import AdminTemplateScoreRuleDialog from '@/app/admin/component/AdminTemplateScoreRuleDialog';
-import type { AdminTemplateReview } from '@/app/admin/interface/AdminTemplate';
-import CategoryRow from '@/app/category/common/component/CategoryRow';
+import type { AdminTemplateReview } from '@/app/admin/interface/AdminTemplateReview';
+import type { AdminTemplateReviewChoice } from '@/app/admin/interface/AdminTemplateReviewChoice';
+import type { AdminTemplateSavePick } from '@/app/admin/interface/AdminTemplateSavePick';
+import type { AdminTemplateSaveResult } from '@/app/admin/interface/AdminTemplateSaveResult';
+import useReadAdminTemplateCollect from '@/app/admin/service/useReadAdminTemplateCollect';
+import useReadAdminTemplateReviewList from '@/app/admin/service/useReadAdminTemplateReviewList';
+import useUpdateAdminTemplateCollect from '@/app/admin/service/useUpdateAdminTemplateCollect';
+import { toHighScore } from '@/app/admin/utils/AdminTemplateUtils';
+import ErrorView from '@/app/common/component/ErrorView';
+import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
 import { TonalButton } from '@/app/common/style/CommonButton.style';
-import { DialogFieldStack, FormActions } from '@/app/common/style/CommonForm.style';
 import { ColumnStack, Row, TripleGrid } from '@/app/common/style/CommonLayout.style';
-import { Panel } from '@/app/common/style/CommonList.style';
 import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonPage.style';
 import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
 import { showConfirmAlert } from '@/app/common/utils/AlertUtils';
+import { API_CODE } from '@/config/axios/constant/apiCode';
+import { useUiStore } from '@/store/uiStore';
 
 /** 검토 구역 */
 type ReviewTab = 'need' | 'sure';
 
-/** 카드마다 처음 고른 값 (1등 후보, 자르기 꺼짐, 이미 사진 있으면 제외) */
-const toInitialChoices = () => {
-  const choices: Record<number, AdminTemplateReviewChoice> = {};
+/** 저장 확인창 글자 */
+const SAVE_ALERT = {
+  title: (count: number) => `${count}개를 저장할까요?`,
+  text: '고른 사진을 정사각형 PNG로 바꿔 운영에 바로 넣어요.',
+  confirmText: '저장',
+};
 
-  SAMPLE_REVIEWS.forEach((review) => {
-    choices[review.id] = { pick: 0, crop: false, excluded: review.hadPhoto };
-  });
-
-  return choices;
+/** 카드의 처음 고른 값 (1등 후보, 자르기 꺼짐, 이미 사진 있으면 제외, 서버가 정한 파일 이름) */
+const toInitialChoice = (review: AdminTemplateReview): AdminTemplateReviewChoice => {
+  return { pick: 0, crop: false, excluded: review.hadPhoto, fileName: review.fileName ?? '' };
 };
 
 /** 사람이 꼭 봐야 하는 카드인지 (받기 실패, 후보 없음, 확신 낮음, 다른 문서) */
 const needsCheck = (review: AdminTemplateReview) => {
-  return review.candidates.length === 0 || review.lowConfidence || review.movedTitle !== '';
+  return review.candidates.length === 0 || review.lowConfidence === true || review.movedTitle !== undefined;
 };
 
-/** 저장하면 어떻게 되는지 (결과 창 글자) */
-const toResultLabel = (review: AdminTemplateReview) => {
-  if (review.candidates.length === 0) {
-    return '사진 없이 남음';
-  }
+/** 저장 요청의 고른 값 한 줄 (후보가 없으면 고른 후보를 빼고 보낸다) */
+const toSavePick = (review: AdminTemplateReview, choice: AdminTemplateReviewChoice): AdminTemplateSavePick => {
+  const candidate = review.candidates[choice.pick];
 
-  return review.hadPhoto ? '사진 교체' : '저장됨';
+  return {
+    collectItemId: review.collectItemId,
+    candidateId: candidate ? candidate.collectCandidateId : undefined,
+    crop: choice.crop,
+    excluded: choice.excluded,
+    fileName: choice.fileName,
+  };
 };
 
 /**
- * 검토 화면 (/admin/templates/review). 제목 줄 오른쪽에 점수 기준과 저장, 그 아래 아래에 구역 탭과 카드 3칸. 저장하면 템플릿은 완료 상태가 되고 결과 창 → 목록으로.
- * 지금은 시안이라 하드코딩 데이터(트릭컬 받은 결과)를 그린다.
+ * 검토 화면 (/admin/templates/review/:collectJobId). 제목 줄 오른쪽에 점수 기준과 저장, 그 아래에 구역 탭과 카드 3칸.
+ * 저장하면 고른 사진이 공식 이미지로 들어가고 템플릿은 완료가 된다. 서버가 돌려준 항목별 결과를 결과 창에 보여 주고 목록으로.
  */
 const AdminTemplateReviewPage = () => {
   const navigate = useNavigate();
+  const showResult = useUiStore((state) => state.showResult);
+  const collectJobId = Number(useParams().collectJobId);
   const [tab, setTab] = useState<ReviewTab>('need');
-  const [choices, setChoices] = useState(toInitialChoices);
-  const [ruleOpen, setRuleOpen] = useState(false);
-  const [saved, setSaved] = useState<AdminTemplateReview[] | null>(null);
-  const kept = SAMPLE_REVIEWS.filter((review) => !choices[review.id].excluded);
-  const needList = SAMPLE_REVIEWS.filter(needsCheck);
-  const sureList = SAMPLE_REVIEWS.filter((review) => !needsCheck(review));
-  const tabLists: Record<ReviewTab, AdminTemplateReview[]> = { need: needList, sure: sureList };
-  const shownList = tabLists[tab];
+  const [choices, setChoices] = useState<Record<number, AdminTemplateReviewChoice>>({});
+  const [ruleOpen, setRuleOpen] = useState<boolean>(false);
+  const [saved, setSaved] = useState<AdminTemplateSaveResult[] | null>(null);
+  const { adminTemplateCollect, adminTemplateCollectLoading, fetchReadAdminTemplateCollect } = useReadAdminTemplateCollect(collectJobId);
+  const { adminTemplateReviewList, adminTemplateReviewListLoading, fetchReadAdminTemplateReviewList } = useReadAdminTemplateReviewList(collectJobId);
+  const { updateAdminTemplateCollectLoading, fetchUpdateAdminTemplateCollect } = useUpdateAdminTemplateCollect();
+  const reading = adminTemplateCollectLoading || adminTemplateReviewListLoading;
 
   const handleTabChange = (_event: SyntheticEvent, value: ReviewTab) => {
     setTab(value);
   };
 
-  const handleSave = async () => {
-    const confirmed = await showConfirmAlert({ title: `${kept.length}개를 저장할까요?`, text: '고른 사진을 정사각형 PNG로 바꿔 운영에 바로 넣어요.', confirmText: '저장' });
+  if (adminTemplateCollect !== undefined && adminTemplateCollect.code !== API_CODE.OK) {
+    return <ErrorView message={adminTemplateCollect.message} onRetry={fetchReadAdminTemplateCollect} />;
+  }
 
-    if (confirmed) {
-      setSaved(kept);
+  if (adminTemplateReviewList !== undefined && adminTemplateReviewList.code !== API_CODE.OK) {
+    return <ErrorView message={adminTemplateReviewList.message} onRetry={fetchReadAdminTemplateReviewList} />;
+  }
+
+  if (adminTemplateCollect === undefined || adminTemplateReviewList === undefined) {
+    return <LoadingOverlay open={reading} />;
+  }
+
+  if (adminTemplateCollect.data === null || adminTemplateReviewList.data === null) {
+    return <LoadingOverlay open={reading} />;
+  }
+
+  const highScore = toHighScore(adminTemplateCollect.data);
+  const reviews = adminTemplateReviewList.data;
+  const choiceOf = (review: AdminTemplateReview) => choices[review.collectItemId] ?? toInitialChoice(review);
+  const kept = reviews.filter((review) => !choiceOf(review).excluded);
+  const needList = reviews.filter(needsCheck);
+  const sureList = reviews.filter((review) => !needsCheck(review));
+  const tabLists: Record<ReviewTab, AdminTemplateReview[]> = { need: needList, sure: sureList };
+  const shownList = tabLists[tab];
+
+  const handleSave = async () => {
+    const confirmed = await showConfirmAlert({ title: SAVE_ALERT.title(kept.length), text: SAVE_ALERT.text, confirmText: SAVE_ALERT.confirmText });
+
+    if (!confirmed) {
+      return;
     }
+
+    const res = await fetchUpdateAdminTemplateCollect(collectJobId, reviews.map((review) => toSavePick(review, choiceOf(review))));
+
+    if (res.code !== API_CODE.OK || res.data === null) {
+      showResult(res);
+      return;
+    }
+
+    setSaved(res.data);
   };
 
   return (
@@ -92,31 +140,21 @@ const AdminTemplateReviewPage = () => {
 
         <TripleGrid>
           {shownList.map((review) => (
-            <AdminTemplateReviewCard key={review.id} review={review} choice={choices[review.id]} onChange={(choice) => setChoices({ ...choices, [review.id]: choice })} />
+            <AdminTemplateReviewCard
+              key={review.collectItemId}
+              review={review}
+              choice={choiceOf(review)}
+              highScore={highScore}
+              onChange={(choice) => setChoices({ ...choices, [review.collectItemId]: choice })}
+            />
           ))}
         </TripleGrid>
       </ColumnStack>
 
       {ruleOpen && <AdminTemplateScoreRuleDialog onClose={() => setRuleOpen(false)} />}
-      {saved && (
-        <Dialog open fullWidth maxWidth="sm" onClose={() => navigate('/admin/templates')}>
-          <DialogTitle>저장 결과</DialogTitle>
-          <DialogContent>
-            <DialogFieldStack>
-              <Panel>
-                {saved.map((review) => (
-                  <CategoryRow key={review.id} name={review.name} actions={<Chip label={toResultLabel(review)} size="small" variant="outlined" />} />
-                ))}
-              </Panel>
-            </DialogFieldStack>
-          </DialogContent>
-          <FormActions>
-            <Button variant="contained" onClick={() => navigate('/admin/templates')}>
-              목록으로
-            </Button>
-          </FormActions>
-        </Dialog>
-      )}
+      {saved && <AdminTemplateSaveResultDialog results={saved} onClose={() => navigate('/admin/templates')} />}
+
+      <LoadingOverlay open={updateAdminTemplateCollectLoading} />
     </PageContainer>
   );
 };

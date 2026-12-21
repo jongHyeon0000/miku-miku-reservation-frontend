@@ -71,7 +71,7 @@ export const APP_ROUTES: readonly RouteType[] = [
   { path: '/admin/community', nameKr: '커뮤니티 관리', element: <AdminCommunityPage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/templates', nameKr: '템플릿 관리', element: <AdminTemplatePage />, type: 'admin-gnb', requireAuth: true },
   { path: '/admin/templates/import', nameKr: '템플릿 넣기', element: <AdminTemplateImportPage />, type: 'admin', requireAuth: true },
-  { path: '/admin/templates/review', nameKr: '템플릿 검토', element: <AdminTemplateReviewPage />, type: 'admin', requireAuth: true },
+  { path: '/admin/templates/review/:collectJobId', nameKr: '템플릿 검토', element: <AdminTemplateReviewPage />, type: 'admin', requireAuth: true },
 
   { path: '*', nameKr: '찾을 수 없음', element: <NotFoundPage />, type: 'not-found', requireAuth: false },
 ] as const;

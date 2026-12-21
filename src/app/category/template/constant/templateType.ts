@@ -13,3 +13,12 @@ export const TEMPLATE_TYPE_AXES: Record<TemplateType, CategoryAxisKey> = {
   SHOP: 'shop',
   PRODUCT_TYPE: 'product-type',
 };
+
+/** 분류 축이 쓰는 템플릿 종류 (TEMPLATE_TYPE_AXES 의 반대 방향, 관리자 받기 작업 만들기) */
+export const AXIS_TEMPLATE_TYPES: Record<CategoryAxisKey, TemplateType> = {
+  'character': 'CHARACTER',
+  'series': 'SERIES',
+  'maker': 'MAKER',
+  'shop': 'SHOP',
+  'product-type': 'PRODUCT_TYPE',
+};

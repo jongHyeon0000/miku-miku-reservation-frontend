@@ -4,7 +4,7 @@
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Chrome Extension](https://img.shields.io/badge/Chrome%20Extension-MV3-4285F4?logo=googlechrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.0.0-e8b654)
+![Version](https://img.shields.io/badge/version-1.1.0-e8b654)
 
 - 연동 대상: 로컬 개발 서버 `http://localhost:5173`
 - 운영용 확장 프로그램: [miku-miku-reservation-extension](https://github.com/jongHyeon0000/miku-miku-reservation-extension)
@@ -16,6 +16,7 @@
 - [구조](#구조)
 - [공통 모듈](#공통-모듈)
 - [네이버 모듈](#네이버-모듈)
+- [템플릿 사진 받기](#템플릿-사진-받기)
 - [권한](#권한)
 - [릴리스](#릴리스)
 - [문제 해결](#문제-해결)
@@ -85,11 +86,15 @@ miku-miku-reservation-extension-local
     │   ├── content.js         버튼 클릭 처리: 추출 → 이미지 수집 → 앱 전달 → 결과 알림
     │   ├── button.js          상품 페이지에 등록 버튼 삽입
     │   ├── toast.js           진행 상태, 결과 토스트 알림
-    │   ├── background.js      서비스 워커: 이미지 수집, 임시 저장, 상품 등록 페이지 열기
-    │   └── app-bridge.js      앱 페이지에 주입되어 저장 데이터 전달
-    └── naver                네이버 모듈
-        ├── page-reader.js     페이지 컨텍스트(MAIN world)에서 channelUid 조회
-        └── extract.js         상품 정보 추출 (extractProduct)
+    │   ├── background.js      서비스 워커: 이미지 수집, 임시 저장, 상품 등록 페이지 열기, 템플릿 사진 받기 연결
+    │   └── app-bridge.js      앱 페이지에 주입되어 저장 데이터, 템플릿 사진 받기 시작 전달
+    ├── naver                네이버 모듈
+    │   ├── page-reader.js     페이지 컨텍스트(MAIN world)에서 channelUid 조회
+    │   └── extract.js         상품 정보 추출 (extractProduct)
+    └── namu                 나무위키 모듈 (관리자 템플릿 사진 받기)
+        ├── collector.js       서비스 워커에서 받을 목록 조회, 문서·사진 받기, 서버 업로드 반복
+        ├── permission.html    나무위키 접근 허용 창
+        └── permission.js      허용 버튼 처리 (chrome.permissions.request)
 ```
 
 공통 모듈과 사이트별 모듈의 인터페이스는 `extractProduct` 하나. 공통 모듈 `content.js`는 반환값을 가공하지 않고 그대로 전달한다.
@@ -221,17 +226,32 @@ miku-miku-reservation-extension-local
 - 일정: UTC → 한국 시간. `saleEndDate`는 예약 마감일, `deliveryEndDate`는 해당 월을 발매월로 사용
 - 상세 설명: 공지 + 상세 설명의 네이버 스마트에디터(SE) HTML → 앱 에디터 HTML. 텍스트는 굵게 서식만 유지하고, 이미지·다열 이미지·표 내부 이미지와 텍스트는 순서대로 변환하며, 동영상·스티커 등 지원하지 않는 컴포넌트는 제외
 
+## 템플릿 사진 받기
+
+관리자 템플릿 관리(앱 `/admin/templates`) 전용 기능. 나무위키는 서버의 요청을 막기 때문에 관리자 크롬의 확장 프로그램이 문서와 사진을 대신 받아 서버에 올린다. 점수 계산, 후보 선택, 저장은 서버가 한다.
+
+### 처리 흐름
+
+1. **받기 시작**: 앱이 받기 작업을 만든 뒤 `MIKU_TEMPLATE_COLLECT_START`(받기 작업 id, 로그인 토큰)를 보내면 `app-bridge.js`가 서비스 워커에 전달하고 `MIKU_TEMPLATE_COLLECT_ACCEPTED`로 응답한다. 앱은 1.5초 안에 응답이 없으면 확장 프로그램이 없거나 1.1.0 미만으로 판단한다
+2. **권한 확인**: 나무위키 접근 권한이 없으면 허용 창(`src/namu/permission.html`)을 띄운다. 크롬은 확장 프로그램 화면의 버튼 클릭으로만 권한을 요청할 수 있다. 허용하면 바로 받기 시작
+3. **받기 반복**: 서버에 받을 목록(`/api/template-collect/{작업 id}/pending`)을 조회해 문서는 HTML 그대로(`/document`), 사진은 파일 그대로(`/image`, 5MB 초과는 실패 처리) 올린다. 요청 간격 1.5초. 문서를 올리면 서버가 후보 사진을 추가하므로 목록이 빌 때까지 반복
+4. **이어 받기**: 작업 id와 토큰을 `chrome.storage.local`에 저장하고 30초 알람으로 이어 간다. 서비스 워커가 종료되거나 브라우저를 재시작해도 남은 작업을 이어 받고, 끝나면 토큰과 함께 삭제
+5. **중단**: 서버가 401, 403을 응답하면(로그인 만료, 다른 사람의 작업) 작업과 토큰을 삭제하고 중단
+
+같은 작업을 다시 보내도 한 번만 받는다. 앱의 진행 창을 열면 받기 시작을 다시 보내므로 멈춘 받기가 이어진다.
+
 ## 권한
 
 | 권한 | 용도 |
 |---|---|
-| `storage` | 앱으로 전달할 데이터 임시 저장 |
+| `storage` | 앱으로 전달할 데이터 임시 저장, 템플릿 사진 받기 작업과 관리자 로그인 토큰 보관 |
 | `unlimitedStorage` | 10MB를 넘는 이미지 데이터 저장 |
-| `alarms` | 저장 10분 후 데이터 삭제 |
+| `alarms` | 저장 10분 후 데이터 삭제, 템플릿 사진 받기 이어 가기(30초) |
 | `https://*.pstatic.net/*` | 네이버 이미지 서버에서 이미지 수집 |
 | `http://localhost:5173/*` | 앱 탭 조회, 앱 페이지에 `app-bridge.js` 주입 |
+| `https://namu.wiki/*`, `https://i.namu.wiki/*` (나중에 받는 권한) | 템플릿 사진 받기. 관리자가 처음 받기를 시작할 때 허용 창에서 요청하며, 빠른등록만 쓰면 요청하지 않는다(설치, 업데이트 때 권한 안내 없음) |
 
-쿠키, 방문 기록, 앱 로그인 정보에는 접근하지 않는다.
+쿠키와 방문 기록에는 접근하지 않는다. 로그인 토큰은 관리자가 템플릿 사진 받기를 시작할 때 앱이 전달한 것만 보관하고, 받기가 끝나면 삭제한다.
 
 ## 릴리스
 
@@ -278,6 +298,7 @@ miku-miku-reservation-extension-local
 | 상품 등록 페이지가 열리지 않음 | 앱 접속 가능 여부 확인 (로컬은 `npm run dev`). 서비스 워커 콘솔 로그 확인 |
 | 로그인 페이지로 이동됨 | 로그인 후 상품 등록 페이지로 복귀하며 자동 입력. 10분이 지나면 데이터가 삭제되므로 버튼 재클릭 |
 | 일부 이미지 수집 실패 | 해당 이미지는 원본 URL 유지. 서비스 워커 콘솔에서 실패한 URL 확인 |
+| 템플릿 사진 받기가 진행되지 않음 | `chrome://extensions`에서 버전 1.1.0 이상인지, 나무위키 접근을 허용했는지 확인. 앱의 진행 창을 열면 받기를 다시 시작. 서비스 워커 콘솔 로그 확인 |
 
 ## 관련 저장소
 

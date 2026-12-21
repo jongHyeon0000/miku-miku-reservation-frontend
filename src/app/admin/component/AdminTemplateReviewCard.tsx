@@ -5,7 +5,9 @@ import ErrorOutlineOutlinedIcon from '@mui/icons-material/ErrorOutlineOutlined';
 import ImageNotSupportedOutlinedIcon from '@mui/icons-material/ImageNotSupportedOutlined';
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
 import AdminTemplateScoreDialog from '@/app/admin/component/AdminTemplateScoreDialog';
-import type { AdminTemplateReview } from '@/app/admin/interface/AdminTemplate';
+import type { AdminTemplateCandidate } from '@/app/admin/interface/AdminTemplateCandidate';
+import type { AdminTemplateReview } from '@/app/admin/interface/AdminTemplateReview';
+import type { AdminTemplateReviewChoice } from '@/app/admin/interface/AdminTemplateReviewChoice';
 import { MutedIconButton, TonalButton } from '@/app/common/style/CommonButton.style';
 import { ColumnCard, SelectableCard } from '@/app/common/style/CommonCard.style';
 import { EqualToggleGroup } from '@/app/common/style/CommonForm.style';
@@ -15,19 +17,6 @@ import { LabelText, LabelValueGrid, LabelValueRow, ValueText } from '@/app/commo
 import { TooltipText } from '@/app/common/style/CommonTooltip.style';
 import { imageUrl } from '@/app/common/utils/CommonUtils';
 
-/** 카드 하나에서 관리자가 고른 값 */
-export interface AdminTemplateReviewChoice {
-  /** 고른 후보 순번 */
-  pick: number;
-
-  /** 정사각형으로 잘라 넣을지 */
-  crop: boolean;
-
-  /** 저장에서 뺄지 */
-  excluded: boolean;
-
-}
-
 interface AdminTemplateReviewCardProps {
   /** 검토할 항목 */
   review: AdminTemplateReview;
@@ -35,14 +24,17 @@ interface AdminTemplateReviewCardProps {
   /** 지금 고른 값 */
   choice: AdminTemplateReviewChoice;
 
+  /** 확신 기준 점수 (사진 8, 로고 10. 점수 내역 창) */
+  highScore: number;
+
   /** 고른 값이 바뀌었을 때 */
   onChange: (choice: AdminTemplateReviewChoice) => void;
 }
 
-/** 후보 칸 수 (파이썬 도구의 MAX_CANDIDATES). 후보가 적으면 빈 칸으로 채워 카드 높이를 맞춘다 */
+/** 후보 칸 수 (서버 MAX_CANDIDATES). 후보가 적으면 빈 칸으로 채워 카드 높이를 맞춘다 */
 const CANDIDATE_SLOTS = 5;
 
-/** 잘라서 넣기 버튼 설명 (파이썬 검토 화면과 같은 글) */
+/** 원본 비율, 잘라서 넣기 버튼 설명 */
 const CROP_TOOLTIP = '원본 비율: 투명 정사각형 가운데에 통째로 넣어요. 잘라서 넣기: 정사각형으로 잘라요(세로가 길면 위쪽, 가로가 길면 가운데).';
 
 /** 값이 없을 때 칸 글자 */
@@ -54,7 +46,7 @@ const toStateText = (review: AdminTemplateReview) => {
     return '받음';
   }
 
-  return review.failMessage || '문서에 사진 없음';
+  return review.failMessage ?? '문서에 사진 없음';
 };
 
 /** 확신 칸 글자 (후보가 없으면 -) */
@@ -63,17 +55,48 @@ const toConfidenceText = (review: AdminTemplateReview) => {
     return EMPTY;
   }
 
-  return review.lowConfidence ? '낮음' : '높음';
+  return review.lowConfidence === true ? '낮음' : '높음';
+};
+
+/** 점수 · 크기 칸 글자 (크기를 못 읽었으면 점수만) */
+const toScoreText = (candidate: AdminTemplateCandidate) => {
+  if (candidate.width === undefined || candidate.height === undefined) {
+    return `${candidate.score}점`;
+  }
+
+  return `${candidate.score}점 · ${candidate.width}×${candidate.height}`;
+};
+
+/** 후보 사진 주소 (서버가 받아 둔 사진. 없으면 빈 글자) */
+const toPreviewSrc = (candidate: AdminTemplateCandidate) => {
+  if (candidate.previewUrl === undefined) {
+    return '';
+  }
+
+  return imageUrl(candidate.previewUrl);
+};
+
+/**
+ * 후보가 없을 때 사진 칸 아이콘 (받기 실패면 느낌표, 문서에 사진이 없으면 사진 없음)
+ * failed: 받기 실패인지
+ */
+const MissingPhotoIcon = ({ failed }: { failed: boolean }) => {
+  if (failed) {
+    return <ErrorOutlineOutlinedIcon fontSize="inherit" />;
+  }
+
+  return <ImageNotSupportedOutlinedIcon fontSize="inherit" />;
 };
 
 /**
  * 검토 카드. 사진 → 이름(나무위키 새 탭 아이콘) → 이름표-값 표(상태, 확신, 찾은 곳, 점수·크기, 기존 사진, 넘어간 문서) → 후보 5칸(늘 보임, 모자라면 빈 칸) → 파일 이름 → 원본 비율 | 잘라서 넣기 선택 묶음(툴팁) → 점수 n(누르면 점수 내역 창) · 제외 체크칸.
  * 제외하면 카드는 그 자리에 흐리게 남고 제외 체크칸만 살아 있다(풀면 다시 고를 수 있다). 카드끼리 칸이 맞도록 모든 칸을 늘 그린다. 값이 없으면 - 나 없음, 쓸 수 없는 파일 이름과 버튼은 꺼 둔다. 문제 값(확신 낮음, 넘어간 문서, 실패)은 경고색이다.
  */
-const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateReviewCardProps) => {
+const AdminTemplateReviewCard = ({ review, choice, highScore, onChange }: AdminTemplateReviewCardProps) => {
   const candidate = review.candidates[choice.pick];
   const editable = candidate !== undefined && !choice.excluded;
-  const [scoreOpen, setScoreOpen] = useState(false);
+  const [scoreOpen, setScoreOpen] = useState<boolean>(false);
+  const scoreCandidate = scoreOpen ? candidate : undefined;
 
   const handleCropChange = (_event: MouseEvent<HTMLElement>, value: string | null) => {
     if (value !== null) {
@@ -85,9 +108,11 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
     <FadedCard excluded={choice.excluded}>
       <ThumbFrame>
         {candidate ? (
-          <PreviewImage src={imageUrl(candidate.imageUrl)} alt={review.name} crop={choice.crop} />
+          <PreviewImage src={toPreviewSrc(candidate)} alt={review.name} crop={choice.crop} />
         ) : (
-          <StateIcon>{review.failMessage ? <ErrorOutlineOutlinedIcon fontSize="inherit" /> : <ImageNotSupportedOutlinedIcon fontSize="inherit" />}</StateIcon>
+          <StateIcon>
+            <MissingPhotoIcon failed={review.failMessage !== undefined} />
+          </StateIcon>
         )}
       </ThumbFrame>
 
@@ -95,7 +120,7 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
         <Typography variant="h6" component="h3" noWrap>
           {review.name}
         </Typography>
-        <MutedIconButton size="small" aria-label="나무위키 문서 열기" onClick={() => window.open(review.wikiUrl, '_blank')}>
+        <MutedIconButton size="small" aria-label="나무위키 문서 열기" onClick={() => window.open(review.pageUrl, '_blank')}>
           <OpenInNewOutlinedIcon fontSize="small" />
         </MutedIconButton>
       </SpreadRow>
@@ -107,15 +132,15 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
         </LabelValueRow>
         <LabelValueRow>
           <LabelText>확신</LabelText>
-          <ValueText negative={review.lowConfidence}>{toConfidenceText(review)}</ValueText>
+          <ValueText negative={review.lowConfidence === true}>{toConfidenceText(review)}</ValueText>
         </LabelValueRow>
         <LabelValueRow>
           <LabelText>찾은 곳</LabelText>
-          <ValueText>{candidate ? candidate.source : EMPTY}</ValueText>
+          <ValueText>{candidate ? candidate.sourceLabel : EMPTY}</ValueText>
         </LabelValueRow>
         <LabelValueRow>
           <LabelText>점수 · 크기</LabelText>
-          <ValueText>{candidate ? `${candidate.score}점 · ${candidate.size}` : EMPTY}</ValueText>
+          <ValueText>{candidate ? toScoreText(candidate) : EMPTY}</ValueText>
         </LabelValueRow>
         <LabelValueRow>
           <LabelText>기존 사진</LabelText>
@@ -123,7 +148,7 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
         </LabelValueRow>
         <LabelValueRow>
           <LabelText>넘어간 문서</LabelText>
-          <ValueText negative={review.movedTitle !== ''}>{review.movedTitle || '없음'}</ValueText>
+          <ValueText negative={review.movedTitle !== undefined}>{review.movedTitle ?? '없음'}</ValueText>
         </LabelValueRow>
       </LabelValueGrid>
 
@@ -140,16 +165,16 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
           }
 
           return (
-            <CandidateCard key={item.imageUrl} selected={index === choice.pick} disabled={choice.excluded} onClick={() => onChange({ ...choice, pick: index })}>
+            <CandidateCard key={item.collectCandidateId} selected={index === choice.pick} disabled={choice.excluded} onClick={() => onChange({ ...choice, pick: index })}>
               <CandidateFrame>
-                <PreviewImage src={imageUrl(item.imageUrl)} alt="" crop />
+                <PreviewImage src={toPreviewSrc(item)} alt="" crop />
               </CandidateFrame>
             </CandidateCard>
           );
         })}
       </CandidateGrid>
 
-      <TextField label="파일 이름" size="small" defaultValue={review.fileName} disabled={!editable} />
+      <TextField label="파일 이름" size="small" value={choice.fileName} disabled={!editable} onChange={(e) => onChange({ ...choice, fileName: e.target.value })} />
 
       <Tooltip title={<TooltipText>{CROP_TOOLTIP}</TooltipText>} placement="top">
         <EqualToggleGroup exclusive color="primary" size="small" value={choice.crop ? 'crop' : 'original'} onChange={handleCropChange}>
@@ -168,7 +193,7 @@ const AdminTemplateReviewCard = ({ review, choice, onChange }: AdminTemplateRevi
         </TonalButton>
         <FormControlLabel control={<Checkbox checked={choice.excluded} onChange={() => onChange({ ...choice, excluded: !choice.excluded })} />} label="제외" />
       </SpreadRow>
-      {candidate && scoreOpen && <AdminTemplateScoreDialog name={review.name} candidate={candidate} onClose={() => setScoreOpen(false)} />}
+      {scoreCandidate && <AdminTemplateScoreDialog review={review} candidate={scoreCandidate} highScore={highScore} onClose={() => setScoreOpen(false)} />}
     </FadedCard>
   );
 };

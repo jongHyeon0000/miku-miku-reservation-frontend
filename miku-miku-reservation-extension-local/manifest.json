@@ -1,14 +1,18 @@
 {
   "manifest_version": 3,
   "name": "[LOCAL ONLY] 미쿠미쿠예약시스템",
-  "version": "1.0.0",
-  "description": "네이버 스마트스토어와 브랜드스토어의 상품 정보를 미쿠미쿠예약시스템(localhost:5173) 상품 등록으로 전달합니다.",
+  "version": "1.1.0",
+  "description": "네이버 스마트스토어와 브랜드스토어의 상품 정보를 미쿠미쿠예약시스템(localhost:5173) 상품 등록으로 전달하고, 관리자 템플릿 사진을 나무위키에서 받아 올립니다.",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
+  "optional_host_permissions": [
+    "https://namu.wiki/*",
+    "https://i.namu.wiki/*"
+  ],
   "host_permissions": [
     "https://*.pstatic.net/*",
     "http://localhost:5173/*"
