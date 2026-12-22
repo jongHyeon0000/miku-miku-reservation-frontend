@@ -8,13 +8,14 @@ import type { AdminTemplateReview } from '@/app/admin/interface/AdminTemplateRev
 import type { AdminTemplateReviewChoice } from '@/app/admin/interface/AdminTemplateReviewChoice';
 import type { AdminTemplateSavePick } from '@/app/admin/interface/AdminTemplateSavePick';
 import type { AdminTemplateSaveResult } from '@/app/admin/interface/AdminTemplateSaveResult';
+import useDeleteAdminTemplateCollect from '@/app/admin/service/useDeleteAdminTemplateCollect';
 import useReadAdminTemplateCollect from '@/app/admin/service/useReadAdminTemplateCollect';
 import useReadAdminTemplateReviewList from '@/app/admin/service/useReadAdminTemplateReviewList';
 import useUpdateAdminTemplateCollect from '@/app/admin/service/useUpdateAdminTemplateCollect';
 import { toHighScore } from '@/app/admin/utils/AdminTemplateUtils';
 import ErrorView from '@/app/common/component/ErrorView';
 import LoadingOverlay from '@/app/common/component/loading/LoadingOverlay';
-import { TonalButton } from '@/app/common/style/CommonButton.style';
+import { TonalButton, TonalDangerButton } from '@/app/common/style/CommonButton.style';
 import { ColumnStack, Row, TripleGrid } from '@/app/common/style/CommonLayout.style';
 import { PageContainer, PageHeader, PageTitle } from '@/app/common/style/CommonPage.style';
 import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
@@ -30,6 +31,13 @@ const SAVE_ALERT = {
   title: (count: number) => `${count}개를 저장할까요?`,
   text: '고른 사진을 정사각형 PNG로 바꿔 운영에 바로 넣어요.',
   confirmText: '저장',
+};
+
+/** 검토 취소 확인창 글자 */
+const CANCEL_REVIEW_ALERT = {
+  title: '검토를 취소할까요?',
+  text: '받은 사진을 모두 지우고, 다시 받기로 처음부터 받을 수 있어요.',
+  confirmText: '취소하기',
 };
 
 /** 카드의 처음 고른 값 (1등 후보, 자르기 꺼짐, 이미 사진 있으면 제외, 서버가 정한 파일 이름) */
@@ -58,6 +66,7 @@ const toSavePick = (review: AdminTemplateReview, choice: AdminTemplateReviewChoi
 /**
  * 검토 화면 (/admin/templates/review/:collectJobId). 제목 줄 오른쪽에 점수 기준과 저장, 그 아래에 구역 탭과 카드 3칸.
  * 저장하면 고른 사진이 공식 이미지로 들어가고 템플릿은 완료가 된다. 서버가 돌려준 항목별 결과를 결과 창에 보여 주고 목록으로.
+ * 검토 취소는 받은 사진을 모두 지우고 템플릿을 다시 받기(완료)로 돌린 뒤 목록으로 간다.
  */
 const AdminTemplateReviewPage = () => {
   const navigate = useNavigate();
@@ -70,6 +79,7 @@ const AdminTemplateReviewPage = () => {
   const { adminTemplateCollect, adminTemplateCollectLoading, fetchReadAdminTemplateCollect } = useReadAdminTemplateCollect(collectJobId);
   const { adminTemplateReviewList, adminTemplateReviewListLoading, fetchReadAdminTemplateReviewList } = useReadAdminTemplateReviewList(collectJobId);
   const { updateAdminTemplateCollectLoading, fetchUpdateAdminTemplateCollect } = useUpdateAdminTemplateCollect();
+  const { deleteAdminTemplateCollectLoading, fetchDeleteAdminTemplateCollect } = useDeleteAdminTemplateCollect();
   const reading = adminTemplateCollectLoading || adminTemplateReviewListLoading;
 
   const handleTabChange = (_event: SyntheticEvent, value: ReviewTab) => {
@@ -118,6 +128,27 @@ const AdminTemplateReviewPage = () => {
     setSaved(res.data);
   };
 
+  const handleCancelReview = async () => {
+    const confirmed = await showConfirmAlert({
+      title: CANCEL_REVIEW_ALERT.title,
+      text: CANCEL_REVIEW_ALERT.text,
+      confirmText: CANCEL_REVIEW_ALERT.confirmText,
+      danger: true,
+      focusCancel: true,
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
+    const res = await fetchDeleteAdminTemplateCollect(collectJobId);
+    showResult(res);
+
+    if (res.code === API_CODE.OK) {
+      navigate('/admin/templates');
+    }
+  };
+
   return (
     <PageContainer>
       <PageHeader>
@@ -126,6 +157,7 @@ const AdminTemplateReviewPage = () => {
         </PageTitle>
         <Row>
           <TonalButton onClick={() => setRuleOpen(true)}>점수 기준</TonalButton>
+          <TonalDangerButton onClick={handleCancelReview}>검토 취소</TonalDangerButton>
           <Button variant="contained" disabled={kept.length === 0} onClick={handleSave}>
             {kept.length}개 저장
           </Button>
@@ -154,7 +186,7 @@ const AdminTemplateReviewPage = () => {
       {ruleOpen && <AdminTemplateScoreRuleDialog onClose={() => setRuleOpen(false)} />}
       {saved && <AdminTemplateSaveResultDialog results={saved} onClose={() => navigate('/admin/templates')} />}
 
-      <LoadingOverlay open={updateAdminTemplateCollectLoading} />
+      <LoadingOverlay open={updateAdminTemplateCollectLoading || deleteAdminTemplateCollectLoading} />
     </PageContainer>
   );
 };

@@ -159,3 +159,38 @@ export const PostAdminDeleteButton: Story = {
   name: '커뮤니티 > 글 상세 > 관리자 삭제 버튼',
   render: () => <TonalDangerButton startIcon={<AdminPanelSettingsOutlinedIcon />}>관리자 삭제</TonalDangerButton>,
 }
+
+/** 관리자 템플릿 관리 목록 줄 오른쪽 상태 버튼(admin/component/AdminTemplateGroupRow.tsx). 받기 실패만 붉은 작은 버튼, 나머지(받는 중, 진행 멈춤, 검토 대기, 다시 받기)는 은은한 작은 버튼 */
+export const AdminTemplateStatusButtons: Story = {
+  name: '관리자 > 템플릿 관리 > 목록 > 상태 버튼',
+  render: () => (
+    <Row>
+      <TonalButton size="small">진행 멈춤 40/135</TonalButton>
+      <TonalDangerButton size="small">받기 실패</TonalDangerButton>
+    </Row>
+  ),
+}
+
+/** 관리자 템플릿 관리 진행 창(admin/component/AdminTemplateProgressDialog.tsx) 아래 버튼 줄. 진행 멈춤이면 닫기, 받기 취소, 다시 시도(받기 실패면 다시 시도 자리에 이어 받기) */
+export const AdminTemplateProgressButtons: Story = {
+  name: '관리자 > 템플릿 관리 > 진행 창 > 버튼 줄',
+  render: () => (
+    <Row>
+      <TonalButton>닫기</TonalButton>
+      <TonalDangerButton>받기 취소</TonalDangerButton>
+      <Button variant="contained">다시 시도</Button>
+    </Row>
+  ),
+}
+
+/** 관리자 사진 검토 화면(admin/page/AdminTemplateReviewPage.tsx) 제목 줄 오른쪽 버튼. 점수 기준, 검토 취소, 저장 */
+export const AdminTemplateReviewButtons: Story = {
+  name: '관리자 > 템플릿 관리 > 사진 검토 > 제목 줄 버튼',
+  render: () => (
+    <Row>
+      <TonalButton>점수 기준</TonalButton>
+      <TonalDangerButton>검토 취소</TonalDangerButton>
+      <Button variant="contained">18개 저장</Button>
+    </Row>
+  ),
+}

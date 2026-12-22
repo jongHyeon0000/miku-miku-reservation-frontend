@@ -266,3 +266,35 @@ export const AdminFixedTabName: Story = {
   name: '관리자 > 커뮤니티 관리 > 탭 목록 > 고정 탭 이름',
   render: () => <MediumText color="textSecondary">템플릿 신청</MediumText>,
 }
+
+/** 관리자 템플릿 관리 진행 창(admin/component/AdminTemplateProgressDialog.tsx)의 이름표 줄. 창 본문 글자(body2) 크기이고, 값은 줄이 바뀌는 문장이라 상태 색 글자(지금 상태 초록·주황, 조치법 빨강)로 쓴다 */
+export const AdminTemplateProgressRows: Story = {
+  name: '관리자 > 템플릿 관리 > 진행 창 > 이름표 줄',
+  render: () => (
+    <Typography variant="body2" component="div">
+      <LabelValueGrid>
+        <LabelValueRow>
+          <LabelText>지금 상태</LabelText>
+          <Typography variant="body2" color="warning">
+            1분 20초째 새로 받은 항목이 없어요.
+          </Typography>
+        </LabelValueRow>
+        <LabelValueRow>
+          <LabelText>조치법</LabelText>
+          <Typography variant="body2" color="error">
+            [다시 시도]를 누르세요. 나무위키 허용 창이 뜨면 [허용]을 누르고, 그래도 멈춰 있으면 이 탭을 새로고침한 뒤 다시 누르세요.
+          </Typography>
+        </LabelValueRow>
+        <LabelValueRow>
+          <LabelText>지금 받는 항목</LabelText>
+          <Typography variant="body2">
+            아카네 리제{' '}
+            <Typography variant="meta" color="textSecondary" component="span">
+              (멈춤)
+            </Typography>
+          </Typography>
+        </LabelValueRow>
+      </LabelValueGrid>
+    </Typography>
+  ),
+}

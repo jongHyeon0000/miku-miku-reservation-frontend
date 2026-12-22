@@ -18,7 +18,7 @@ import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { TonalButton } from '@/app/common/style/CommonButton.style'
 import { DayOfMonthGrid } from '@/app/common/style/CommonForm.style'
-import { Row, SpreadRow, TripleGrid } from '@/app/common/style/CommonLayout.style'
+import { ColumnStack, Row, SpreadRow, TripleGrid } from '@/app/common/style/CommonLayout.style'
 import { Panel, PanelBody, PanelHeader, PanelTop } from '@/app/common/style/CommonList.style'
 import { StateIcon, ThumbFrame } from '@/app/common/style/CommonMedia.style'
 import { BUDGET_START_DAYS } from '@/app/budget/constant/budgetStartDay'
@@ -335,5 +335,17 @@ export const TemplateImportViewCards: Story = {
         <Typography variant="h5">0개</Typography>
       </SelectableCard>
     </TripleGrid>
+  ),
+}
+
+/** 관리자 템플릿 관리 진행 창(admin/component/AdminTemplateProgressDialog.tsx)의 진행 막대. 문서 단계(문서, 판매처 사이트)는 분홍, 사진 단계는 골드, 받기 실패는 빨강 */
+export const AdminTemplateProgressBars: Story = {
+  name: '관리자 > 템플릿 관리 > 진행 창 > 단계별 진행 막대',
+  render: () => (
+    <ColumnStack>
+      <UsageBar variant="determinate" value={33} color="secondary" />
+      <UsageBar variant="determinate" value={33} color="primary" />
+      <UsageBar variant="determinate" value={30} color="error" />
+    </ColumnStack>
   ),
 }

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, TextField, ToggleButton, Typography } from '@mui/material';
 import AdminTemplateCopyBox from '@/app/admin/component/AdminTemplateCopyBox';
 import { IMPORT_KINDS } from '@/app/admin/constant/adminTemplateImport';
-import { TEMPLATE_COLLECT_START_MESSAGES } from '@/app/admin/constant/templateCollect';
+import { TEMPLATE_COLLECT_BUSY_MESSAGE, TEMPLATE_COLLECT_START_MESSAGES } from '@/app/admin/constant/templateCollect';
 import type { AdminTemplateImportKey } from '@/app/admin/interface/AdminTemplateImportKind';
 import type { AdminTemplateImportRequestBody } from '@/app/admin/interface/AdminTemplateImportRequestBody';
 import useCreateAdminTemplate from '@/app/admin/service/useCreateAdminTemplate';
@@ -55,7 +55,13 @@ const AdminTemplateImportPage = () => {
 
     const created = await fetchCreateAdminTemplateCollect(imported.data);
 
-    /* 템플릿은 이미 들어갔으므로 받기 작업을 못 만들어도 목록으로 간다 (예: 나무위키 주소가 하나도 없음) */
+    /* 템플릿은 이미 들어갔으므로 받기 작업을 못 만들어도 목록으로 간다 (예: 다른 템플릿을 받는 중, 나무위키 주소가 하나도 없음) */
+    if (created.code === API_CODE.TEMPLATE_COLLECT_BUSY) {
+      showSnackbar(TEMPLATE_COLLECT_BUSY_MESSAGE, 'warning');
+      navigate('/admin/templates');
+      return;
+    }
+
     if (created.code !== API_CODE.OK || created.data === null) {
       showResult(created);
       navigate('/admin/templates');

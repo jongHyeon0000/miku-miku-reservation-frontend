@@ -6,10 +6,11 @@ export const adminPostTabKeys = {
   list: () => [...adminPostTabKeys.all, 'list'] as const,
 };
 
-/** 관리자 템플릿 관리 보관 키. all 은 전부, list 는 종류별 템플릿 줄, items 는 펼친 칸 한 쪽, collect 는 받기 작업 진행, reviews 는 검토 카드 */
+/** 관리자 템플릿 관리 보관 키. all 은 전부, listAll 은 모든 종류의 템플릿 줄, list 는 종류별 템플릿 줄, items 는 펼친 칸 한 쪽, collect 는 받기 작업 진행, reviews 는 검토 카드 */
 export const adminTemplateKeys = {
   all: ['admin-template'] as const,
-  list: (type: CategoryAxisKey) => [...adminTemplateKeys.all, 'list', type] as const,
+  listAll: () => [...adminTemplateKeys.all, 'list'] as const,
+  list: (type: CategoryAxisKey) => [...adminTemplateKeys.listAll(), type] as const,
   items: (type: CategoryAxisKey, groupId: number, page: number) => [...adminTemplateKeys.all, 'items', type, groupId, page] as const,
   collect: (collectJobId: number) => [...adminTemplateKeys.all, 'collect', collectJobId] as const,
   reviews: (collectJobId: number) => [...adminTemplateKeys.all, 'reviews', collectJobId] as const,

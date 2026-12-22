@@ -10,8 +10,8 @@
     "128": "icons/icon-128.png"
   },
   "optional_host_permissions": [
-    "https://namu.wiki/*",
-    "https://i.namu.wiki/*"
+    "https://*/*",
+    "http://*/*"
   ],
   "host_permissions": [
     "https://*.pstatic.net/*",

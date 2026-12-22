@@ -46,6 +46,7 @@ const getSeverity = (code: string): 'success' | 'warning' | 'error' => {
     case API_CODE.BAD_REQUEST:
     case API_CODE.DUPLICATE_TEMPLATE_NAME:
     case API_CODE.TEMPLATE_COLLECT_IN_PROGRESS:
+    case API_CODE.TEMPLATE_COLLECT_BUSY:
       return 'warning';
     default:
       return 'error';
