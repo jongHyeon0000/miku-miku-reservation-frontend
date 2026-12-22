@@ -61,6 +61,10 @@ const PostDetailCard = ({ post }: { post: PostDetail }) => {
   );
 };
 
+export default PostDetailCard;
+
+/** ───────── styles ───────── */
+
 /**
  * 글자 앞의 작은 아이콘. 글자 기준선에 맞추는 값(verticalAlign)이라 글꼴이 달라도 따로 위치를 보정하지 않는다.
  * 분류의 (i) 아이콘(InfoIcon)과 같은 방식이다.
@@ -69,5 +73,3 @@ const StatIcon = styled('svg')(({ theme }) => ({
   marginRight: theme.spacing(0.5),
   verticalAlign: '-0.125em',
 }));
-
-export default PostDetailCard;

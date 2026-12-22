@@ -15,9 +15,6 @@ import type { RouteType } from '@/config/route/RoutesConfig';
 import { useUiStore } from '@/store/uiStore';
 import { styled } from '@mui/material/styles';
 
-/** 화면에 보이는 앱 이름. index.html 의 <title> 은 코드가 아니라서 같은 글자를 따로 적는다 */
-const APP_NAME = '미쿠미쿠예약시스템';
-
 interface CommonGnbProps {
   /** 로고를 누르면 가는 주소 */
   homePath: string;
@@ -37,6 +34,9 @@ interface CommonGnbProps {
   /** 로그인하지 않았을 때 오른쪽 끝에 보이는 버튼 (예: 로그인) */
   guestAction?: ReactNode;
 }
+
+/** 화면에 보이는 앱 이름. index.html 의 <title> 은 코드가 아니라서 같은 글자를 따로 적는다 */
+const APP_NAME = '미쿠미쿠예약시스템';
 
 /**
  * 상단 고정 메뉴바의 공통 틀 (UserGnb, AdminGnb 가 쓴다)

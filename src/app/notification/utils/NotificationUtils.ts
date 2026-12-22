@@ -2,6 +2,9 @@ import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 import { formatPrice } from '@/app/common/utils/CommonUtils';
 import type { Notification, NotificationComment, NotificationTextPart, NotificationType, NotificationView } from '@/app/notification/interface/Notification';
 
+/** 댓글 알림 종류 */
+type CommentNotificationType = Extract<NotificationType, 'COMMENT_MENTION' | 'POST_COMMENT' | 'TEMPLATE_REQUEST_COMMENT'>;
+
 /** 마감 알림 문장의 앞부분 (상품 이름 다음 줄은 이 말로 시작한다) */
 const DEADLINE_SUBJECT: Record<Extract<NotificationType, 'DEADLINE_UNPURCHASED' | 'DEADLINE_RESERVED'>, string> = {
   DEADLINE_UNPURCHASED: '예약마감이',
@@ -13,9 +16,6 @@ const DAYS_BEFORE_TEXT: Record<number, string> = {
   60: '두 달',
   30: '한 달',
 };
-
-/** 댓글 알림 종류 */
-type CommentNotificationType = Extract<NotificationType, 'COMMENT_MENTION' | 'POST_COMMENT' | 'TEMPLATE_REQUEST_COMMENT'>;
 
 /** 댓글이 달린 글이 정상이 아닐 때 문장 대신 보여 줄 글자 */
 const POST_HIDDEN_TEXT: Record<PostHiddenStatus, string> = {

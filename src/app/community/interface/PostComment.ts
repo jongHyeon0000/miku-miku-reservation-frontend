@@ -1,6 +1,9 @@
 import type { PostCommentImage } from '@/app/community/interface/PostCommentImage';
 import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 
+/** 댓글 한 건. status 가 NORMAL 인지 확인하면 정상 댓글의 값을 바로 쓸 수 있다 */
+export type PostComment = PostCommentNormal | PostCommentHidden;
+
 /** 가려진 댓글(본인 삭제, 관리자 삭제, 탈퇴). 내용 없이 자리만 오고, 아래 답글은 그대로 보인다 */
 interface PostCommentHidden {
   /** 댓글 id */
@@ -66,6 +69,3 @@ export interface PostCommentNormal {
   /** 답글 목록. 최상위 댓글만 채워지고 답글은 빈 배열 */
   replies: PostComment[];
 }
-
-/** 댓글 한 건. status 가 NORMAL 인지 확인하면 정상 댓글의 값을 바로 쓸 수 있다 */
-export type PostComment = PostCommentNormal | PostCommentHidden;

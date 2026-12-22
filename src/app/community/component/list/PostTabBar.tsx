@@ -4,9 +4,6 @@ import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
 import useReadPostTabList from '@/app/community/service/useReadPostTabList';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 
-/** 전체 탭의 값. 탭 id 는 1부터라 겹치지 않는다 */
-const ALL_TAB_VALUE = 0;
-
 interface PostTabBarProps {
   /** 지금 보고 있는 탭 id. 전체면 null */
   postTabId: number | null;
@@ -14,6 +11,9 @@ interface PostTabBarProps {
   /** 탭을 눌렀을 때 (전체면 null) */
   onChange: (postTabId: number | null) => void;
 }
+
+/** 전체 탭의 값. 탭 id 는 1부터라 겹치지 않는다 */
+const ALL_TAB_VALUE = 0;
 
 /**
  * 커뮤니티 목록의 탭 줄 (제목 줄 아래). 맨 앞에 전체 탭이 있고, 나머지는 서버가 준 순서(고정 탭 뒤에 관리자가 정한 순서) 그대로다.

@@ -8,9 +8,6 @@ import type { BudgetPaymentWarning } from '@/app/budget/interface/BudgetPaymentW
 import useReadBudgetPaymentCheck from '@/app/budget/service/useReadBudgetPaymentCheck';
 import { useUiStore } from '@/store/uiStore';
 
-/** 결제 확인 요청이 이 코드로 실패하면(연결 안 됨, 서버 오류) 막지 않는 경고라서 경고 없이 진행한다 */
-const SKIP_CHECK_CODES: string[] = [API_CODE.NETWORK_ERROR, API_CODE.INTERNAL_ERROR];
-
 /** 결제 확인에 필요한 값 */
 interface BudgetPaymentRequest {
   /** 바꾸려는 전이 */
@@ -31,6 +28,9 @@ interface BudgetPaymentCheckResult {
   proceed: boolean;
   warning: BudgetPaymentWarning | null;
 }
+
+/** 결제 확인 요청이 이 코드로 실패하면(연결 안 됨, 서버 오류) 막지 않는 경고라서 경고 없이 진행한다 */
+const SKIP_CHECK_CODES: string[] = [API_CODE.NETWORK_ERROR, API_CODE.INTERNAL_ERROR];
 
 /**
  * 결제로 넘기기 전 예산 확인 훅. 상태를 바꾸는 핸들러가 변경 요청 직전에 부른다.

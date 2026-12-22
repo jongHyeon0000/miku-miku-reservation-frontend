@@ -22,12 +22,6 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useAuthStore } from '@/store/authStore';
 import { useUiStore } from '@/store/uiStore';
 
-/** 댓글 하나에 붙일 수 있는 이미지 수 */
-const MAX_IMAGES = 2;
-
-/** 상자 아래 오른쪽에 늘 보여 주는 이미지 안내 글자 */
-const IMAGE_TIP = '이미지는 400x400을 권장합니다. ~콘 처럼 사용하는 곳이에요!';
-
 interface PostCommentFormValues {
   /** 댓글 내용 */
   content: string;
@@ -49,6 +43,12 @@ interface PostCommentFormProps {
   /** 답글, 수정 상자를 닫는다 (취소를 눌렀거나 저장이 끝났을 때) */
   onClose?: () => void;
 }
+
+/** 댓글 하나에 붙일 수 있는 이미지 수 */
+const MAX_IMAGES = 2;
+
+/** 상자 아래 오른쪽에 늘 보여 주는 이미지 안내 글자 */
+const IMAGE_TIP = '이미지는 400x400을 권장합니다. ~콘 처럼 사용하는 곳이에요!';
 
 /**
  * 댓글 쓰기 상자 (새 댓글, 답글, 수정이 같은 모양). 이미지 줄(글 칸 위)과 입력 줄(글, 이미지 n/2, 등록 또는 저장)이 한 테두리 안에 있다.

@@ -123,9 +123,11 @@ const PostListPage = () => {
   );
 };
 
+export default PostListPage;
+
+/** ───────── styles ───────── */
+
 /** 목록 아래 오른쪽의 글 쓰기 줄. 목록과의 간격은 글 쓰기 화면의 본문과 버튼 줄 사이(FormBody gap)와 같다 */
 const WriteRow = styled(EndRow)(({ theme }) => ({
   marginTop: theme.spacing(2),
 }));
-
-export default PostListPage;

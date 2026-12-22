@@ -55,11 +55,13 @@ const CommonSearchBar = ({ options, value, onSearch, onReset }: CommonSearchBarP
   );
 };
 
+export default CommonSearchBar;
+
+/** ───────── styles ───────── */
+
 /** 검색 줄. 칸 사이는 Row 와 같은 간격이다 */
 const SearchForm = styled('form')(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   gap: theme.spacing(1),
 }));
-
-export default CommonSearchBar;

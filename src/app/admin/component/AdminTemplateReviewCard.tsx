@@ -200,6 +200,8 @@ const AdminTemplateReviewCard = ({ review, choice, highScore, onChange }: AdminT
 
 export default AdminTemplateReviewCard;
 
+/** ───────── styles ───────── */
+
 const FadedCard = styled(ColumnCard, { shouldForwardProp: (prop) => prop !== 'excluded' })<{ excluded: boolean }>(({ theme, excluded }) => ({
   opacity: excluded ? theme.tint.line : 1,
 }));

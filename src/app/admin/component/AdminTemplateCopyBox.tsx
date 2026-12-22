@@ -32,6 +32,8 @@ const AdminTemplateCopyBox = ({ text }: { text: string }) => {
 
 export default AdminTemplateCopyBox;
 
+/** ───────── styles ───────── */
+
 const CopyText = styled(Typography)(({ theme }) => ({
   flex: 1,
   minWidth: 0,

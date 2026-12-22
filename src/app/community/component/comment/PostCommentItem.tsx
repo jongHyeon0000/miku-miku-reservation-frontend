@@ -24,13 +24,6 @@ import {
 import { formatPostDate } from '@/app/community/utils/PostUtils';
 import { alpha, styled } from '@mui/material/styles';
 
-/** 삭제, 관리자 삭제, 탈퇴로 가려진 댓글 자리에 보여 줄 글자 */
-const HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
-  DELETED: '삭제된 댓글입니다.',
-  ADMIN_DELETED: '관리자에 의해 삭제된 댓글입니다.',
-  WITHDRAWN: '탈퇴한 사용자의 댓글입니다.',
-};
-
 interface PostCommentItemProps {
   /** 보여 줄 댓글(또는 답글) */
   comment: PostComment;
@@ -50,6 +43,13 @@ interface PostCommentItemProps {
   /** 알림을 눌러 이 댓글로 도착했는지 (한 번 깜빡인다) */
   flash: boolean;
 }
+
+/** 삭제, 관리자 삭제, 탈퇴로 가려진 댓글 자리에 보여 줄 글자 */
+const HIDDEN_TEXT: Record<PostHiddenStatus, string> = {
+  DELETED: '삭제된 댓글입니다.',
+  ADMIN_DELETED: '관리자에 의해 삭제된 댓글입니다.',
+  WITHDRAWN: '탈퇴한 사용자의 댓글입니다.',
+};
 
 /**
  * 댓글 한 줄. 사진, 이름과 날짜, 이미지(글 위), 글을 보여 준다. 답글이면 글 앞에 @이름이 붙는다.
@@ -155,6 +155,8 @@ const PostCommentItem = ({ comment, hasReplies, onReply, onEdit, onDelete, flash
 };
 
 export default PostCommentItem;
+
+/** ───────── styles ───────── */
 
 /** 관리자가 쓴 댓글의 내용 칸. 안쪽 여백을 두고 포인트 색을 깐다(커뮤니티 목록의 강조 글 줄과 같은 진하기) */
 const AdminCommentBody = styled(CommentBody)(({ theme }) => ({

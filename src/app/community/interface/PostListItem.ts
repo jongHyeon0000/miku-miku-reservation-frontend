@@ -1,5 +1,8 @@
 import type { PostHiddenStatus } from '@/app/community/interface/PostStatus';
 
+/** 글 목록 한 줄. status 가 NORMAL 인지 확인하면 정상 글의 값을 바로 쓸 수 있다 */
+export type PostListItem = PostListItemNormal | PostListItemHidden;
+
 /** 가려진 글 한 줄(본인 삭제, 관리자 삭제, 탈퇴). 내용 없이 자리만 온다 */
 interface PostListItemHidden {
   /** 게시글 id */
@@ -50,6 +53,3 @@ export interface PostListItemNormal {
   /** 내가 쓴 글인지 */
   mine: boolean;
 }
-
-/** 글 목록 한 줄. status 가 NORMAL 인지 확인하면 정상 글의 값을 바로 쓸 수 있다 */
-export type PostListItem = PostListItemNormal | PostListItemHidden;

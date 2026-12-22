@@ -1,3 +1,9 @@
+/** 분류 필터 종류 */
+export type FigureFilterKey = 'productType' | 'shop' | 'maker' | 'series' | 'character';
+
+/** 분류 필터마다 고른 값. 고르지 않았으면 null */
+export type FigureFilters = Record<FigureFilterKey, FigureFilterValue | null>;
+
 /** 필터 목록의 상위 한 건과 그 아래 하위들 */
 export interface FigureFilterOptionGroup {
   groupId: number;
@@ -31,9 +37,3 @@ export interface FigureFilterValue {
   groupId: number;
   itemId: number | null;
 }
-
-/** 분류 필터 종류 */
-export type FigureFilterKey = 'productType' | 'shop' | 'maker' | 'series' | 'character';
-
-/** 분류 필터마다 고른 값. 고르지 않았으면 null */
-export type FigureFilters = Record<FigureFilterKey, FigureFilterValue | null>;

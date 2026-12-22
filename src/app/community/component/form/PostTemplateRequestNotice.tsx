@@ -56,6 +56,8 @@ const PostTemplateRequestNotice = () => {
 
 export default PostTemplateRequestNotice;
 
+/** ───────── styles ───────── */
+
 /**
  * 안내 블록. 카드보다 한 단계 밝은 면에 옅은 선이고, 2열 grid 로 1행은 (i) 아이콘과 제목, 2행은 목록이다.
  * 아이콘과 제목이 같은 행이라 제목 크기가 바뀌어도 아이콘이 제목 줄 가운데에 오고, 목록은 제목과 같은 세로선에서 시작한다.

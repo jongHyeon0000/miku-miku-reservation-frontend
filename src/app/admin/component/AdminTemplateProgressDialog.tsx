@@ -39,6 +39,14 @@ interface AdminTemplateProgressDialogProps {
   onClose: () => void;
 }
 
+interface CurrentItemRowProps {
+  /** 받는 중인 받기 작업 */
+  job: AdminTemplateCollectJob;
+
+  /** 진행 멈춤이면 true (이름 뒤에 멈춤을 붙인다) */
+  stalled: boolean;
+}
+
 /** 받기 취소 확인창 글자 */
 const CANCEL_COLLECT_ALERT = {
   title: '받기를 취소할까요?',
@@ -92,9 +100,8 @@ const toBarColor = (job: AdminTemplateCollectJob) => {
 
 /**
  * 지금 받는 항목 줄 (이름, 진행 멈춤이면 뒤에 멈춤). 몇 번째인지는 위의 받은 수 줄이 보여 준다. 서버가 이름을 주지 않으면 줄을 그리지 않는다
- * job: 받는 중인 받기 작업
  */
-const CurrentItemRow = ({ job, stalled }: { job: AdminTemplateCollectJob; stalled: boolean }) => {
+const CurrentItemRow = ({ job, stalled }: CurrentItemRowProps) => {
   if (job.currentName === undefined) {
     return null;
   }

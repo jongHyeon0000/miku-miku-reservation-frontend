@@ -118,6 +118,10 @@ const PostListTable = ({ highlights, items, page, totalPages, onOpen, onChangePa
   );
 };
 
+export default PostListTable;
+
+/** ───────── styles ───────── */
+
 /** 칸 5개(사진, 제목, 닉네임, 조회, 날짜)를 정한다. 사진, 닉네임, 조회, 날짜 칸 폭은 그 쪽에서 가장 긴 내용에 맞춰진다 */
 const PostGrid = styled(Box)({
   display: 'grid',
@@ -166,5 +170,3 @@ const ViewCell = styled(Typography)({
 const DateCell = styled(Typography)({
   gridColumn: 5,
 }) as typeof Typography;
-
-export default PostListTable;

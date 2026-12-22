@@ -12,6 +12,9 @@ import {
 import { WELCOME_INTRO_FIGURE_SOURCES, type WelcomeIntroFigureSource } from '@/app/welcome-intro/constant/welcomeIntroFigureSource';
 import { WELCOME_INTRO_THUMBNAILS } from '@/app/welcome-intro/constant/welcomeIntroImages';
 
+/** 목데이터의 상위 한 건 (어느 축이든 같은 모양) */
+type DemoGroup = { id: number; name: string; children: { id: number; name: string }[] };
+
 /**
 * 소개 화면 데모에 쓰는 상품 목데이터 (목록 응답 한 건의 모양 그대로, 20건).
 * 이름과 분류는 원본(welcomeIntroFigureSource)이고, 상태, 가격, 수량, 마감일, 배송월은 순서에 따라 정해 둔다(실제 구매 내역과 무관).
@@ -24,9 +27,6 @@ const monthAfter = (months: number): string => dayjs().add(months, 'month').star
 
 /** 상태는 이 순서가 되풀이된다 (미구매를 가장 많이) */
 const STATUS_CYCLE: FigureStatus[] = ['CART', 'UNPURCHASED', 'UNPURCHASED', 'RESERVED', 'PURCHASED', 'DELIVERED'];
-
-/** 목데이터의 상위 한 건 (어느 축이든 같은 모양) */
-type DemoGroup = { id: number; name: string; children: { id: number; name: string }[] };
 
 /** 분류 목데이터에서 id 로 하위를 찾아 상품이 가진 분류 모양으로 바꾼다 */
 const refById = (groups: DemoGroup[], itemId: number): FigureCategoryRef => {

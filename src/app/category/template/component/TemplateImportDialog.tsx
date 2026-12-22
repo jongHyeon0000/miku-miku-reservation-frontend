@@ -26,9 +26,6 @@ import { UnderlineTabs } from '@/app/common/style/CommonTabs.style';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
-/** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
-const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
-
 /** 확인 창에 띄울 것. 미리보기까지 읽은 템플릿 */
 interface ConfirmState {
   template: Template;
@@ -42,6 +39,9 @@ interface ImportButtonProps {
   /** 누르면 */
   onClick: () => void;
 }
+
+/** 창을 열 때와 초기화했을 때의 검색 조건 (검색 없음) */
+const INITIAL_TEMPLATE_SEARCH: TemplateSearchValues = { searchType: DEFAULT_TEMPLATE_SEARCH_TYPE, keyword: '' };
 
 /** 줄 오른쪽 가져오기 버튼. "전체" 줄은 꽉 찬 버튼, 나머지는 은은한 버튼 */
 const ImportButton = ({ highlighted, onClick }: ImportButtonProps) => {

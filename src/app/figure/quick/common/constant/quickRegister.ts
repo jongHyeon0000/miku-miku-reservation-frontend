@@ -1,5 +1,10 @@
 import type { QuickRegisterAxis } from '@/app/figure/quick/common/interface/QuickRegisterFlow';
 
+export type QuickRegisterSource = (typeof QUICK_REGISTER_SOURCES)[number];
+
+/** 빠른등록이 채우는 분류 축 */
+export type QuickRegisterAxisKey = 'character' | 'productType' | 'shop' | 'maker' | 'series';
+
 /** 확장이 앱으로 보내는 값의 kind */
 export const QUICK_REGISTER_KIND = 'MIKU_QUICK_REGISTER';
 
@@ -8,10 +13,6 @@ export const QUICK_REGISTER_READY_KIND = 'MIKU_QUICK_REGISTER_READY';
 
 /** 받는 사이트 (사이트 폴더가 늘면 하나씩 는다) */
 export const QUICK_REGISTER_SOURCES = ['NAVER'] as const;
-export type QuickRegisterSource = (typeof QUICK_REGISTER_SOURCES)[number];
-
-/** 빠른등록이 채우는 분류 축 */
-export type QuickRegisterAxisKey = 'character' | 'productType' | 'shop' | 'maker' | 'series';
 
 /** 분류 축 5개 (폼 줄 순서 = 후보 팝업 순서) */
 export const QUICK_REGISTER_AXES: readonly QuickRegisterAxis[] = [

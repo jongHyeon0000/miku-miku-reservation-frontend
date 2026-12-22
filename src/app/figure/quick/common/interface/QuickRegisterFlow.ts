@@ -3,6 +3,9 @@ import type { QuickRegisterAxisKey } from '@/app/figure/quick/common/constant/qu
 import type { FigureFormOptions } from '@/app/figure/interface/form/FigureFormOptions';
 import type { FigurePickItem } from '@/app/figure/interface/form/FigurePickItem';
 
+/** 축마다 고른 분류 */
+export type QuickRegisterPicks = Partial<Record<QuickRegisterAxisKey, QuickRegisterCandidate[]>>;
+
 /** 빠른등록 분류 축 하나 */
 export interface QuickRegisterAxis {
   /** 축 이름 */
@@ -50,6 +53,3 @@ export interface QuickRegisterAnswer {
   /** 체크한 후보 */
   picked: QuickRegisterCandidate[];
 }
-
-/** 축마다 고른 분류 */
-export type QuickRegisterPicks = Partial<Record<QuickRegisterAxisKey, QuickRegisterCandidate[]>>;

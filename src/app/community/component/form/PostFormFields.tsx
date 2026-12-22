@@ -88,6 +88,8 @@ const PostFormFields = ({ form, postTabList, disabled }: PostFormFieldsProps) =>
 
 export default PostFormFields;
 
+/** ───────── styles ───────── */
+
 /** 탭 선택(고정 폭)과 제목 칸(남은 폭)의 한 줄. 제목 아래 오류 문구가 생겨도 탭 칸이 내려가지 않게 위로 맞춘다. 칸 사이는 카드 안 간격(ColumnCard gap)과 같다 */
 const TabTitleRow = styled(Box)(({ theme }) => ({
   display: 'grid',

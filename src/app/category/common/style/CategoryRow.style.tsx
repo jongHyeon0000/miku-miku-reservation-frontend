@@ -3,17 +3,17 @@ import { alpha, styled } from '@mui/material/styles';
 import { ThumbAvatar } from '@/app/common/style/CommonMedia.style';
 import { BoldText } from '@/app/common/style/CommonText.style';
 
-/**
- * 글꼴이 다른 글자를 한 줄에 둘 때, 줄 상자를 대문자 높이~기준선으로 잘라 글자 자체의 세로 가운데가 맞게 한다.
- * (가운데 맞춤만 하면 글꼴마다 줄 상자 안 글자 위치가 달라 1px 안팎 어긋난다)
- */
-const TRIM_TO_GLYPH = { textBox: 'trim-both cap alphabetic' };
-
 /** 강조 줄(highlighted)을 켜고 끄는 속성. DOM 으로 넘기지 않는다 */
 interface HighlightedProps {
   /** true 면 포인트 색으로 강조한다 (템플릿 목록의 "전체" 줄) */
   highlighted?: boolean;
 }
+
+/**
+ * 글꼴이 다른 글자를 한 줄에 둘 때, 줄 상자를 대문자 높이~기준선으로 잘라 글자 자체의 세로 가운데가 맞게 한다.
+ * (가운데 맞춤만 하면 글꼴마다 줄 상자 안 글자 위치가 달라 1px 안팎 어긋난다)
+ */
+const TRIM_TO_GLYPH = { textBox: 'trim-both cap alphabetic' };
 
 const notHighlighted = (prop: PropertyKey) => prop !== 'highlighted';
 

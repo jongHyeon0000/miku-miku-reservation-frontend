@@ -15,6 +15,9 @@ import type { FigurePickItem } from '@/app/figure/interface/form/FigurePickItem'
 import type { FigureSaveRequestBody } from '@/app/figure/interface/form/FigureSaveRequestBody';
 import type { FigureSummary } from '@/app/figure/interface/common/FigureSummary';
 
+/** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
+type PickGroup = ShopGroup | ProductTypeGroup | MakerGroup | SeriesGroup | CharacterGroup;
+
 /**
  * 상품 목록 계산 모음 (탭, 필터, 정렬, 합계). 서버는 전체를 한 번에 주므로 모두 화면에서 한다.
  */
@@ -24,9 +27,6 @@ interface PrunedFilters {
   filters: FigureFilters;
   month: string | null;
 }
-
-/** 5개 축(판매처, 종류, 제조사, 시리즈, 장르·캐릭터)의 상위. 선택 창은 어느 축이든 같은 모양으로 다룬다 */
-type PickGroup = ShopGroup | ProductTypeGroup | MakerGroup | SeriesGroup | CharacterGroup;
 
 /** 탭마다 상품 수 (전체 포함) */
 export const countByTab = (figures: FigureSummary[]): Record<FigureTabKey, number> => {

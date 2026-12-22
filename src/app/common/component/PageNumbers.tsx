@@ -24,6 +24,10 @@ const PageNumbers = ({ page, totalPages, onChange }: PageNumbersProps) => {
   );
 };
 
+export default PageNumbers;
+
+/** ───────── styles ───────── */
+
 const Pager = styled(Box)({
   display: 'flex',
   justifyContent: 'center',
@@ -42,5 +46,3 @@ const ThemedPagination = styled(Pagination)(({ theme }) => ({
     },
   },
 }));
-
-export default PageNumbers;

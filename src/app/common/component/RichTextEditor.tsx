@@ -23,6 +23,32 @@ import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 import { alpha, styled } from '@mui/material/styles';
 
+interface RichTextEditorProps {
+  /** 처음 채울 설명 HTML (에디터는 이 값을 처음 한 번만 받는다) */
+  value: string;
+
+  /** 내용이 바뀔 때마다 HTML (비어 있으면 빈 글자) */
+  onChange: (html: string) => void;
+
+  /** 비어 있을 때 보이는 안내 글 */
+  placeholder: string;
+
+  /** 저장 요청 중이면 고칠 수 없다 */
+  disabled: boolean;
+}
+
+interface ToolButtonProps {
+  /** 마우스를 올렸을 때 보이는 이름 */
+  label: string;
+
+  /** 지금 적용 중인 모양이면 true */
+  active?: boolean;
+
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}
+
 /**
 * 이미지 노드. 저장되는 주소(src)는 서버가 준 '/uploads/...' 상대 경로 그대로 두고, 에디터 화면에 그릴 때만 서버 주소를 붙인다.
 * (상대 경로로 저장해야 서버가 글에 이미지를 연결한다. 운영에서 다른 도메인을 써도 저장 값은 바뀌지 않는다)
@@ -69,32 +95,6 @@ const ImageStrip = Node.create({
     return ['div', mergeAttributes({ 'data-type': 'image-strip' }, HTMLAttributes), 0];
   },
 });
-
-interface RichTextEditorProps {
-  /** 처음 채울 설명 HTML (에디터는 이 값을 처음 한 번만 받는다) */
-  value: string;
-
-  /** 내용이 바뀔 때마다 HTML (비어 있으면 빈 글자) */
-  onChange: (html: string) => void;
-
-  /** 비어 있을 때 보이는 안내 글 */
-  placeholder: string;
-
-  /** 저장 요청 중이면 고칠 수 없다 */
-  disabled: boolean;
-}
-
-interface ToolButtonProps {
-  /** 마우스를 올렸을 때 보이는 이름 */
-  label: string;
-
-  /** 지금 적용 중인 모양이면 true */
-  active?: boolean;
-
-  disabled?: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}
 
 /** 도구줄 버튼 하나. 켜져 있으면 포인트 색 면을 깐다 */
 const ToolButton = ({ label, active = false, disabled = false, onClick, children }: ToolButtonProps) => {

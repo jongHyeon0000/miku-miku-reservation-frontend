@@ -1,9 +1,6 @@
 import { Button } from '@mui/material';
 import { Row } from '@/app/common/style/CommonLayout.style';
 
-/** 저장 버튼이 폼 밖(페이지 위쪽)에도 있어서, form 속성으로 이 폼과 이어 준다 */
-export const POST_FORM_ID = 'post-form';
-
 interface PostFormActionsProps {
   /** 등록인지 수정인지 (저장 버튼 글자) */
   mode: 'insert' | 'edit';
@@ -17,6 +14,9 @@ interface PostFormActionsProps {
   /** 취소 */
   onCancel: () => void;
 }
+
+/** 저장 버튼이 폼 밖(페이지 위쪽)에도 있어서, form 속성으로 이 폼과 이어 준다 */
+export const POST_FORM_ID = 'post-form';
 
 /**
  * 취소와 저장(등록, 수정) 버튼. 폼 위쪽과 아래쪽에 같이 둔다.

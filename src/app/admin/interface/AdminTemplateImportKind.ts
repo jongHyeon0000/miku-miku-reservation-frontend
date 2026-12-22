@@ -1,3 +1,6 @@
+/** 넣을 수 있는 것 */
+export type AdminTemplateImportKey = 'character' | 'series' | 'maker' | 'shop' | 'template-image';
+
 /** 넣을 것 하나의 이름, JSON 목록 키, 형식, 프롬프트 규칙 */
 export interface AdminTemplateImportKind {
   /** 고르는 칸 이름 */
@@ -12,6 +15,3 @@ export interface AdminTemplateImportKind {
   /** 프롬프트 규칙 줄 */
   rules: string;
 }
-
-/** 넣을 수 있는 것 */
-export type AdminTemplateImportKey = 'character' | 'series' | 'maker' | 'shop' | 'template-image';

@@ -13,13 +13,6 @@ import type { ApiResponse } from '@/config/axios/interface/ApiResponse';
 import { API_CODE } from '@/config/axios/constant/apiCode';
 import { useUiStore } from '@/store/uiStore';
 
-/** 일괄 삭제 확인창 글자 */
-const BULK_DELETE_ALERT = {
-  title: (count: number) => `${count}개를 삭제할까요?`,
-  text: "선택한 분류를 쓰는 상품은 '기타'로 옮겨져요. 삭제하면 되돌릴 수 없어요.",
-  confirmText: '삭제',
-};
-
 /** 패널이 그릴 수 있는 분류의 최소 모양. 5개 축의 항목이 모두 이 필드를 가진다 */
 export interface CategoryPanelItem {
   /** 분류 id */
@@ -72,6 +65,13 @@ interface CategoryChildPanelProps {
   /** 하위 한 줄의 삭제 버튼을 눌렀을 때 */
   onDeleteItem: (item: CategoryPanelItem) => void;
 }
+
+/** 일괄 삭제 확인창 글자 */
+const BULK_DELETE_ALERT = {
+  title: (count: number) => `${count}개를 삭제할까요?`,
+  text: "선택한 분류를 쓰는 상품은 '기타'로 옮겨져요. 삭제하면 되돌릴 수 없어요.",
+  confirmText: '삭제',
+};
 
 /**
  * 분류 화면의 오른쪽 하위 목록 단(판매처, 종류, 시리즈, 장르·캐릭터, 제조사). 머리, 하위 목록, 쪽 번호, 일괄 삭제를 맡는다.

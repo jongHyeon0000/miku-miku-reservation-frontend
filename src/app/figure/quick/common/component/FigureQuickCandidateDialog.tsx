@@ -19,6 +19,9 @@ import type { QuickRegisterAnswer, QuickRegisterCandidate, QuickRegisterQuestion
 import { collectHitWords, splitByWords } from '@/app/figure/quick/common/utils/QuickRegisterUtils';
 import { alpha, styled } from '@mui/material/styles';
 
+/** 목록에 보여 줄 후보 (all: 전체, mine: 등록됨, template: 템플릿) */
+type CandidateView = 'all' | QuickRegisterCandidate['source'];
+
 interface FigureQuickCandidateDialogProps {
   /** 묻는 축과 후보 */
   question: QuickRegisterQuestion;
@@ -45,9 +48,6 @@ interface CandidateLineProps {
   onToggle: () => void;
 }
 
-/** 목록에 보여 줄 후보 (all: 전체, mine: 등록됨, template: 템플릿) */
-type CandidateView = 'all' | QuickRegisterCandidate['source'];
-
 /** 상위 이름별 후보 묶음 */
 interface CandidateGroup {
   /** 상위 이름 */
@@ -55,6 +55,14 @@ interface CandidateGroup {
 
   /** 그 상위의 후보 */
   candidates: QuickRegisterCandidate[];
+}
+
+interface HighlightedTextProps {
+  /** 글 */
+  text: string;
+
+  /** 칠할 낱말 */
+  words: string[];
 }
 
 /** 커뮤니티 템플릿 신청 탭의 code */
@@ -84,9 +92,8 @@ const toCandidateGroups = (candidates: QuickRegisterCandidate[], view: Candidate
 
 /**
  * 걸린 낱말만 금색 굵은 글자로 보여 준 글
- * text: 글, words: 칠할 낱말
  */
-const HighlightedText = ({ text, words }: { text: string; words: string[] }) => {
+const HighlightedText = ({ text, words }: HighlightedTextProps) => {
   return (
     <>
       {splitByWords(text, words).map((part, index) => (part.hit ? <Highlight key={index}>{part.text}</Highlight> : part.text))}

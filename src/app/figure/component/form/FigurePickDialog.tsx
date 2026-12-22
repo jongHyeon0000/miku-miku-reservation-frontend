@@ -12,9 +12,6 @@ import { alpha, styled } from '@mui/material/styles';
 import CheckIcon from '@mui/icons-material/Check';
 import { Row } from '@/app/common/style/CommonLayout.style';
 
-/** 분류 선택 창에서 한 쪽에 보여 주는 개수 (한 줄 5개, 두 줄) */
-const PICK_PAGE_SIZE = 10;
-
 interface FigurePickDialogProps {
   /** 창 제목 (예: "캐릭터 추가") */
   title: string;
@@ -34,6 +31,9 @@ interface FigurePickDialogProps {
   /** 닫기 */
   onClose: () => void;
 }
+
+/** 분류 선택 창에서 한 쪽에 보여 주는 개수 (한 줄 5개, 두 줄) */
+const PICK_PAGE_SIZE = 10;
 
 /**
  * 분류 선택 창. 이름 검색, 상위 탭(상위가 둘 이상일 때), 한 줄 5개 카드, 쪽 번호.
