@@ -322,6 +322,8 @@ const AdminTemplateProgressDialog = ({ group, retriedAt, onRetry, onClose }: Adm
 
 export default AdminTemplateProgressDialog;
 
+/** ───────── styles ───────── */
+
 /** 이름표 줄 묶음. 창 본문 글자(body2) 크기로 맞춘다 */
 const ProgressGrid = styled(LabelValueGrid)(({ theme }) => ({
   ...theme.typography.body2,
